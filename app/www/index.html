@@ -256,7 +256,7 @@
   .energy-history-empty .icon{display:block;font-size:2rem;margin-bottom:.45rem;}
 
   /* 健身房Roi（复用上面那套月历结构，不另造视觉体系） */
-  .gym-entry-btn{font-family:inherit;font-weight:700;color:#7a5d12;cursor:pointer;}
+  .life-tools-entry-btn{font-family:inherit;font-weight:700;color:#7a5d12;cursor:pointer;}
   .gym-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
   .gym-stat{background:#faf8f4;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0;}
   .gym-stat .k{font-size:11px;color:var(--ink-soft);font-weight:600;white-space:nowrap;}
@@ -280,6 +280,83 @@
   .gym-day-row:last-child{border-bottom:none;}
   .gym-day-row .k{font-size:12px;color:var(--ink-soft);font-weight:600;}
   .gym-day-row .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;}
+
+  /* 生活工具：沿用弹窗、卡片与胶囊视觉，不另造一套入口 */
+  .life-tools-panel{max-height:min(78vh,620px);}
+  .life-tools-list{display:flex;flex-direction:column;gap:10px;overflow-y:auto;}
+  .life-tool-item{
+    display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);
+    border-radius:16px;background:#faf8f4;padding:13px 14px;text-align:left;
+    font-family:inherit;cursor:pointer;transition:transform .12s ease,background .12s ease;
+  }
+  .life-tool-item:active{transform:scale(.985);background:#f5f1ff;}
+  .life-tool-icon{
+    flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:var(--primary-soft);
+    display:flex;align-items:center;justify-content:center;font-size:21px;
+  }
+  .life-tool-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  .life-tool-copy b{font-size:15px;font-weight:700;color:var(--ink);}
+  .life-tool-copy small{font-size:12px;line-height:1.45;color:var(--ink-soft);}
+  .life-tool-arrow{flex:0 0 auto;font-size:22px;line-height:1;color:var(--ink-faint);}
+
+  /* 出差 / 旅行清单 */
+  .travel-toolbar{display:flex;align-items:flex-end;gap:10px;}
+  .travel-toolbar-main{flex:1;min-width:0;}
+  .travel-template-summary{font-size:12px;line-height:1.6;color:var(--ink-soft);margin-top:6px;}
+  .travel-tabs{margin:2px 0 14px;}
+  .travel-empty{text-align:center;padding:10px 0 4px;}
+  .travel-empty .icon{font-size:44px;line-height:1;margin-bottom:10px;}
+  .travel-empty .title{font-size:15px;font-weight:700;}
+  .travel-empty .muted{margin-top:5px;line-height:1.6;}
+  .travel-preview{margin-top:16px;border-top:1px solid var(--line);padding-top:13px;}
+  .travel-preview-title{font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:8px;}
+  .travel-preview-list{display:flex;flex-direction:column;gap:6px;}
+  .travel-preview-item{display:flex;align-items:flex-start;gap:8px;font-size:13px;line-height:1.5;color:var(--ink);}
+  .travel-preview-item .idx{flex:0 0 18px;text-align:right;color:var(--ink-faint);font-size:11px;line-height:1.75;}
+  .travel-instance-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+  .travel-template-badge{
+    display:inline-block;max-width:100%;font-size:11px;font-weight:700;color:#7a5d12;
+    background:#fbf2da;border-radius:999px;padding:4px 9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  }
+  .travel-progress-text{font-size:22px;font-weight:800;line-height:1.2;margin-top:8px;color:var(--ink);}
+  .travel-progress-text span{font-size:13px;font-weight:600;color:var(--ink-soft);}
+  .travel-progress{height:8px;background:#f0ede8;border-radius:999px;overflow:hidden;margin:10px 0 8px;}
+  .travel-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--primary),#a78bfa);border-radius:999px;transition:width .2s ease;}
+  .travel-instance-meta{font-size:11px;line-height:1.55;color:var(--ink-faint);}
+  .travel-note{
+    margin-top:10px;padding:9px 11px;border-radius:11px;background:#faf8f4;border:1px solid var(--line);
+    font-size:12px;line-height:1.55;color:var(--ink-soft);
+  }
+  .travel-items{display:flex;flex-direction:column;gap:8px;margin-top:14px;}
+  .travel-item{
+    display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;
+    background:#faf8f4;padding:11px 12px;cursor:pointer;transition:background .12s ease,border-color .12s ease;
+  }
+  .travel-item:hover{background:#f7f4ff;}
+  .travel-item.done{background:#f1fbf7;border-color:#d8f0e6;}
+  .travel-item input{flex:0 0 auto;width:20px;height:20px;margin:0;accent-color:var(--primary);}
+  .travel-item-text{flex:1;min-width:0;font-size:14px;line-height:1.5;word-break:break-word;}
+  .travel-item.done .travel-item-text{color:var(--ink-soft);text-decoration:line-through;}
+  .travel-instance-actions{display:flex;gap:8px;margin-top:14px;}
+  .travel-template-list{margin-top:8px;}
+  .travel-template-item{display:flex;align-items:flex-start;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);}
+  .travel-template-item:last-child{border-bottom:none;}
+  .travel-template-index{flex:0 0 20px;text-align:right;font-size:11px;line-height:1.7;color:var(--ink-faint);}
+  .travel-template-text{flex:1;min-width:0;font-size:13px;line-height:1.55;word-break:break-word;padding-top:1px;}
+  .travel-template-actions{flex:0 1 auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:150px;}
+  .travel-template-actions button{
+    border:none;border-radius:8px;background:#f1eefb;color:var(--primary);
+    padding:5px 7px;font-family:inherit;font-size:11px;font-weight:700;cursor:pointer;
+  }
+  .travel-template-actions button.danger{background:#fff0ed;color:#d9534f;}
+  .travel-add-btn{
+    width:100%;margin-top:10px;border:2px dashed var(--line);background:transparent;color:var(--ink-soft);
+    border-radius:13px;padding:10px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  }
+  @media (max-width:360px){
+    .travel-template-actions{max-width:104px;}
+    .travel-template-actions button{padding:4px 6px;font-size:10px;}
+  }
 
   /* 详情弹窗内容 */
   .detail-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);}
@@ -1155,7 +1232,7 @@
           <div class="sub">身心状态记录</div>
         </div>
       </div>
-      <button type="button" class="today-chip gym-entry-btn" id="gym-entry-btn">健身房Roi</button>
+      <button type="button" class="today-chip life-tools-entry-btn" id="life-tools-entry-btn">生活工具</button>
     </div>
 
     <div class="card gz-today-card" id="ganzhi-today-card">
@@ -1372,6 +1449,43 @@
         <span class="k">每次平均时长</span>
         <span class="gym-concl-num"><span id="gym-peravg">—</span></span>
       </div>
+    </div>
+  </div>
+
+  <!-- ============ 出差/旅行清单（独立顶级视图） ============ -->
+  <div id="travel-view" class="hidden">
+    <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
+      <div class="back" id="travel-back"><span class="arr">←</span> 返回</div>
+      <div class="today-chip">出差/旅行清单</div>
+    </div>
+
+    <div class="card">
+      <h3>🧳 出行清单</h3>
+      <div class="travel-toolbar">
+        <div class="travel-toolbar-main">
+          <label class="field" style="margin:0 0 6px;">当前模板</label>
+          <select id="travel-template-select"></select>
+          <div class="travel-template-summary" id="travel-template-summary"></div>
+        </div>
+      </div>
+      <div class="tabs travel-tabs" id="travel-tabs">
+        <div class="tab active" data-travel-tab="instance">本次清单</div>
+        <div class="tab" data-travel-tab="template">模板设置</div>
+      </div>
+      <div id="travel-instance-panel"></div>
+      <div id="travel-template-panel" class="hidden"></div>
+    </div>
+  </div>
+
+  <!-- 生活工具集成入口：后续新工具只需追加到 LIFE_TOOLS 数组 -->
+  <div class="modal-overlay" id="life-tools-modal" role="dialog" aria-modal="true" aria-labelledby="life-tools-title">
+    <div class="modal-panel life-tools-panel">
+      <div class="modal-header">
+        <h3 id="life-tools-title">生活工具</h3>
+        <button class="modal-close" id="life-tools-close">&times;</button>
+      </div>
+      <div class="muted" style="margin:-4px 0 12px;">把日常小事放在一处，按需进入。</div>
+      <div class="life-tools-list" id="life-tools-list"></div>
     </div>
   </div>
 
@@ -2004,6 +2118,7 @@ function showView(id){
   document.getElementById('energy-view').classList.toggle('hidden', id!=='energy');
   document.getElementById('energy-history-view').classList.toggle('hidden', id!=='energy-history');
   document.getElementById('gym-view').classList.toggle('hidden', id!=='gym');
+  document.getElementById('travel-view').classList.toggle('hidden', id!=='travel');
   document.getElementById('liuyao-view').classList.toggle('hidden', id!=='liuyao');
   document.getElementById('liuyao-history-view').classList.toggle('hidden', id!=='liuyao-history');
   document.getElementById('req-view').classList.toggle('hidden', id!=='req');
@@ -2011,11 +2126,13 @@ function showView(id){
   document.getElementById('bazi-records-view').classList.toggle('hidden', id!=='bazi-records');
   document.getElementById('bazi-info-view').classList.toggle('hidden', id!=='bazi-info');
   document.body.classList.toggle('bz-detail', id==='bazi-info');
-  if(id !== 'bazi-records') document.getElementById('req-float-btn').classList.remove('hidden');
+  if(id === 'travel') document.getElementById('req-float-btn').classList.add('hidden');
+  else if(id !== 'bazi-records') document.getElementById('req-float-btn').classList.remove('hidden');
   window.scrollTo(0,0);
   if(id==='energy') renderEnergy();
   if(id==='energy-history') renderEnergyHistory();
   if(id==='gym') renderGymView();
+  if(id==='travel') renderTravelView();
   if(id==='liuyao') renderLiuyaoForm();
   if(id==='liuyao-history') renderLiuyaoHistoryList();
   if(id==='req') renderReqList();
@@ -2042,6 +2159,7 @@ function currentPrimaryViewId(){
     ['bazi-form-view','bazi-form'],
     ['liuyao-view','liuyao'],
     ['energy-history-view','energy-history'],
+    ['travel-view','travel'],
     ['gym-view','gym'],
     ['energy-view','energy'],
     ['home-view','home']
@@ -2135,7 +2253,7 @@ function openHomeGanZhiCard(){
 }
 
 function renderHome(){
-  // 注意：主界面右上角已改为「健身房Roi」入口按钮（#gym-entry-btn），
+  // 注意：主界面右上角已改为「生活工具」入口按钮（#life-tools-entry-btn），
   // 原「今天 · X月X日」日期显示已取消（日期信息由「今日干支」卡片承担）。
   // 不要再往 #today-chip 写值 —— 该元素已不存在，写入会抛异常导致整页白屏。
   const today = state.records[todayStr()];
@@ -2524,7 +2642,6 @@ function gymEditDay(dateStr){
   });
 }
 
-document.getElementById('gym-entry-btn').addEventListener('click', openGymView);
 document.getElementById('gym-back').addEventListener('click', backFromGym);
 document.getElementById('gym-prev').addEventListener('click', ()=>gymChangeMonth(-1));
 document.getElementById('gym-next').addEventListener('click', ()=>gymChangeMonth(1));
@@ -2532,6 +2649,482 @@ document.getElementById('gym-today-btn').addEventListener('click', ()=>{ openGym
 document.getElementById('gym-day-close').addEventListener('click', closeGymDayDetail);
 document.getElementById('gym-day-modal').addEventListener('click', (e)=>{
   if(e.target === document.getElementById('gym-day-modal')) closeGymDayDetail();
+});
+
+/* ---------------- 生活工具集成入口 ---------------- */
+// 扩展方式：后续新增生活工具时，只在这里追加一项即可，入口与列表无需重复改造。
+const LIFE_TOOLS = [
+  { id:'gym', icon:'🏋️', name:'健身房 ROI', desc:'年卡回本、出勤月历与单次成本', open:openGymView },
+  { id:'travel', icon:'🧳', name:'出差 / 旅行清单', desc:'模板化整理物品，勾选准备进度', open:openTravelList }
+];
+
+function renderLifeTools(){
+  const list = document.getElementById('life-tools-list');
+  if(!list) return;
+  list.innerHTML = LIFE_TOOLS.map(tool =>
+    '<button type="button" class="life-tool-item" id="life-tool-' + tool.id + '" data-life-tool="' + escapeHtmlAttr(tool.id) + '">' +
+      '<span class="life-tool-icon">' + tool.icon + '</span>' +
+      '<span class="life-tool-copy"><b>' + escapeHtml(tool.name) + '</b><small>' + escapeHtml(tool.desc) + '</small></span>' +
+      '<span class="life-tool-arrow">›</span>' +
+    '</button>'
+  ).join('');
+  list.querySelectorAll('[data-life-tool]').forEach(button => {
+    button.onclick = () => {
+      const tool = LIFE_TOOLS.find(item => item.id === button.dataset.lifeTool);
+      if(!tool) return;
+      closeLifeTools();
+      tool.open();
+    };
+  });
+}
+function openLifeTools(){
+  renderLifeTools();
+  document.getElementById('life-tools-modal').classList.add('show');
+}
+function closeLifeTools(){
+  document.getElementById('life-tools-modal').classList.remove('show');
+}
+
+/* ---------------- 出差 / 旅行清单 ---------------- */
+// 独立存储键，和精力、健身房、八字、六爻等既有数据完全隔离。
+const TRAVEL_STORAGE_KEY = 'guanji_travel_v1';
+const TRAVEL_DEFAULT_TEMPLATE_ID = 'default';
+const TRAVEL_TEMPLATE_SEEDS = [
+  {
+    id:TRAVEL_DEFAULT_TEMPLATE_ID,
+    name:'常驻清单',
+    items:['身份证','手机','充电器','充电宝','钥匙','钱包','雨伞','常用药品','换洗衣物','洗漱用品']
+  },
+  {
+    id:'business',
+    name:'出差清单',
+    items:['身份证','工牌','笔记本电脑','电脑充电器','鼠标','名片','会议资料','正装','皮带','皮鞋','出差审批单','报销凭证袋']
+  },
+  {
+    id:'travel',
+    name:'旅行清单',
+    items:['身份证','护照 / 签证','机票 / 车票','酒店确认单','手机','充电器','充电宝','相机','防晒霜','墨镜','泳衣','常用药品','雨伞','零食']
+  }
+];
+let travelState = null;
+let travelActiveTab = 'instance';
+
+function travelMakeId(prefix){
+  return (prefix || 'travel') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+}
+function travelCleanText(value, maxLength){
+  const text = String(value == null ? '' : value).replace(/\s+/g, ' ').trim();
+  return text.slice(0, maxLength || 80);
+}
+function travelSeedTemplates(){
+  return TRAVEL_TEMPLATE_SEEDS.map(template => ({
+    id:template.id,
+    name:template.name,
+    items:template.items.map(text => ({ id:travelMakeId('travel_item'), text })),
+    updatedAt:Date.now()
+  }));
+}
+function travelSeedState(){
+  return {
+    version:1,
+    activeTemplateId:TRAVEL_DEFAULT_TEMPLATE_ID,
+    templates:travelSeedTemplates(),
+    instance:null
+  };
+}
+function travelNormalizeTemplate(raw, fallbackId){
+  if(!raw || typeof raw !== 'object') return null;
+  const id = travelCleanText(raw.id, 40) || fallbackId || travelMakeId('travel_template');
+  const name = travelCleanText(raw.name, 24) || '未命名模板';
+  const items = [];
+  const seen = new Set();
+  (Array.isArray(raw.items) ? raw.items : []).forEach(item => {
+    const text = travelCleanText(typeof item === 'string' ? item : (item && item.text), 80);
+    if(!text) return;
+    let itemId = travelCleanText(item && item.id, 60);
+    if(!itemId || seen.has(itemId)) itemId = travelMakeId('travel_item');
+    seen.add(itemId);
+    items.push({ id:itemId, text });
+  });
+  return { id, name, items, updatedAt:Number(raw.updatedAt) || Date.now() };
+}
+function travelNormalizeInstance(raw, templates){
+  if(!raw || typeof raw !== 'object') return null;
+  const items = [];
+  const seen = new Set();
+  (Array.isArray(raw.items) ? raw.items : []).forEach(item => {
+    const text = travelCleanText(item && item.text, 80);
+    if(!text) return;
+    let itemId = travelCleanText(item && item.id, 60);
+    if(!itemId || seen.has(itemId)) itemId = travelMakeId('travel_item');
+    seen.add(itemId);
+    items.push({ id:itemId, text, done:!!(item && item.done) });
+  });
+  if(!items.length) return null;
+  const initialItems = [];
+  const initialSeen = new Set();
+  (Array.isArray(raw.initialItems) ? raw.initialItems : items).forEach(item => {
+    const text = travelCleanText(item && item.text, 80);
+    if(!text) return;
+    let itemId = travelCleanText(item && item.id, 60);
+    if(!itemId || initialSeen.has(itemId)) itemId = travelMakeId('travel_item');
+    initialSeen.add(itemId);
+    initialItems.push({ id:itemId, text });
+  });
+  const templateId = travelCleanText(raw.templateId, 40);
+  const template = (templates || []).find(item => item.id === templateId);
+  return {
+    id:travelCleanText(raw.id, 60) || travelMakeId('travel_trip'),
+    templateId:template ? template.id : '',
+    templateName:travelCleanText(raw.templateName, 24) || (template ? template.name : '出行清单'),
+    createdAt:Number(raw.createdAt) || Date.now(),
+    updatedAt:Number(raw.updatedAt) || Date.now(),
+    initialItems:initialItems.length ? initialItems : items.map(item => ({ id:item.id, text:item.text })),
+    items
+  };
+}
+function travelLoad(){
+  const seed = travelSeedState();
+  try{
+    const raw = localStorage.getItem(TRAVEL_STORAGE_KEY);
+    if(!raw) return seed;
+    const data = JSON.parse(raw);
+    if(!data || typeof data !== 'object') return seed;
+    const templates = [];
+    const seen = new Set();
+    (Array.isArray(data.templates) ? data.templates : []).forEach((item, index) => {
+      const template = travelNormalizeTemplate(item, 'template_' + (index + 1));
+      if(!template || seen.has(template.id)) return;
+      seen.add(template.id);
+      templates.push(template);
+    });
+    if(!templates.length) return seed;
+    if(!templates.some(item => item.id === TRAVEL_DEFAULT_TEMPLATE_ID)){
+      const fallback = travelSeedTemplates().find(item => item.id === TRAVEL_DEFAULT_TEMPLATE_ID);
+      if(fallback) templates.unshift(fallback);
+    }
+    const activeTemplateId = templates.some(item => item.id === data.activeTemplateId)
+      ? data.activeTemplateId
+      : TRAVEL_DEFAULT_TEMPLATE_ID;
+    return {
+      version:1,
+      activeTemplateId,
+      templates,
+      instance:travelNormalizeInstance(data.instance, templates)
+    };
+  }catch(e){ return seed; }
+}
+function travelSave(){
+  if(!travelState) return false;
+  try{
+    localStorage.setItem(TRAVEL_STORAGE_KEY, JSON.stringify(travelState));
+    return true;
+  }catch(e){
+    showToast('清单保存失败');
+    return false;
+  }
+}
+function travelEnsureState(){
+  if(!travelState) travelState = travelLoad();
+  return travelState;
+}
+function travelCurrentTemplate(){
+  const data = travelEnsureState();
+  return data.templates.find(item => item.id === data.activeTemplateId) || data.templates[0] || null;
+}
+function travelSyncTemplateChrome(){
+  const template = travelCurrentTemplate();
+  if(!template) return;
+  const select = document.getElementById('travel-template-select');
+  if(select){
+    const option = select.options[select.selectedIndex];
+    if(option) option.textContent = template.name + ' · ' + template.items.length + ' 项';
+  }
+  const summary = document.getElementById('travel-template-summary');
+  if(summary) summary.textContent = '当前模板：' + template.name + ' · 共 ' + template.items.length + ' 项';
+}
+function travelSelectTemplate(id){
+  const data = travelEnsureState();
+  const template = data.templates.find(item => item.id === id);
+  if(!template) return;
+  data.activeTemplateId = template.id;
+  travelSave();
+  renderTravelView();
+  showToast('已切换到「' + template.name + '」模板');
+}
+function travelSetTab(tab){
+  travelActiveTab = tab === 'template' ? 'template' : 'instance';
+  renderTravelView();
+}
+function travelSetTemplateName(value){
+  const template = travelCurrentTemplate();
+  if(!template) return;
+  const name = travelCleanText(value, 24);
+  if(!name || name === template.name) return;
+  template.name = name;
+  template.updatedAt = Date.now();
+  travelSave();
+  travelSyncTemplateChrome();
+}
+function travelCreateInstance(){
+  const data = travelEnsureState();
+  const template = travelCurrentTemplate();
+  if(!template){ showToast('模板不存在'); return; }
+  if(!template.items.length){ showToast('当前模板还没有条目'); return; }
+  if(data.instance && data.instance.items.some(item => item.done)){
+    const ok = window.confirm ? window.confirm('当前清单已有勾选进度，重新创建会清空进度，继续吗？') : true;
+    if(!ok) return;
+  }
+  const now = Date.now();
+  data.instance = {
+    id:travelMakeId('travel_trip'),
+    templateId:template.id,
+    templateName:template.name,
+    createdAt:now,
+    updatedAt:now,
+    initialItems:template.items.map(item => ({ id:item.id, text:item.text })),
+    items:template.items.map(item => ({ id:item.id, text:item.text, done:false }))
+  };
+  travelSave();
+  travelActiveTab = 'instance';
+  renderTravelView();
+  showToast('已按「' + template.name + '」创建清单');
+}
+function travelToggleItem(index, done){
+  const instance = travelState && travelState.instance;
+  if(!instance || !instance.items[index]) return;
+  instance.items[index].done = !!done;
+  instance.updatedAt = Date.now();
+  travelSave();
+  renderTravelInstancePanel();
+}
+function travelResetInstance(){
+  const instance = travelState && travelState.instance;
+  if(!instance) return;
+  instance.items = instance.initialItems.map(item => ({ id:item.id, text:item.text, done:false }));
+  instance.updatedAt = Date.now();
+  travelSave();
+  renderTravelInstancePanel();
+  showToast('已重置为模板初始状态');
+}
+async function travelAddTemplateItem(){
+  const template = travelCurrentTemplate();
+  if(!template) return;
+  const text = await openTextPrompt({
+    title:'添加清单条目',
+    placeholder:'例如：转换插头',
+    confirmText:'添加'
+  });
+  if(text === null) return;
+  const clean = travelCleanText(text, 80);
+  if(!clean) return;
+  template.items.push({ id:travelMakeId('travel_item'), text:clean });
+  template.updatedAt = Date.now();
+  travelSave();
+  renderTravelView();
+  showToast('条目已添加');
+}
+async function travelEditTemplateItem(index){
+  const template = travelCurrentTemplate();
+  const item = template && template.items[index];
+  if(!item) return;
+  const text = await openTextPrompt({
+    title:'修改清单条目',
+    value:item.text,
+    placeholder:'请输入条目内容',
+    confirmText:'保存'
+  });
+  if(text === null) return;
+  const clean = travelCleanText(text, 80);
+  if(!clean) return;
+  const currentTemplate = travelCurrentTemplate();
+  if(!currentTemplate || !currentTemplate.items[index]) return;
+  currentTemplate.items[index].text = clean;
+  currentTemplate.updatedAt = Date.now();
+  travelSave();
+  renderTravelView();
+  showToast('条目已更新');
+}
+function travelDeleteTemplateItem(index){
+  const template = travelCurrentTemplate();
+  if(!template || !template.items[index]) return;
+  template.items.splice(index, 1);
+  template.updatedAt = Date.now();
+  travelSave();
+  renderTravelView();
+  showToast('条目已删除');
+}
+function travelMoveTemplateItem(index, delta){
+  const template = travelCurrentTemplate();
+  if(!template || !template.items[index]) return;
+  const target = index + Number(delta);
+  if(target < 0 || target >= template.items.length){
+    showToast(delta < 0 ? '已经是第一条' : '已经是最后一条');
+    return;
+  }
+  const item = template.items.splice(index, 1)[0];
+  template.items.splice(target, 0, item);
+  template.updatedAt = Date.now();
+  travelSave();
+  renderTravelView();
+}
+function travelRenderTemplateSelect(){
+  const select = document.getElementById('travel-template-select');
+  if(!select) return;
+  const active = travelCurrentTemplate();
+  select.innerHTML = travelEnsureState().templates.map(template =>
+    '<option value="' + escapeHtmlAttr(template.id) + '"' + (active && template.id === active.id ? ' selected' : '') + '>' +
+      escapeHtml(template.name) + ' · ' + template.items.length + ' 项</option>'
+  ).join('');
+}
+function renderTravelInstancePanel(){
+  const panel = document.getElementById('travel-instance-panel');
+  if(!panel) return;
+  const template = travelCurrentTemplate();
+  if(!template) return;
+  const instance = travelState && travelState.instance;
+  if(!instance){
+    const preview = template.items.length
+      ? template.items.map((item, index) =>
+          '<div class="travel-preview-item"><span class="idx">' + (index + 1) + '.</span><span>' + escapeHtml(item.text) + '</span></div>'
+        ).join('')
+      : '<div class="muted">当前模板暂无条目，请到「模板设置」添加。</div>';
+    panel.innerHTML =
+      '<div class="travel-empty">' +
+        '<div class="icon">🧳</div>' +
+        '<div class="title">还没有本次清单</div>' +
+        '<div class="muted">从「' + escapeHtml(template.name) + '」创建一份，准备好一项就勾选一项。</div>' +
+        '<button class="btn" id="travel-create-btn" style="margin-top:14px;"' + (template.items.length ? '' : ' disabled') + '>创建本次清单</button>' +
+      '</div>' +
+      '<div class="travel-preview">' +
+        '<div class="travel-preview-title">模板预览 · ' + escapeHtml(template.name) + '（' + template.items.length + ' 项）</div>' +
+        '<div class="travel-preview-list">' + preview + '</div>' +
+      '</div>';
+    const createBtn = document.getElementById('travel-create-btn');
+    if(createBtn) createBtn.onclick = travelCreateInstance;
+    return;
+  }
+
+  const total = instance.items.length;
+  const done = instance.items.filter(item => item.done).length;
+  const percent = total ? Math.round(done * 100 / total) : 0;
+  const mismatch = instance.templateId !== template.id;
+  const itemsHtml = instance.items.map((item, index) =>
+    '<label class="travel-item' + (item.done ? ' done' : '') + '">' +
+      '<input type="checkbox" data-travel-check="' + index + '"' + (item.done ? ' checked' : '') + '>' +
+      '<span class="travel-item-text">' + escapeHtml(item.text) + '</span>' +
+    '</label>'
+  ).join('');
+  panel.innerHTML =
+    '<div class="travel-instance-head">' +
+      '<div style="min-width:0;">' +
+        '<div class="travel-template-badge">来自「' + escapeHtml(instance.templateName) + '」</div>' +
+        '<div class="travel-progress-text">' + done + '<span> / ' + total + ' 项已准备</span></div>' +
+      '</div>' +
+      '<button class="btn small ghost" id="travel-recreate-btn">重新创建</button>' +
+    '</div>' +
+    '<div class="travel-progress"><i style="width:' + percent + '%"></i></div>' +
+    '<div class="travel-instance-meta">创建于 ' + escapeHtml(toDateStr(new Date(instance.createdAt))) + '</div>' +
+    (mismatch
+      ? '<div class="travel-note">当前选择的是「' + escapeHtml(template.name) + '」模板；已创建的清单不会被模板切换改动。点「重新创建」可按当前模板新建。</div>'
+      : '') +
+    '<div class="travel-items">' + itemsHtml + '</div>' +
+    '<div class="travel-instance-actions">' +
+      '<button class="btn ghost" id="travel-reset-btn">重置为模板初始状态</button>' +
+    '</div>';
+  panel.querySelectorAll('[data-travel-check]').forEach(input => {
+    input.onchange = () => travelToggleItem(Number(input.dataset.travelCheck), input.checked);
+  });
+  const resetBtn = document.getElementById('travel-reset-btn');
+  if(resetBtn) resetBtn.onclick = travelResetInstance;
+  const recreateBtn = document.getElementById('travel-recreate-btn');
+  if(recreateBtn) recreateBtn.onclick = travelCreateInstance;
+}
+function renderTravelTemplatePanel(){
+  const panel = document.getElementById('travel-template-panel');
+  if(!panel) return;
+  const template = travelCurrentTemplate();
+  if(!template) return;
+  const rows = template.items.length
+    ? template.items.map((item, index) =>
+        '<div class="travel-template-item">' +
+          '<div class="travel-template-index">' + (index + 1) + '</div>' +
+          '<div class="travel-template-text">' + escapeHtml(item.text) + '</div>' +
+          '<div class="travel-template-actions">' +
+            '<button type="button" data-travel-move="-1" data-travel-index="' + index + '" title="上移" aria-label="上移">↑</button>' +
+            '<button type="button" data-travel-move="1" data-travel-index="' + index + '" title="下移" aria-label="下移">↓</button>' +
+            '<button type="button" data-travel-edit="' + index + '">编辑</button>' +
+            '<button type="button" class="danger" data-travel-delete="' + index + '">删除</button>' +
+          '</div>' +
+        '</div>'
+      ).join('')
+    : '<div class="travel-empty" style="padding:18px 0;"><div class="muted">模板还没有条目，先添加一项吧。</div></div>';
+  panel.innerHTML =
+    '<label class="field" style="margin-top:0;">模板名称</label>' +
+    '<input type="text" id="travel-template-name" maxlength="24" value="' + escapeHtmlAttr(template.name) + '">' +
+    '<div class="travel-template-summary" id="travel-template-item-count">共 ' + template.items.length + ' 项 · 修改自动保存</div>' +
+    '<div class="travel-template-list">' + rows + '</div>' +
+    '<button type="button" class="travel-add-btn" id="travel-add-item">＋ 添加条目</button>' +
+    '<div class="travel-note">模板修改只影响之后新建的清单，不会改动已经创建的清单。</div>';
+  const nameInput = document.getElementById('travel-template-name');
+  if(nameInput){
+    nameInput.oninput = () => travelSetTemplateName(nameInput.value);
+    nameInput.onblur = () => {
+      const current = travelCurrentTemplate();
+      nameInput.value = current ? current.name : '';
+    };
+  }
+  const addBtn = document.getElementById('travel-add-item');
+  if(addBtn) addBtn.onclick = travelAddTemplateItem;
+  panel.querySelectorAll('[data-travel-move]').forEach(button => {
+    button.onclick = () => travelMoveTemplateItem(Number(button.dataset.travelIndex), Number(button.dataset.travelMove));
+  });
+  panel.querySelectorAll('[data-travel-edit]').forEach(button => {
+    button.onclick = () => travelEditTemplateItem(Number(button.dataset.travelEdit));
+  });
+  panel.querySelectorAll('[data-travel-delete]').forEach(button => {
+    button.onclick = () => travelDeleteTemplateItem(Number(button.dataset.travelDelete));
+  });
+}
+function renderTravelView(){
+  travelEnsureState();
+  const template = travelCurrentTemplate();
+  if(!template) return;
+  travelState.activeTemplateId = template.id;
+  travelRenderTemplateSelect();
+  document.querySelectorAll('#travel-tabs .tab').forEach(tab => {
+    tab.classList.toggle('active', tab.dataset.travelTab === travelActiveTab);
+  });
+  document.getElementById('travel-instance-panel').classList.toggle('hidden', travelActiveTab !== 'instance');
+  document.getElementById('travel-template-panel').classList.toggle('hidden', travelActiveTab !== 'template');
+  const summary = document.getElementById('travel-template-summary');
+  if(summary) summary.textContent = '当前模板：' + template.name + ' · 共 ' + template.items.length + ' 项';
+  renderTravelInstancePanel();
+  renderTravelTemplatePanel();
+}
+function openTravelList(){
+  // 需求口径：每次打开清单默认加载常驻模板；用户在当前会话内仍可随时切换。
+  travelEnsureState();
+  travelState.activeTemplateId = TRAVEL_DEFAULT_TEMPLATE_ID;
+  travelSave();
+  travelActiveTab = 'instance';
+  showView('travel');
+}
+function backFromTravel(){
+  showView('home');
+}
+
+document.getElementById('life-tools-entry-btn').addEventListener('click', openLifeTools);
+document.getElementById('life-tools-close').addEventListener('click', closeLifeTools);
+document.getElementById('life-tools-modal').addEventListener('click', (e)=>{
+  if(e.target === document.getElementById('life-tools-modal')) closeLifeTools();
+});
+document.getElementById('travel-back').addEventListener('click', backFromTravel);
+document.getElementById('travel-template-select').addEventListener('change', (e)=>{
+  travelSelectTemplate(e.target.value);
+});
+document.querySelectorAll('#travel-tabs .tab').forEach(tab => {
+  tab.addEventListener('click', () => travelSetTab(tab.dataset.travelTab));
 });
 
 document.getElementById('energy-history-btn').addEventListener('click', openEnergyHistory);
@@ -3045,6 +3638,11 @@ function handleBack(){
     cancelTextPrompt();
     return;
   }
+  // 生活工具入口弹窗是主界面之上的一层，先关它，不切页面。
+  if(document.getElementById('life-tools-modal').classList.contains('show')){
+    closeLifeTools();
+    return;
+  }
   if(document.getElementById('bz-event-modal').classList.contains('show')){
     closeBaziEventModal();
     return;
@@ -3093,6 +3691,7 @@ function handleBack(){
   const liuyaoVisible = !document.getElementById('liuyao-view').classList.contains('hidden');
   const liuyaoResultVisible = liuyaoVisible && !document.getElementById('liuyao-result-view').classList.contains('hidden');
   const energyHistoryVisible = !document.getElementById('energy-history-view').classList.contains('hidden');
+  const travelVisible = !document.getElementById('travel-view').classList.contains('hidden');
   const gymVisible = !document.getElementById('gym-view').classList.contains('hidden');
   const energyVisible = !document.getElementById('energy-view').classList.contains('hidden');
   const baziFormVisible = !document.getElementById('bazi-form-view').classList.contains('hidden');
@@ -3110,6 +3709,8 @@ function handleBack(){
     backFromBaziForm();  // 排盘页回它自己的来源页（主界面 / 命例记录 / 命盘信息页）
   } else if(energyHistoryVisible){
     backFromEnergyHistory();
+  } else if(travelVisible){
+    backFromTravel();    // 出差/旅行清单是独立顶级视图 → 回主界面
   } else if(gymVisible){
     backFromGym();       // 健身房Roi 是独立顶级视图 → 回主界面
   } else if(energyVisible || liuyaoVisible || baziRecordsVisible){
@@ -6734,6 +7335,7 @@ document.getElementById('bz-group-add').addEventListener('click', addBaziGroupFr
 
 // 初始化
 gymState = gymLoad();          // 健身房出勤记录（guanji_gym_v1），读不到就用空结构
+travelState = travelLoad();    // 出差/旅行模板与清单（guanji_travel_v1），读不到就用常驻模板
 renderHome();
 // 今日干支卡片首次渲染 + 启动分钟级刷新（scheduleGanZhiTimer 幂等，不会重复注册）
 openHomeGanZhiCard();

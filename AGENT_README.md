@@ -1,8 +1,8 @@
 # 观己 APP · 多终端 Agent 交接说明
 
 > 把本文件整份贴给任意终端上的 AI Agent，它即可接手本项目。
-> 仓库：`https://github.com/q1956528477/-GuanJi-APP.git`　分支：`codex/liuyao-replica`
-> 当前版本：**v1.14.25 (build 59)**　最后更新：2026-10-18
+> 仓库：`https://github.com/q1956528477/-GuanJi-APP.git`　分支：`codex/bazi-wenzhen-parity`
+> 当前版本：**v1.14.26 (build 60)**　最后更新：2026-11-27
 >
 > **版本已统一（2026-09-17）**：`codex/liuyao-audit-fixes`（09-16 16:00）与 `codex/liuyao-classical-text`（09-16 16:56）
 > 两条并行分支已按上传时间先后合并进本分支，对外只保留 **v1.14.8 (build 42)** 这一个号。
@@ -68,6 +68,11 @@
 > **v1.14.25 (build 59)**：八字结果页改为「基本信息 / 基本排盘 / 专业细盘 / 断事笔记」四页；
 > 接入问真兼容称骨、胎息、星宿、命卦、逐柱空亡、真太阳时均时差、规则快照与旧命例重算，
 > 并补齐命例筛选、断事笔记和关键事件本地保存。
+>
+> **v1.14.26 (build 60)**：主界面右上角「健身房Roi」改为**「生活工具」**集成入口，
+> 弹窗内保留健身房 ROI，并新增「出差 / 旅行清单」；清单支持常驻 / 出差 / 旅行模板切换、
+> 模板改名 / 增删条目 / 上下排序 / 自动持久化，以及基于模板创建独立清单实例、逐项勾选进度、一键重置。
+> 清单使用独立键 `guanji_travel_v1`，不改动 `guanji_gym_v1` 与既有数据。
 
 ---
 
@@ -81,7 +86,7 @@
 1) 拉代码：
    git clone https://github.com/q1956528477/-GuanJi-APP.git
    cd 仓库目录
-   git checkout codex/liuyao-replica
+   git checkout codex/bazi-wenzhen-parity
 
 2) 完整读一遍仓库根目录的 AGENT_README.md。它是这个项目的交接说明，
    包含技术栈、目录结构、页面架构、localStorage 键名、构建/打包流程、
@@ -102,7 +107,7 @@
 **情况 B｜这个终端已经有代码** —— 一句话就够：
 
 ```
-在仓库根目录先 git pull（分支 codex/liuyao-replica），
+在仓库根目录先 git pull（分支 codex/bazi-wenzhen-parity），
 然后重读一遍 AGENT_README.md 看有没有更新，再按里面的约定继续开发。
 本次需求：<在这里写你的需求>
 做完按约定：同步 android assets → 递增版本号三处 → 打包 APK → commit + push，
@@ -169,6 +174,7 @@ app/
 ├── test_liuyao.js / test_bazi.js / test_bazi_page.js / test_navigation.js
 ├── test_records_pin.js / test_energy.js / test_modules.js # 六爻、八字、导航、置顶、精力、模块注册表测试
 ├── test_requirements.js        # 需求记录页 / 通用文本输入弹窗测试
+├── test_gym.js / test_travel.js # 健身房 ROI / 生活工具与出差旅行清单测试
 ├── package.json                # 版本号三处之一
 └── android/                    # Android 原生工程
     └── app/
@@ -193,6 +199,9 @@ app/
 </div>
 <div id="liuyao-history-view">           <!-- 起卦记录（顶级、独立） -->
 <div id="req-view">                      <!-- 迭代需求记录（顶级、独立） -->
+<div id="gym-view">                      <!-- 健身房 ROI（顶级、独立，从生活工具进入） -->
+<div id="travel-view">                   <!-- 出差 / 旅行清单（顶级、独立，从生活工具进入） -->
+<div id="life-tools-modal">              <!-- 右上角「生活工具」集成面板 -->
 <div id="day-modal">                     <!-- 日期详情弹窗 -->
 ```
 
@@ -338,9 +347,9 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
 - 独立全屏页；增 / 改 / 删、一键复制全部、一键清空
 - 数据格式：`{ text: string, createdAt: timestamp }`
 
-### 4.5 健身房Roi（Gym，v1.14.14）
+### 4.5 健身房Roi（Gym，v1.14.14；v1.14.26 收进生活工具）
 
-主界面右上角入口「健身房Roi」进入的**独立顶级视图** `#gym-view`。页面布局自上而下**固定**为：
+主界面右上角「生活工具」面板中的「健身房 ROI」进入的**独立顶级视图** `#gym-view`。页面布局自上而下**固定**为：
 顶栏 → 基础数据区 → 月历区 → 结论区（三张 `.card`，顺序有断言兜底）。
 
 - **常量**（具名，勿散落魔法数字）：`GYM_CARD_PRICE = 2920`（年卡价格）、`GYM_CARD_EXPIRY = '2027-08-08'`、
@@ -358,8 +367,26 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
   「今天去了」按钮一键打开今天详情，已记录时按钮文案变为「今天已记录 X · 点击修改」并加 `.done` 样式。
 - **返回栈**：`#gym-day-modal` 已登记进 `handleBack()` 弹窗组（在 `#day-modal` 之后、页面分支之前）；
   `#gym-view` 已登记进 `showView()` / `currentPrimaryViewId()` / `handleBack()` 三处，返回回主界面。
-- ⚠️ **主界面右上角已不再是日期**：`#today-chip` 元素被 `#gym-entry-btn`（同样带 `.today-chip` 样式类）替换，
+- ⚠️ **主界面右上角已不再是日期**：`#today-chip` 元素被 `#life-tools-entry-btn`（同样带 `.today-chip` 样式类）替换，
   `renderHome()` **不得再写 `#today-chip`**，否则因元素不存在抛异常导致整页白屏。
+- **生活工具入口（v1.14.26）**：`#life-tools-entry-btn` 打开 `#life-tools-modal`，工具列表由 `LIFE_TOOLS` 数组驱动；
+  新增生活工具只需追加数组项，不要再改造右上角入口或弹窗结构。
+
+### 4.6 出差 / 旅行清单（Travel，v1.14.26）
+
+从「生活工具」面板进入的独立顶级视图 `#travel-view`，不占用主界面模块网格。
+
+- **常驻模板**：`TRAVEL_DEFAULT_TEMPLATE_ID = 'default'`，默认名「常驻清单」，始终存在于模板数组；
+  每次打开清单默认加载它，用户在当前会话内可切换出差 / 旅行模板。
+- **模板数据**：三套种子模板（常驻 / 出差 / 旅行）只用于首次或损坏时兜底；模板名称、条目文本与顺序修改后
+  立即写入 `localStorage`，重新进入仍保持最新内容。
+- **模板编辑**：模板设置 tab 支持改名、添加、编辑、删除、上下移动条目；所有修改走 `travelSave()`，
+  不会改动已创建清单实例。
+- **清单实例**：创建时把当前模板条目复制为 `initialItems` 快照，并生成独立 `items`（`done:false`）；
+  勾选只改实例的 `done`，进度 = 已完成 / 总数；重置只把实例恢复到自己的初始快照，不吸收后来对模板的修改。
+- **数据隔离**：独立键 `guanji_travel_v1`，结构 `{version,activeTemplateId,templates,instance}`；
+  与 `guanji_gym_v1`、精力、八字、六爻完全分离。
+- **返回栈**：`#life-tools-modal` 和 `#travel-view` 已登记进 `handleBack()`；返回键先关弹窗，再回主界面。
 
 ---
 
@@ -375,6 +402,7 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
 | `guanji_bazi_groups_v1` | 八字命例分组数组 | `BaziStorage` 对象 |
 | `guanji_bazi_persons_v1` | 八字命例数组（输入信息、四柱缓存与 `pinned` / `pinnedAt` 置顶状态） | `BaziStorage` 对象 |
 | `guanji_gym_v1` | 健身房出勤：`{sessions:{"YYYY-MM-DD":{minutes:整数}}}`（v1.14.14 新增，同一天只一条） | `gymLoad()` / `gymSave()` |
+| `guanji_travel_v1` | 出差/旅行：`{version,activeTemplateId,templates:[{id,name,items:[{id,text}],updatedAt}],instance:{templateId,templateName,initialItems,items:[{id,text,done}],createdAt}}`（v1.14.26 新增） | `travelLoad()` / `travelSave()` |
 
 **备份 / 恢复**：`native.js` 的 `writeBackup / readBackup` 会把 JSON 写到应用 Documents 目录（覆盖安装保留，卸载清除）；页面同时支持下载 JSON 与选择文件恢复。
 
@@ -478,8 +506,9 @@ python -m http.server 8080 --directory app/www
 
 ```powershell
 cd app
-npm test            # 全量 11 套：精力 + 模块注册表 + 需求 + 健身房 + 六爻(3) + 八字(2) + 导航 + 置顶
+npm test            # 全量 12 套：精力 + 模块注册表 + 需求 + 健身房 + 旅行清单 + 六爻(3) + 八字(2) + 导航 + 置顶
 npm run test:energy # 只跑精力状态模块
+npm run test:travel # 只跑生活工具 / 出差旅行清单
 npm run test:modules# 只跑主界面模块注册表
 ```
 
@@ -508,7 +537,8 @@ npm run test:modules# 只跑主界面模块注册表
   定时器（注册 / 幂等不重复注册 / 切走清理 / 回主界面重建 / 到期自续期）、卡片只读。
 - `test_navigation.js` 用 jsdom 验证顶级页面互斥、需求页返回目标，以及**返回栈逐级消费**：
   出生时间弹层、`#day-modal`、`#bz-action-modal`、`#bz-move-modal`、`#bz-group-modal` 各只关自身；
-  排盘页返回回来源页；第 6 / 7 条「保持现状」也有断言兜底（防止别人顺手改掉）。
+  排盘页返回回来源页；第 6 / 7 条「保持现状」也有断言兜底（防止别人顺手改掉）；
+  另覆盖生活工具弹窗的打开 / 返回关闭，以及旅行清单页返回主界面。
 - `test_records_pin.js` 用 jsdom 验证命例 / 起卦记录的长按置顶、取消置顶、排序与落盘。
 - `test_energy.js` 用 jsdom 验证精力状态：进入页面、打分表情联动、保存落盘、折线图、洞察统计、日历标记、补录超 7 天拦截、日详情修改回填；
   另覆盖历史记录入口、默认当前月、上下月切换、未来月拦截、记录/无记录格子、日期格三段式结构、详情弹窗复用及返回栈。
@@ -516,10 +546,15 @@ npm run test:modules# 只跑主界面模块注册表
 - `test_requirements.js` 用 jsdom 验证迭代需求记录页与**通用文本输入弹窗**：点「修改」必须回填原内容、
   保存是原地更新（条数不变、`createdAt` 不被破坏、其它记录不受影响）、取消与返回键不写回、新增才追加。
   另含「分组重命名必须回填原名」的同根因回归断言。
-- `test_gym.js`（v1.14.14 新增，第 11 套）用 jsdom 验证健身房Roi：入口文案与跳转、原日期显示已移除且无残留 `#today-chip` 赋值、
+- `test_gym.js`（v1.14.14 新增，第 11 套；v1.14.26 改为经生活工具进入）用 jsdom 验证健身房Roi：
+  生活工具入口文案与面板跳转、原日期显示已移除且无残留 `#today-chip` 赋值、
   新视图与其它顶级视图互斥、页面四段顺序、月历（周一为首日 / 今天 / 未来 / 翻阅边界）、
   出勤增删改落盘与**同一天只一条**、快捷按钮与已记录反馈、单次价格与平均时长的构造数据手算核对、
   时长格式三态、**除零显示「—」且无 NaN/Infinity**、脏数据降级、既有 localStorage 键不受影响、返回键逐级返回。
+- `test_travel.js`（v1.14.26 新增，第 12 套）用 jsdom 验证生活工具入口与出差 / 旅行清单：
+  常驻 / 出差 / 旅行三套模板、默认加载常驻模板、模板改名与增删改排序落盘、切换模板内容对应、
+  清单实例创建 / 勾选进度 / 重置、模板编辑不污染既有实例及初始快照、重新进入后的默认模板与实例状态、
+  独立存储键、脏数据降级与返回栈。
 - `test_modules.js` 用 jsdom 遍历主界面**每一个**模块卡片，验证徽标与上线状态一致、点击后只进入一个视图、返回键可逐级退回主界面。
   **刻意不写死模块数量与名称**：以后新增模块会自动被覆盖，加模块不需要改这个测试。
   ⚠️ 因此**不要再往测试里写「模块卡片数量 = N」「未上线模块只有 M 个」这类断言**——每加一个模块都会误报，属于倒退。
@@ -629,29 +664,33 @@ npm run test:modules# 只跑主界面模块注册表
 | 顺序 | 层级 | 返回行为 |
 |---|---|---|
 | 1 | `#text-prompt-modal` 可见 | 取消输入，不写回数据 |
-| 2 | `#bz-event-modal` 可见（关键事件） | `closeBaziEventModal()`，留在断事笔记页 |
-| 3 | `#bz-rules-modal` 可见（排盘规则） | `closeBaziRulesModal()`，留在八字结果页 |
-| 4 | `gzSheet` 非空（出生时间弹层 `#gz-sheet`） | `closeGzSheet()`，**留在排盘页**，未确认的草稿不写回 |
-| 5 | `#ly-action-modal` 可见（起卦记录长按菜单） | `closeLiuyaoHistoryActions()`，留在起卦记录页 |
-| 6 | `#bz-move-modal` 可见（移动到分组） | `closeBaziMoveModal()`，留在命例记录页（清空 `baziMovePersonIds`） |
-| 7 | `#bz-action-modal` 可见（命例长按菜单） | `closeBaziPersonActions()`，留在命例记录页 |
-| 8 | `#bz-group-modal` 可见（分组管理） | `closeBaziGroupModal()`，留在命例记录页 |
-| 9 | `#day-modal` 可见（精力状态日期详情） | `closeDayDetail()`，留在精力状态页 |
-| 10 | `#req-view` 可见 | `closeReqView()` → 回到打开它的页面（`reqReturnView`） |
-| 11 | `#liuyao-history-view` 可见 | `backFromHistory()` → 六爻起卦页 |
-| 12 | 六爻结果页可见 | `backFromResult()` → 从历史点进则回历史，否则回起卦记录页 |
-| 13 | `#bazi-info-view` 可见 | → 命例记录页（**按需求刻意如此**，见 9.4） |
-| 14 | 排盘页 `#bazi-form-view` 可见 | `backFromBaziForm()` → 回**进入排盘页时的来源页**（`baziFormReturnView`） |
-| 15 | `#energy-history-view` 可见 | `backFromEnergyHistory()` → 精力状态页 |
-| 16 | 精力 / 六爻 / 命例记录页 | → 主界面 |
-| 17 | 已经在主界面 | 2 秒内再按一次退出 App |
+| 2 | `#life-tools-modal` 可见（生活工具） | `closeLifeTools()`，留在主界面 |
+| 3 | `#bz-event-modal` 可见（关键事件） | `closeBaziEventModal()`，留在断事笔记页 |
+| 4 | `#bz-rules-modal` 可见（排盘规则） | `closeBaziRulesModal()`，留在八字结果页 |
+| 5 | `gzSheet` 非空（出生时间弹层 `#gz-sheet`） | `closeGzSheet()`，**留在排盘页**，未确认的草稿不写回 |
+| 6 | `#ly-action-modal` 可见（起卦记录长按菜单） | `closeLiuyaoHistoryActions()`，留在起卦记录页 |
+| 7 | `#bz-move-modal` 可见（移动到分组） | `closeBaziMoveModal()`，留在命例记录页（清空 `baziMovePersonIds`） |
+| 8 | `#bz-action-modal` 可见（命例长按菜单） | `closeBaziPersonActions()`，留在命例记录页 |
+| 9 | `#bz-group-modal` 可见（分组管理） | `closeBaziGroupModal()`，留在命例记录页 |
+| 10 | `#day-modal` 可见（精力状态日期详情） | `closeDayDetail()`，留在精力状态页 |
+| 11 | `#gym-day-modal` 可见（健身房出勤详情） | `closeGymDayDetail()`，留在健身房页 |
+| 12 | `#req-view` 可见 | `closeReqView()` → 回到打开它的页面（`reqReturnView`） |
+| 13 | `#liuyao-history-view` 可见 | `backFromHistory()` → 六爻起卦页 |
+| 14 | 六爻结果页可见 | `backFromResult()` → 从历史点进则回历史，否则回起卦记录页 |
+| 15 | `#bazi-info-view` 可见 | → 命例记录页（**按需求刻意如此**，见 9.4） |
+| 16 | 排盘页 `#bazi-form-view` 可见 | `backFromBaziForm()` → 回**进入排盘页时的来源页**（`baziFormReturnView`） |
+| 17 | `#energy-history-view` 可见 | `backFromEnergyHistory()` → 精力状态页 |
+| 18 | `#travel-view` 可见 | `backFromTravel()` → 主界面 |
+| 19 | `#gym-view` 可见 | `backFromGym()` → 主界面 |
+| 20 | 精力 / 六爻 / 命例记录页 | → 主界面 |
+| 21 | 已经在主界面 | 2 秒内再按一次退出 App |
 
 > 新增任何弹窗/浮层时，**必须把它加进 `handleBack()` 的最前面那几层**，否则会出现「返回键作用到底层页面、弹窗还浮在上面」的错乱。
 
 **9.2 已入栈的层级**：出生时间弹层（v1.14.4 修复）、起卦记录操作菜单（v1.14.5）、
 `#day-modal` / `#bz-action-modal` / `#bz-move-modal` / `#bz-group-modal`（v1.14.6 修复）、
 精力历史独立视图 `#energy-history-view`（v1.14.10）、八字排盘规则 `#bz-rules-modal` 与
-关键事件 `#bz-event-modal`（v1.14.25）。
+关键事件 `#bz-event-modal`（v1.14.25）、生活工具 `#life-tools-modal` 与旅行清单 `#travel-view`（v1.14.26）。
 
 **9.3 既有弹窗入栈修复（v1.14.6 已完成，勿再回退）**：
 
@@ -752,6 +791,8 @@ npm run test:modules# 只跑主界面模块注册表
 - [x] **精力状态复制一周状态信息**（v1.14.21，分支 `codex/energy-weekly-copy`）：7 天作息提示词、剪贴板与手动复制兜底
 - [x] **精力状态复制30天状态信息**（v1.14.24，分支 `codex/energy-monthly-copy`）：30 天作息提示词、完整复制兜底
 - [x] **八字四页结果与问真兼容基础项**（v1.14.25，分支 `codex/bazi-wenzhen-parity`）：称骨、规则快照、断事笔记、筛选与边界校正
+- [x] **生活工具与出差 / 旅行清单**（v1.14.26）：右上角入口改为「生活工具」集成面板，保留健身房 ROI；
+      新增常驻 / 出差 / 旅行模板、模板编辑与排序、独立清单实例、勾选进度与一键重置，数据键 `guanji_travel_v1`，见 4.6
 - [x] **八字 Tab 滑动动画修复**（v1.14.23）：移动端触摸与桌面拖动、方向动画、手势隔离和减少动态效果适配
 - [x] **卦名起卦 · 预设变卦**（v1.14.12）：本卦 + 目标变卦 → 动爻自动推导，结果与铜钱起卦同构，见 4.3。
       **候选为全部 64 卦（含本卦自身 = 静卦），共 64×64 = 4096 组全部合法**；

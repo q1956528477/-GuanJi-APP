@@ -46,7 +46,7 @@ document.getElementById('ly-history-btn').click();
 window.showView('bazi-records');
 check('切到八字页面时起卦记录已隐藏', visible('bazi-records-view') && !visible('liuyao-history-view'));
 
-const primaryViews = ['home', 'energy', 'energy-history', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req'];
+const primaryViews = ['home', 'energy', 'energy-history', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req', 'gym', 'travel'];
 primaryViews.forEach(id => {
   window.showView(id);
   check('切到 '+id+' 时其他顶级页面全部隐藏', primaryViews.every(other => {
@@ -166,6 +166,22 @@ window.showLiuyaoResult(window.LiuYao.cast({ method:'time', question:'返回栈�
 window.handleBack();
 check('第7条（保持现状）：起卦结果页返回键回到起卦记录页', visible('liuyao-history-view') && !visible('liuyao-view'));
 
+// 生活工具：主界面 → 面板 → 出差/旅行清单，返回键逐级消费
+window.showView('home');
+document.getElementById('life-tools-entry-btn').click();
+check('生活工具面板可从主界面打开', document.getElementById('life-tools-modal').classList.contains('show') && visible('home-view'));
+window.handleBack();
+check('返回键先关闭生活工具面板、主界面不动', !document.getElementById('life-tools-modal').classList.contains('show') && visible('home-view'));
+document.getElementById('life-tools-entry-btn').click();
+document.getElementById('life-tool-travel').click();
+check('生活工具可进入出差 / 旅行清单', visible('travel-view') && !visible('home-view'));
+window.handleBack();
+check('出差 / 旅行清单返回键回主界面', visible('home-view') && !visible('travel-view'));
+
 console.log('\n===== 页面导航测试结果 =====');
 results.forEach(result => console.log(result));
 console.log('===== 结束 =====');
+
+// 主界面「今日干支」的分钟级刷新定时器会让 jsdom 进程保持存活；
+// 断言已全部执行完，这里显式退出，避免 npm test 链卡住（exitCode 已由 check() 设置）。
+process.exit(process.exitCode || 0);

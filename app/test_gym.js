@@ -61,10 +61,13 @@ const txt = id => ($(id) ? $(id).textContent.trim() : null);
 const dayCell = dateStr => document.querySelector('#gym-month-grid .energy-month-day[data-date="' + dateStr + '"]');
 
 (async () => {
-// ===== 1. 入口 =====
-const entry = $('gym-entry-btn');
-check('主界面右上角存在入口按钮', !!entry);
-check('入口文案精确为「健身房Roi」', !!entry && entry.textContent === '健身房Roi');
+// ===== 1. 入口（生活工具 → 健身房 ROI） =====
+const entry = $('life-tools-entry-btn');
+const lifeToolsOpen = () => $('life-tools-modal').classList.contains('show');
+const openLifeToolsPanel = () => { if(!lifeToolsOpen()) entry.click(); };
+const enterGym = () => { openLifeToolsPanel(); $('life-tool-gym').click(); };
+check('主界面右上角存在生活工具入口按钮', !!entry);
+check('入口文案精确为「生活工具」', !!entry && entry.textContent === '生活工具');
 check('入口复用 today-chip 胶囊样式且是按钮', !!entry && entry.classList.contains('today-chip') &&
   entry.tagName === 'BUTTON');
 check('原「今天 · X月X日」日期显示已移除（home-view 内不再有 #today-chip）',
@@ -72,10 +75,16 @@ check('原「今天 · X月X日」日期显示已移除（home-view 内不再有
 check('没有残留对 #today-chip 的赋值代码（避免整页白屏）',
   inlineSource.indexOf("getElementById('today-chip')") < 0 &&
   !/today-chip'\)\s*\.textContent\s*=/.test(inlineSource));
-
-// ===== 2. 进入新页面 + 顶级视图互斥 =====
 entry.click();
-check('点击入口进入健身房页面', visible('gym-view') && !visible('home-view'));
+check('点击入口先打开生活工具面板', lifeToolsOpen() && visible('home-view') && !visible('gym-view'));
+check('生活工具面板包含健身房 ROI 与出差 / 旅行清单',
+  !!$('life-tool-gym') && !!$('life-tool-travel'));
+window.handleBack();
+check('返回键关闭生活工具面板且停留在主界面', !lifeToolsOpen() && visible('home-view'));
+
+// ===== 2. 从生活工具进入健身房 + 顶级视图互斥 =====
+enterGym();
+check('从生活工具面板进入健身房页面', visible('gym-view') && !visible('home-view') && !lifeToolsOpen());
 check('健身房页面是独立顶级视图（未嵌套进其它 view）',
   $('gym-view').parentElement.id === 'app' || $('gym-view').parentElement.tagName === 'BODY' ||
   !$('gym-view').closest('#home-view, #energy-view, #energy-history-view, #liuyao-view, #bazi-form-view, #bazi-records-view, #bazi-info-view, #req-view, #liuyao-history-view'));
@@ -191,9 +200,8 @@ check('日详情弹窗打开时返回键只关弹窗、页面不动',
   !$('gym-day-modal').classList.contains('show') && visible('gym-view'));
 window.handleBack();
 check('再按一次返回才离开健身房页面', visible('home-view') && !visible('gym-view'));
-entry.click();
 // 行为验证：即使当前月无可点日期，也能确认「日详情弹窗打开时返回键只关弹窗、页面不动」
-entry.click();
+enterGym();
 const anyCell = document.querySelector('#gym-month-grid .energy-month-day:not(.future)');
 if (anyCell) {
   anyCell.click();
@@ -203,7 +211,7 @@ if (anyCell) {
     !$('gym-day-modal').classList.contains('show') && visible('gym-view'));
   check('此后仍需再按一次返回才离开页面（弹窗各占一层）',
     (window.handleBack(), visible('home-view') && !visible('gym-view')));
-  entry.click();
+  enterGym();
 }
 
 // 删除
@@ -266,7 +274,7 @@ check('既有键名与结构未被改动',
 // ===== 11. 返回键与返回按钮 =====
 $('gym-back').click();
 check('左上角返回按钮回到主界面', visible('home-view') && !visible('gym-view'));
-entry.click();
+enterGym();
 window.handleBack();
 check('返回键从健身房页面回到主界面', visible('home-view') && !visible('gym-view'));
 check('主界面三个既有区块零变化（干支卡片 / 精力卡片 / 模块网格）',
