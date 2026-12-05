@@ -177,6 +177,35 @@ check('新增后总出勤天数与月历同步更新',
   txt('gym-days') === '5' &&
   (document.querySelector('#gym-month-grid .energy-month-day[data-date="' + target + '"]') || {}).textContent.includes('1h30'));
 
+// ===== 7b. 每日训练备注：多行保存、历史回显、改时长不覆盖 =====
+dayCell(target).click();
+check('详情弹窗提供多行备注输入', $('gym-day-note').tagName === 'TEXTAREA');
+$('gym-day-note').value = '卧推 60kg\n飞鸟 12×3\n状态不错';
+$('gym-day-save-note').click();
+let targetRec = gymStore().sessions[target];
+check('备注与时长保存在同一条日期记录中', targetRec.minutes === 90 &&
+  targetRec.note === '卧推 60kg\n飞鸟 12×3\n状态不错');
+check('月历显示有备注的标记', !!dayCell(target).querySelector('.gym-note-mark'));
+
+dayCell(target).click();
+check('点击历史日期可回显当天备注', $('gym-day-note').value === '卧推 60kg\n飞鸟 12×3\n状态不错');
+$('gym-day-note').value = '卧推 65kg\n调整为三组';
+$('gym-day-save-note').click();
+check('历史备注修改后落盘', gymStore().sessions[target].note === '卧推 65kg\n调整为三组');
+
+dayCell(target).click();
+$('gym-day-edit').click();
+$('text-prompt-input').value = '120';
+$('text-prompt-ok').click();
+await settle();
+targetRec = gymStore().sessions[target];
+check('修改时长不会覆盖已有备注', targetRec.minutes === 120 && targetRec.note === '卧推 65kg\n调整为三组');
+window.eval('gymState = gymLoad(); renderGymView();');
+dayCell(target).click();
+check('重新读取后日期、时长与备注仍准确对应',
+  $('gym-day-note').value === '卧推 65kg\n调整为三组' && txt('gym-day-body').includes('2小时'));
+$('gym-day-close').click();
+
 // 同一天再记一次 → 覆盖，不产生第二条
 dayCell(D(day1)).click();
 $('gym-day-edit').click();
@@ -277,8 +306,8 @@ check('左上角返回按钮回到主界面', visible('home-view') && !visible('
 enterGym();
 window.handleBack();
 check('返回键从健身房页面回到主界面', visible('home-view') && !visible('gym-view'));
-check('主界面三个既有区块零变化（干支卡片 / 精力卡片 / 模块网格）',
-  !!$('ganzhi-today-card') && !!$('hero') && !!$('module-grid') &&
+check('主界面三个既有区块零变化（干支卡片 / 每日小记入口 / 模块网格）',
+  !!$('ganzhi-today-card') && !!$('notes-entry') && !!$('module-grid') &&
   document.querySelectorAll('#module-grid .mod-card').length === 3 &&
   document.querySelectorAll('#ganzhi-today-card').length === 1);
 check('健身房未进入模块数组（不生成 .mod-card）',

@@ -202,7 +202,7 @@ function deliver(apk, version) {
 
   step(2, '构建 bundle');
   if (!buildBundles()) { bad('esbuild 构建失败'); process.exit(1); }
-  ok('bazi / liuyao / native / notify 四个 bundle 已重建');
+  ok('bazi / liuyao / native / notify / tetris 五个 bundle 已重建');
 
   step(3, '同步到 Android assets');
   syncAssets();

@@ -29,7 +29,7 @@ function check(name, cond) {
 }
 
 // 顶级视图清单，与 index.html 的 showView() 保持一致
-const PRIMARY_VIEWS = ['home', 'energy', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req'];
+const PRIMARY_VIEWS = ['home', 'notes', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req'];
 function visibleViews(){
   return PRIMARY_VIEWS.filter(id => !document.getElementById(id + '-view').classList.contains('hidden'));
 }

@@ -2,7 +2,7 @@
 
 > 把本文件整份贴给任意终端上的 AI Agent，它即可接手本项目。
 > 仓库：`https://github.com/q1956528477/-GuanJi-APP.git`　分支：`codex/bazi-wenzhen-parity`
-> 当前版本：**v1.14.26 (build 60)**　最后更新：2026-11-27
+> 当前版本：**v1.14.27 (build 61)**　最后更新：2026-12-05
 >
 > **版本已统一（2026-09-17）**：`codex/liuyao-audit-fixes`（09-16 16:00）与 `codex/liuyao-classical-text`（09-16 16:56）
 > 两条并行分支已按上传时间先后合并进本分支，对外只保留 **v1.14.8 (build 42)** 这一个号。
@@ -73,6 +73,11 @@
 > 弹窗内保留健身房 ROI，并新增「出差 / 旅行清单」；清单支持常驻 / 出差 / 旅行模板切换、
 > 模板改名 / 增删条目 / 上下排序 / 自动持久化，以及基于模板创建独立清单实例、逐项勾选进度、一键重置。
 > 清单使用独立键 `guanji_travel_v1`，不改动 `guanji_gym_v1` 与既有数据。
+>
+> **v1.14.27 (build 61)**：健身房每日记录新增训练备注（与分钟数同一条 `sessions[date]` 记录，可回看与修改）；
+> 原「每日精力」改为**「每日小记」**：日历为唯一入口，按日期保存多行文字与心情，旧 `note` 兼容为小记内容；
+> 生活工具新增**俄罗斯方块**：七种方块、旋转/移动/加速/落底、消行计分、等级加速、游戏结束与重开，
+> 移动端触控 + 桌面端键盘，独立键 `guanji_tetris_v1` 保存最高分、最近成绩与个人排行榜。
 
 ---
 
@@ -160,6 +165,7 @@ app/
 │   ├── liuyao.bundle.js        # 六爻引擎 → window.LiuYao（esbuild 生成）
 │   ├── native.bundle.js        # 原生桥接 → window.Native（esbuild 生成）
 │   ├── notify.bundle.js        # 通知桥接 → window.Notify（esbuild 生成）
+│   ├── tetris.bundle.js        # 俄罗斯方块引擎 → window.Tetris（esbuild 生成）
 │   └── assets/coins/           # 铜钱图（*.png 正面 / *_back.png 背面）
 ├── src/                        # 桥接与引擎源码
 │   ├── liuyao.js               # 六爻核心引擎（装卦、纳甲、六亲、世应、伏神、动变）
@@ -168,13 +174,15 @@ app/
 │   ├── yijing-classical-data.js # 结果页使用的卦辞、爻辞古文数据（由 Markdown 生成）
 │   ├── yijing-commentary-data.js # 64 卦彖传、大象传、逐爻小象传（Kanripo KR1a0001）
 │   ├── native.js               # 返回键 / 退出 / 备份读写
-│   └── notify.js               # 每日提醒调度
-├── scripts/build.js / build.ps1 # 用 esbuild 生成四个 bundle.js（Node / PowerShell）
+│   ├── notify.js               # 每日提醒调度
+│   └── tetris.js               # 俄罗斯方块纯逻辑（7 袋、旋转、消行、计分、等级）
+├── scripts/build.js / build.ps1 # 用 esbuild 生成五个 bundle.js（Node / PowerShell）
 ├── tools/generate-yijing-data.js  # 由《周易》结构化 JSON 生成 yijing-data.js
 ├── test_liuyao.js / test_bazi.js / test_bazi_page.js / test_navigation.js
-├── test_records_pin.js / test_energy.js / test_modules.js # 六爻、八字、导航、置顶、精力、模块注册表测试
+├── test_records_pin.js / test_energy.js / test_modules.js # 六爻、八字、导航、置顶、每日小记、模块注册表测试
 ├── test_requirements.js        # 需求记录页 / 通用文本输入弹窗测试
 ├── test_gym.js / test_travel.js # 健身房 ROI / 生活工具与出差旅行清单测试
+├── test_tetris.js / test_tetris_page.js # 俄罗斯方块引擎 / 页面与排行榜测试
 ├── package.json                # 版本号三处之一
 └── android/                    # Android 原生工程
     └── app/
@@ -213,7 +221,7 @@ app/
 
 ### 4.0 主界面「今日干支」只读卡片（v1.14.13）
 
-主界面第一张卡片，位于 `#hero`（今日精力状态）**之前**，卡片内部最上方是标题「今日干支」。
+主界面第一张卡片，位于 `#notes-entry`（每日小记入口）**之前**，卡片内部最上方是标题「今日干支」。
 
 - **结构**：标题单独成行；其余三行文案（四柱 / 节气 / 公元日期）与右侧时间块**共用同一个纵向容器**
   `.gz-today-body`（`display:flex`），右块用 `align-self:center` 纵向居中于左侧三行的合并高度。
@@ -236,22 +244,20 @@ app/
 - ⚠️ `test_modules.js` 末尾有一行 `process.exit(process.exitCode || 0)`：这个分钟级定时器在浏览器里本就会
   长期存在，而 jsdom 没有 `pagehide/unload` 钩子，不加这行测试跑完也不会退出。**只影响退出时机，不影响断言与遍历结论。**
 
-### 4.1 精力状态（Energy）
+### 4.1 每日小记（Notes，v1.14.27）
 
-- 每日 0–100 分 + 备注 + 入睡/起床时间；14 天日历网格，点某天弹窗查看/编辑
-- **按月历史记录（v1.14.10）**：「每日记录」卡片右上角进入独立历史视图；周一为每周首日，
-  默认当前月，可翻阅到最早记录月份，不能进入未来月份；格内显示日号、分数与 `scoreTier()` 表情，
-  无记录显示「—」，今天高亮，未来日期灰显；点击非未来日期继续调用原 `openDayDetail(d)`。
-  历史页仅负责浏览，不放开最近 7 天补录限制。
-- **日期格三段式布局（v1.14.11）**：日期数字固定顶部，表情位于中部弹性行，分数或「—」固定底部；
-  所有日期格保持相同高度，320px 至平板宽度均不产生横向滚动。
-- **复制一周状态信息（v1.14.21）**：「数据与提醒」新增按钮，按 7 天前至今天的本地日期生成纯文本提示词；
-  每天包含入睡、起床与睡眠时长，缺失时标注「未记录」或「数据不完整」。优先系统剪贴板，
-  失败使用 `execCommand`，再失败打开完整文本供手动复制。
-- **复制30天状态信息（v1.14.24）**：在上一按钮下方新增 30 天版本，复用同一提示词生成与复制链路；
-  日期范围从 29 天前到今天，逐日标注作息、睡眠时长和缺失状态。
-- 只能记录最近 7 天，未来日期置灰
-- 周/月趋势图，CSV 导出
+原「每日精力」已从用户界面移除，替换为「每日小记」。旧 `#energy-view` / `#energy-history-view`
+仅作为不可达的历史代码保留，用于兼容旧数据，不要再从任何入口打开。
+
+- **唯一展示入口**：首页大卡 `#notes-entry` 与模块卡「每日小记」进入 `#notes-view`；
+  页面内部只有月历 `#notes-calendar`，不在日历外重复展示当日内容列表。
+- **日期与数据**：按 `YYYY-MM-DD` 写入既有 `guanji_data_v1` 的 `records[date]`：
+  `{ content: 多行文字, mood: 心情 id, updatedAt }`。旧记录的 `note` 字段会兼容显示为小记内容，
+  保存时保留 `score` / `sleepTime` / `wakeTime` 等旧字段。
+- **心情**：`NOTE_MOODS` 六种（开心 / 平静 / 一般 / 低落 / 疲惫 / 焦虑），可选中、可清除、可修改。
+- **历史**：点击任意非未来日期打开 `#note-modal`；`content` 与 `mood` 一并回显，保存后日历显示表情与文字圆点。
+- **日历**：周一为首日，默认当前月，可向前翻阅任意月份，不能进入未来月份；今天高亮、未来日期不可编辑。
+- **数据与提醒**：保留备份 / 恢复与每日提醒入口（`#notes-backup-btn` / `#notes-restore-btn` / `#notes-remind-btn`）。
 
 ### 4.2 八字排盘（Bazi）
 
@@ -354,8 +360,9 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
 
 - **常量**（具名，勿散落魔法数字）：`GYM_CARD_PRICE = 2920`（年卡价格）、`GYM_CARD_EXPIRY = '2027-08-08'`、
   `GYM_DEFAULT_MINUTES = 60`（快捷记录默认时长）。
-- **数据**：`localStorage` 键 `guanji_gym_v1`，结构 `{ sessions: { "YYYY-MM-DD": { minutes: 整数 } } }`。
+- **数据**：`localStorage` 键 `guanji_gym_v1`，结构 `{ sessions: { "YYYY-MM-DD": { minutes: 整数, note: 字符串 } } }`。
   `gymLoad()` 对非法 JSON / 缺字段 / 非正数时长**一律降级跳过**，不抛错；**同一天只允许一条**（重复记录为覆盖）。
+  备注与分钟数共用同一条日期记录；`gymSetDay()` 修改时长时必须保留已有 `note`，`gymSetNote()` 只改 `note`。
 - **口径**：总出勤天数 = 有记录的日期数；单次价格 = `2920 ÷ 天数`（保留 2 位小数）；
   每次平均时长 = 累计分钟 ÷ **天数**（本项目天数==次数，但实现与注释都按「天」写）；除零时两者都显示 `—`。
 - **时长格式**：`formatMinutesCN(minutes)` —— 不满 1 小时只写「xx分钟」；满 1 小时写「x小时xx分钟」；整点写「x小时」。
@@ -364,6 +371,8 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
   周一为首日、今天高亮、未来日期灰显且不可点；默认当前月，不能进未来月，也不能早于**最早有记录月份**（与精力月历同口径）。
   出勤日显示绿点 + 时长（`.gym-day-dot` / `.gym-day-minutes`）。
 - **交互**：点日期打开 `#gym-day-modal`（可记录 / 修改 / 删除）；时长输入走 `openTextPrompt()`（**禁用原生 `prompt()`**）；
+  详情内提供多行 `#gym-day-note` 与「保存备注」，历史日期可回显并修改；保存备注会关闭详情并重绘月历。
+  有备注的日期在日号旁显示 `✎`（`.gym-note-mark`）。
   「今天去了」按钮一键打开今天详情，已记录时按钮文案变为「今天已记录 X · 点击修改」并加 `.done` 样式。
 - **返回栈**：`#gym-day-modal` 已登记进 `handleBack()` 弹窗组（在 `#day-modal` 之后、页面分支之前）；
   `#gym-view` 已登记进 `showView()` / `currentPrimaryViewId()` / `handleBack()` 三处，返回回主界面。
@@ -388,6 +397,21 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
   与 `guanji_gym_v1`、精力、八字、六爻完全分离。
 - **返回栈**：`#life-tools-modal` 和 `#travel-view` 已登记进 `handleBack()`；返回键先关弹窗，再回主界面。
 
+### 4.7 俄罗斯方块（Tetris，v1.14.27）
+
+从「生活工具」进入的独立顶级视图 `#tetris-view`；逻辑在 `app/src/tetris.js`，页面只负责渲染与输入。
+
+- **引擎**：`window.Tetris.Game`，10×20 棋盘、`I/O/T/S/Z/J/L` 七种方块、7 袋随机、顺/逆旋转与墙踢、
+  软降 +1 分/格、硬降 +2 分/格、满行消除、等级每 10 行 +1、下落间隔 `max(100, 800-(level-1)*70)`ms。
+- **页面**：`#tetris-board` 由 200 个 `.tetris-cell` 组成，`#tetris-next` 为 4×4 预览；
+  分数 / 等级 / 消行 / 历史最高分 / 最近成绩实时更新。棋盘尺寸 `min(56vw,230px)`，移动端与桌面端均不横向溢出。
+- **输入**：桌面 `← → ↑ ↓ Space`；移动端五个触控按钮（左 / 旋转 / 右 / 加速 / 落底）。
+- **结束与重开**：生成新方块碰撞即 `gameOver=true`；`finishTetrisGame()` 只记录一次成绩并显示结束遮罩；
+  「重新开始」重置棋盘、分数、等级、消行与计时。
+- **排行榜**：`#tetris-ranking-modal` 显示个人前 10 名，按分数降序、同分按时间升序；含得分、等级、消行与时间。
+- **数据**：独立键 `guanji_tetris_v1`，结构 `{best, records:[{score,lines,level,at}]}`，最多保留 50 局。
+- **返回**：`#tetris-view` 返回时停止计时器并重新打开 `#life-tools-modal`；排行榜弹窗先于游戏页消费返回键。
+
 ---
 
 ## 5. 数据存储
@@ -396,13 +420,14 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
 
 | 键名 | 内容 | 代码位置 |
 |---|---|---|
-| `guanji_data_v1` | 精力状态：`{records:{[date]:{score,note,sleepTime,wakeTime,updatedAt}}, settings:{remindTime,lowThreshold}}` | `Storage` 对象 |
+| `guanji_data_v1` | 每日小记（兼容旧精力数据）：`{records:{[date]:{content,mood,updatedAt,score?,note?,sleepTime?,wakeTime?}}, settings:{remindTime,lowThreshold}}` | `Storage` 对象 |
 | `guanji_requirements_v2` | 迭代需求数组 | `ReqStorage` 对象 |
 | `liuyao_history` | 六爻起卦记录数组（`fullResult` 存完整卦象；`interpretation` 存该次卦象解读；`pinned` / `pinnedAt` 存置顶状态） | `getLiuyaoHistory()` 等 |
 | `guanji_bazi_groups_v1` | 八字命例分组数组 | `BaziStorage` 对象 |
 | `guanji_bazi_persons_v1` | 八字命例数组（输入信息、四柱缓存与 `pinned` / `pinnedAt` 置顶状态） | `BaziStorage` 对象 |
-| `guanji_gym_v1` | 健身房出勤：`{sessions:{"YYYY-MM-DD":{minutes:整数}}}`（v1.14.14 新增，同一天只一条） | `gymLoad()` / `gymSave()` |
+| `guanji_gym_v1` | 健身房出勤：`{sessions:{"YYYY-MM-DD":{minutes:整数,note:字符串}}}`（v1.14.14 新增，同一天只一条；v1.14.27 加备注） | `gymLoad()` / `gymSave()` |
 | `guanji_travel_v1` | 出差/旅行：`{version,activeTemplateId,templates:[{id,name,items:[{id,text}],updatedAt}],instance:{templateId,templateName,initialItems,items:[{id,text,done}],createdAt}}`（v1.14.26 新增） | `travelLoad()` / `travelSave()` |
+| `guanji_tetris_v1` | 俄罗斯方块：`{best:最高分,records:[{score,lines,level,at}]}`，最多 50 局（v1.14.27 新增） | `tetrisLoad()` / `tetrisSave()` |
 
 **备份 / 恢复**：`native.js` 的 `writeBackup / readBackup` 会把 JSON 写到应用 Documents 目录（覆盖安装保留，卸载清除）；页面同时支持下载 JSON 与选择文件恢复。
 
@@ -416,7 +441,7 @@ Kanripo KR1a0001《周易》，结果页按当前卦 `bits` 查找，历史记�
 
 ```powershell
 cd app
-npm run build        # 用 esbuild 生成 native / notify / liuyao / bazi 四个 bundle.js
+npm run build        # 用 esbuild 生成 native / notify / liuyao / bazi / tetris 五个 bundle.js
 ```
 
 > 只改 `app/www/index.html` 时**不需要**重新构建 bundle。
@@ -460,7 +485,7 @@ node scripts/release.js --build --name="描述"
 脚本自动完成：
 
 1. 校验 `package.json` 与 `build.gradle` 的版本号一致；
-2. esbuild 重建四个 bundle → 同步 `assets/public` → 逐文件哈希校验；
+2. esbuild 重建五个 bundle → 同步 `assets/public` → 逐文件哈希校验；
 3. 从 `local.properties` 的 `sdk.dir` 反推 `JAVA_HOME` / `ANDROID_HOME` / `GRADLE_USER_HOME`
    （换机器不用改脚本）→ `assembleRelease --no-daemon`；
 4. 校验 `output-metadata.json` 的 versionCode / versionName；
@@ -506,8 +531,10 @@ python -m http.server 8080 --directory app/www
 
 ```powershell
 cd app
-npm test            # 全量 12 套：精力 + 模块注册表 + 需求 + 健身房 + 旅行清单 + 六爻(3) + 八字(2) + 导航 + 置顶
-npm run test:energy # 只跑精力状态模块
+npm test            # 全量 14 套：每日小记 + 模块注册表 + 需求 + 健身房 + 旅行清单 + 俄罗斯方块(2) + 六爻(3) + 八字(2) + 导航 + 置顶
+npm run test:notes  # 只跑每日小记
+npm run test:tetris # 只跑俄罗斯方块引擎
+npm run test:tetris-page # 只跑俄罗斯方块页面 / 排行榜
 npm run test:travel # 只跑生活工具 / 出差旅行清单
 npm run test:modules# 只跑主界面模块注册表
 ```
@@ -530,7 +557,7 @@ npm run test:modules# 只跑主界面模块注册表
   ⚠️ 不要改回整页扫描：结果页最下方的解卦提示词结尾句按需求固定含「卦象」二字，整页扫描必然误报。
 - `test_bazi_page.js` 用 jsdom 验证八字入口、保存命例、基本盘、大运流年和流月展开。
   页面还包括四页切换与滑动、基本信息称骨卡、命例筛选、断事笔记持久化、关键事件和旧规则标记。
-  另含「今日干支」卡片断言：**冷启动首屏即有内容**（初始化必须调用 `openHomeGanZhiCard()`）、卡片在 `#hero` 之前、
+  另含「今日干支」卡片断言：**冷启动首屏即有内容**（初始化必须调用 `openHomeGanZhiCard()`）、卡片在 `#notes-entry` 之前、
   不是 `.mod-card`、标题文案、右块与左侧三行共用同一纵向容器且靠 `align-self` 居中（结构 + 样式双断言）、
   四柱与 `Bazi.calculate` 同源、时辰名/不补零时间/节气段格式/日期行不含时间、右块不含时辰区间、
   时间文案变化后仍居中、跨日与跨节气更新、**23:30 晚子时四柱与引擎一致**、
@@ -538,19 +565,24 @@ npm run test:modules# 只跑主界面模块注册表
 - `test_navigation.js` 用 jsdom 验证顶级页面互斥、需求页返回目标，以及**返回栈逐级消费**：
   出生时间弹层、`#day-modal`、`#bz-action-modal`、`#bz-move-modal`、`#bz-group-modal` 各只关自身；
   排盘页返回回来源页；第 6 / 7 条「保持现状」也有断言兜底（防止别人顺手改掉）；
-  另覆盖生活工具弹窗的打开 / 返回关闭，以及旅行清单页返回主界面。
+  另覆盖生活工具弹窗的打开 / 返回关闭、旅行清单页返回主界面，以及每日小记弹窗的返回栈。
 - `test_records_pin.js` 用 jsdom 验证命例 / 起卦记录的长按置顶、取消置顶、排序与落盘。
-- `test_energy.js` 用 jsdom 验证精力状态：进入页面、打分表情联动、保存落盘、折线图、洞察统计、日历标记、补录超 7 天拦截、日详情修改回填；
-  另覆盖历史记录入口、默认当前月、上下月切换、未来月拦截、记录/无记录格子、日期格三段式结构、详情弹窗复用及返回栈。
-  复制状态信息覆盖一周与 30 天的日期范围、逐日数据、缺失标注、系统剪贴板、`execCommand` 和手动复制兜底。
+- `test_energy.js`（v1.14.27 改为每日小记测试）用 jsdom 验证：首页入口替换、日历唯一展示、今天高亮、
+  多行文字与六种心情保存/回显/修改、历史日期、旧 `note` 兼容、日期与内容不串位、未来日期拦截、
+  上/下月切换与弹窗返回栈。
+- `test_tetris.js` 用 Node 直接加载 `tetris.bundle.js`，验证七种方块、7 袋随机、旋转与碰撞、
+  消行与计分、等级速度、软降/硬降、游戏结束与重置。
+- `test_tetris_page.js` 用 jsdom 验证生活工具入口、200 格棋盘、下一个方块、触控与键盘、游戏结束记录、
+  最高分/最近成绩、排行榜排序与时间、重开、成绩落盘及返回生活工具。
 - `test_requirements.js` 用 jsdom 验证迭代需求记录页与**通用文本输入弹窗**：点「修改」必须回填原内容、
   保存是原地更新（条数不变、`createdAt` 不被破坏、其它记录不受影响）、取消与返回键不写回、新增才追加。
   另含「分组重命名必须回填原名」的同根因回归断言。
-- `test_gym.js`（v1.14.14 新增，第 11 套；v1.14.26 改为经生活工具进入）用 jsdom 验证健身房Roi：
+- `test_gym.js`（v1.14.14 新增；v1.14.26 改为经生活工具进入；v1.14.27 加备注）用 jsdom 验证健身房Roi：
   生活工具入口文案与面板跳转、原日期显示已移除且无残留 `#today-chip` 赋值、
   新视图与其它顶级视图互斥、页面四段顺序、月历（周一为首日 / 今天 / 未来 / 翻阅边界）、
-  出勤增删改落盘与**同一天只一条**、快捷按钮与已记录反馈、单次价格与平均时长的构造数据手算核对、
-  时长格式三态、**除零显示「—」且无 NaN/Infinity**、脏数据降级、既有 localStorage 键不受影响、返回键逐级返回。
+  出勤增删改落盘与**同一天只一条**、多行备注保存/历史回显/修改、**改时长不覆盖备注**、
+  快捷按钮与已记录反馈、单次价格与平均时长的构造数据手算核对、时长格式三态、
+  **除零显示「—」且无 NaN/Infinity**、脏数据降级、既有 localStorage 键不受影响、返回键逐级返回。
 - `test_travel.js`（v1.14.26 新增，第 12 套）用 jsdom 验证生活工具入口与出差 / 旅行清单：
   常驻 / 出差 / 旅行三套模板、默认加载常驻模板、模板改名与增删改排序落盘、切换模板内容对应、
   清单实例创建 / 勾选进度 / 重置、模板编辑不污染既有实例及初始快照、重新进入后的默认模板与实例状态、
@@ -665,32 +697,37 @@ npm run test:modules# 只跑主界面模块注册表
 |---|---|---|
 | 1 | `#text-prompt-modal` 可见 | 取消输入，不写回数据 |
 | 2 | `#life-tools-modal` 可见（生活工具） | `closeLifeTools()`，留在主界面 |
-| 3 | `#bz-event-modal` 可见（关键事件） | `closeBaziEventModal()`，留在断事笔记页 |
-| 4 | `#bz-rules-modal` 可见（排盘规则） | `closeBaziRulesModal()`，留在八字结果页 |
-| 5 | `gzSheet` 非空（出生时间弹层 `#gz-sheet`） | `closeGzSheet()`，**留在排盘页**，未确认的草稿不写回 |
-| 6 | `#ly-action-modal` 可见（起卦记录长按菜单） | `closeLiuyaoHistoryActions()`，留在起卦记录页 |
-| 7 | `#bz-move-modal` 可见（移动到分组） | `closeBaziMoveModal()`，留在命例记录页（清空 `baziMovePersonIds`） |
-| 8 | `#bz-action-modal` 可见（命例长按菜单） | `closeBaziPersonActions()`，留在命例记录页 |
-| 9 | `#bz-group-modal` 可见（分组管理） | `closeBaziGroupModal()`，留在命例记录页 |
-| 10 | `#day-modal` 可见（精力状态日期详情） | `closeDayDetail()`，留在精力状态页 |
-| 11 | `#gym-day-modal` 可见（健身房出勤详情） | `closeGymDayDetail()`，留在健身房页 |
-| 12 | `#req-view` 可见 | `closeReqView()` → 回到打开它的页面（`reqReturnView`） |
-| 13 | `#liuyao-history-view` 可见 | `backFromHistory()` → 六爻起卦页 |
-| 14 | 六爻结果页可见 | `backFromResult()` → 从历史点进则回历史，否则回起卦记录页 |
-| 15 | `#bazi-info-view` 可见 | → 命例记录页（**按需求刻意如此**，见 9.4） |
-| 16 | 排盘页 `#bazi-form-view` 可见 | `backFromBaziForm()` → 回**进入排盘页时的来源页**（`baziFormReturnView`） |
-| 17 | `#energy-history-view` 可见 | `backFromEnergyHistory()` → 精力状态页 |
-| 18 | `#travel-view` 可见 | `backFromTravel()` → 主界面 |
-| 19 | `#gym-view` 可见 | `backFromGym()` → 主界面 |
-| 20 | 精力 / 六爻 / 命例记录页 | → 主界面 |
-| 21 | 已经在主界面 | 2 秒内再按一次退出 App |
+| 3 | `#note-modal` 可见（每日小记） | `closeNoteModal()`，留在小记日历页 |
+| 4 | `#tetris-ranking-modal` 可见 | `closeTetrisRanking()`，留在游戏页（游戏中断则恢复） |
+| 5 | `#bz-event-modal` 可见（关键事件） | `closeBaziEventModal()`，留在断事笔记页 |
+| 6 | `#bz-rules-modal` 可见（排盘规则） | `closeBaziRulesModal()`，留在八字结果页 |
+| 7 | `gzSheet` 非空（出生时间弹层 `#gz-sheet`） | `closeGzSheet()`，**留在排盘页**，未确认的草稿不写回 |
+| 8 | `#ly-action-modal` 可见（起卦记录长按菜单） | `closeLiuyaoHistoryActions()`，留在起卦记录页 |
+| 9 | `#bz-move-modal` 可见（移动到分组） | `closeBaziMoveModal()`，留在命例记录页（清空 `baziMovePersonIds`） |
+| 10 | `#bz-action-modal` 可见（命例长按菜单） | `closeBaziPersonActions()`，留在命例记录页 |
+| 11 | `#bz-group-modal` 可见（分组管理） | `closeBaziGroupModal()`，留在命例记录页 |
+| 12 | `#day-modal` 可见（旧精力日期详情，历史兼容） | `closeDayDetail()`，留在原页面 |
+| 13 | `#gym-day-modal` 可见（健身房出勤详情） | `closeGymDayDetail()`，留在健身房页 |
+| 14 | `#req-view` 可见 | `closeReqView()` → 回到打开它的页面（`reqReturnView`） |
+| 15 | `#liuyao-history-view` 可见 | `backFromHistory()` → 六爻起卦页 |
+| 16 | 六爻结果页可见 | `backFromResult()` → 从历史点进则回历史，否则回起卦记录页 |
+| 17 | `#bazi-info-view` 可见 | → 命例记录页（**按需求刻意如此**，见 9.4） |
+| 18 | 排盘页 `#bazi-form-view` 可见 | `backFromBaziForm()` → 回**进入排盘页时的来源页**（`baziFormReturnView`） |
+| 19 | `#notes-view` 可见 | `backFromNotes()` → 主界面 |
+| 20 | `#energy-history-view` 可见（历史兼容） | `backFromEnergyHistory()` → 旧精力页 |
+| 21 | `#travel-view` 可见 | `backFromTravel()` → 主界面 |
+| 22 | `#tetris-view` 可见 | `backFromTetris()` → 停止游戏并重新打开生活工具面板 |
+| 23 | `#gym-view` 可见 | `backFromGym()` → 主界面 |
+| 24 | 精力 / 六爻 / 命例记录页 | → 主界面 |
+| 25 | 已经在主界面 | 2 秒内再按一次退出 App |
 
 > 新增任何弹窗/浮层时，**必须把它加进 `handleBack()` 的最前面那几层**，否则会出现「返回键作用到底层页面、弹窗还浮在上面」的错乱。
 
 **9.2 已入栈的层级**：出生时间弹层（v1.14.4 修复）、起卦记录操作菜单（v1.14.5）、
 `#day-modal` / `#bz-action-modal` / `#bz-move-modal` / `#bz-group-modal`（v1.14.6 修复）、
 精力历史独立视图 `#energy-history-view`（v1.14.10）、八字排盘规则 `#bz-rules-modal` 与
-关键事件 `#bz-event-modal`（v1.14.25）、生活工具 `#life-tools-modal` 与旅行清单 `#travel-view`（v1.14.26）。
+关键事件 `#bz-event-modal`（v1.14.25）、生活工具 `#life-tools-modal` 与旅行清单 `#travel-view`（v1.14.26）、
+每日小记 `#note-modal` / `#notes-view` 与俄罗斯方块 `#tetris-view` / `#tetris-ranking-modal`（v1.14.27）。
 
 **9.3 既有弹窗入栈修复（v1.14.6 已完成，勿再回退）**：
 
@@ -793,6 +830,10 @@ npm run test:modules# 只跑主界面模块注册表
 - [x] **八字四页结果与问真兼容基础项**（v1.14.25，分支 `codex/bazi-wenzhen-parity`）：称骨、规则快照、断事笔记、筛选与边界校正
 - [x] **生活工具与出差 / 旅行清单**（v1.14.26）：右上角入口改为「生活工具」集成面板，保留健身房 ROI；
       新增常驻 / 出差 / 旅行模板、模板编辑与排序、独立清单实例、勾选进度与一键重置，数据键 `guanji_travel_v1`，见 4.6
+- [x] **健身房训练备注**（v1.14.27）：每日记录在同一 `sessions[date]` 中保存多行 `note`，历史可回显/修改，改时长不覆盖备注
+- [x] **每日小记**（v1.14.27）：替代每日精力，日历为唯一入口；按日期保存多行文字与六种心情，旧 `note` 兼容
+- [x] **俄罗斯方块**（v1.14.27）：生活工具入口，七种方块 / 旋转 / 消行 / 计分 / 等级加速 / 结束重开，
+      移动端触控 + 桌面键盘，独立 `guanji_tetris_v1` 保存最高分与个人排行榜，见 4.7
 - [x] **八字 Tab 滑动动画修复**（v1.14.23）：移动端触摸与桌面拖动、方向动画、手势隔离和减少动态效果适配
 - [x] **卦名起卦 · 预设变卦**（v1.14.12）：本卦 + 目标变卦 → 动爻自动推导，结果与铜钱起卦同构，见 4.3。
       **候选为全部 64 卦（含本卦自身 = 静卦），共 64×64 = 4096 组全部合法**；
@@ -802,7 +843,7 @@ npm run test:modules# 只跑主界面模块注册表
       理由是误以为需要「上下卦同属阳宫/阴宫」。该结论**是错的**，已在 v1.14.12 纠正（引擎 + UI + 测试 + 本文档）。
       同时修掉两个真实缺陷：① 提示行引用了非全局的 `MANUAL_LABELS` 且把 `LiuYao` 误写成 `Liuyao`，
       导致选中变卦后恒显示「该变卦不可用」；② 铜钱起卦显式传入非法六爻（5 爻 / 非法类型）会被静默接受。
-- [x] **主界面「今日干支」只读卡片**（v1.14.13）：位于 `#hero` 之前，四柱 / 时辰名 + 精确时间 / 节气段 / 公元日期，
+- [x] **主界面「今日干支」只读卡片**（v1.14.13）：位于 `#notes-entry` 之前，四柱 / 时辰名 + 精确时间 / 节气段 / 公元日期，
       每分钟对齐分钟边界刷新，离开主界面清理定时器，见 4.0。**新增 1 个纯函数 + 1 个既有对象导出**（详见 6.6）。
 - [x] **返回栈**：4 个既有弹窗已入栈、排盘页已改为回来源页（v1.14.6），清单见 9.3
 - [ ] **返回栈保留项（产品决定，非缺陷）**：① 保存后信息页返回 → 回命例记录页；② 起卦结果页返回 → 回起卦记录页。详见 9.4

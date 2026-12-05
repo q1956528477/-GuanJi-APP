@@ -255,6 +255,27 @@
   .energy-history-empty{text-align:center;color:var(--ink-soft);font-size:.82rem;line-height:1.7;padding:2rem .5rem;}
   .energy-history-empty .icon{display:block;font-size:2rem;margin-bottom:.45rem;}
 
+  /* 每日小记 */
+  .note-hero-title{font-size:26px;font-weight:800;line-height:1.25;margin:10px 0 4px;}
+  .note-hero .mood{font-size:14px;opacity:.9;}
+  .note-month-day{cursor:pointer;}
+  .note-mood-emoji{grid-row:2;align-self:center;justify-self:center;font-size:1.05rem;line-height:1;white-space:nowrap;}
+  .note-mood-empty{grid-row:2;align-self:center;justify-self:center;font-size:.9rem;line-height:1;color:var(--ink-faint);}
+  .note-content-dot{grid-row:3;align-self:end;justify-self:center;width:.34rem;height:.34rem;border-radius:50%;background:var(--primary);}
+  .note-modal-panel{max-height:88vh;}
+  #note-modal-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px;}
+  .note-date-label{font-size:13px;font-weight:700;color:var(--ink-soft);margin-bottom:12px;}
+  .note-mood-list{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px;}
+  .note-mood-btn{
+    border:1.5px solid var(--line);background:#fbfaf8;border-radius:13px;padding:9px 10px;
+    font-family:inherit;font-size:12px;font-weight:700;color:var(--ink-soft);cursor:pointer;
+    display:flex;align-items:center;gap:5px;transition:background .12s ease,border-color .12s ease;
+  }
+  .note-mood-btn .emoji{font-size:18px;line-height:1;}
+  .note-mood-btn.active{background:var(--primary-soft);border-color:#c9bdf8;color:var(--primary);}
+  .note-content-area{min-height:170px;resize:vertical;}
+  .note-updated{font-size:11px;color:var(--ink-faint);line-height:1.5;margin-top:8px;}
+
   /* 健身房Roi（复用上面那套月历结构，不另造视觉体系） */
   .life-tools-entry-btn{font-family:inherit;font-weight:700;color:#7a5d12;cursor:pointer;}
   .gym-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
@@ -270,6 +291,9 @@
     max-width:100%;overflow:hidden;text-overflow:ellipsis;   /* 极端时长兜底：不换行、不溢出 */
   }
   .gym-day-dot{grid-row:2;align-self:center;justify-self:center;width:.5rem;height:.5rem;border-radius:50%;background:var(--green);}
+  .gym-note-mark{font-size:.58rem;color:#7a5d12;margin-left:.18rem;vertical-align:top;}
+  .gym-note-area{min-height:126px;resize:vertical;}
+  .gym-note-hint{font-size:11px;color:var(--ink-faint);line-height:1.5;margin-top:6px;}
   .gym-month-nav{margin-bottom:1rem;}
   .gym-concl-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);}
   .gym-concl-row:last-child{border-bottom:none;}
@@ -356,6 +380,76 @@
   @media (max-width:360px){
     .travel-template-actions{max-width:104px;}
     .travel-template-actions button{padding:4px 6px;font-size:10px;}
+  }
+
+  /* 俄罗斯方块 */
+  .tetris-card{padding:14px;}
+  .tetris-topline{display:flex;align-items:stretch;justify-content:space-between;gap:10px;margin-bottom:12px;}
+  .tetris-stats{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+  .tetris-stat{background:#faf8f4;border:1px solid var(--line);border-radius:11px;padding:8px 6px;text-align:center;min-width:0;}
+  .tetris-stat .k{display:block;font-size:10px;color:var(--ink-soft);font-weight:700;}
+  .tetris-stat b{display:block;font-size:18px;line-height:1.25;color:var(--ink);margin-top:2px;white-space:nowrap;}
+  .tetris-next-box{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:5px;background:#faf8f4;border:1px solid var(--line);border-radius:11px;padding:7px 5px;}
+  .tetris-next-box .k{font-size:10px;color:var(--ink-soft);font-weight:700;}
+  .tetris-next-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2px;width:52px;height:52px;}
+  .tetris-next-cell{background:#f0ede8;border-radius:2px;}
+  .tetris-board-wrap{
+    position:relative;width:min(56vw,230px);aspect-ratio:1 / 2;margin:0 auto;
+    background:#f2f0ee;border:1px solid var(--line);border-radius:14px;padding:4px;
+    box-shadow:inset 0 2px 8px rgba(80,60,120,.06);
+  }
+  .tetris-board{
+    position:absolute;inset:4px;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));
+    grid-template-rows:repeat(20,minmax(0,1fr));gap:1px;
+  }
+  .tetris-cell{background:#fbfaf8;border-radius:2px;min-width:0;min-height:0;}
+  .tetris-cell.t-I{background:#2ec4c7;}
+  .tetris-cell.t-O{background:#f2c94c;}
+  .tetris-cell.t-T{background:#9b7bf2;}
+  .tetris-cell.t-S{background:#57b95f;}
+  .tetris-cell.t-Z{background:#ff7b72;}
+  .tetris-cell.t-J{background:#5b7bd5;}
+  .tetris-cell.t-L{background:#f2a93b;}
+  .tetris-cell.ghost{background:rgba(124,108,240,.10);box-shadow:inset 0 0 0 1px rgba(124,108,240,.35);}
+  .tetris-overlay{
+    position:absolute;inset:4px;border-radius:10px;background:rgba(255,255,255,.93);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    text-align:center;padding:14px;z-index:2;
+  }
+  .tetris-overlay-title{font-size:21px;font-weight:800;color:var(--ink);}
+  .tetris-overlay-text{font-size:12px;line-height:1.6;color:var(--ink-soft);}
+  .tetris-start-btn{width:auto;padding:10px 22px;font-size:14px;}
+  .tetris-actions{display:flex;gap:8px;margin-top:12px;}
+  .tetris-actions .btn{flex:1;}
+  .tetris-help{margin-top:10px;text-align:center;font-size:10px;line-height:1.6;color:var(--ink-faint);}
+  .tetris-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
+  .tetris-controls button{
+    border:none;border-radius:13px;background:#f1eefb;color:var(--primary);
+    min-height:50px;font-family:inherit;font-size:22px;font-weight:800;cursor:pointer;
+    touch-action:manipulation;transition:transform .1s ease,background .1s ease;
+  }
+  .tetris-controls button:active{transform:scale(.95);background:#e5dcff;}
+  .tetris-best-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);}
+  .tetris-best-line .k{font-size:12px;color:var(--ink-soft);font-weight:600;}
+  .tetris-best-line b{font-size:26px;color:var(--primary);line-height:1.2;}
+  .tetris-recent{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
+  .tetris-recent-empty{font-size:12px;color:var(--ink-faint);padding:4px 0;}
+  .tetris-recent-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft);}
+  .tetris-recent-row b{font-size:14px;color:var(--ink);}
+  .tetris-ranking-summary{font-size:12px;line-height:1.6;color:var(--ink-soft);margin:-4px 0 10px;}
+  .tetris-ranking-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;}
+  .tetris-rank-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;background:#faf8f4;border:1px solid var(--line);border-radius:12px;padding:9px 10px;}
+  .tetris-rank-no{font-size:13px;font-weight:800;color:var(--ink-faint);text-align:center;}
+  .tetris-rank-main{min-width:0;}
+  .tetris-rank-main b{font-size:15px;color:var(--ink);}
+  .tetris-rank-main small{display:block;font-size:10px;color:var(--ink-soft);margin-top:2px;}
+  .tetris-rank-time{font-size:10px;color:var(--ink-faint);white-space:nowrap;}
+  .tetris-ranking-empty{text-align:center;font-size:13px;color:var(--ink-soft);padding:24px 0;}
+  @media (max-width:360px){
+    .tetris-board-wrap{width:min(54vw,210px);}
+    .tetris-controls button{min-height:44px;font-size:19px;}
+    .tetris-next-box{flex-basis:60px;}
+    .tetris-next-grid{width:46px;height:46px;}
   }
 
   /* 详情弹窗内容 */
@@ -1250,11 +1344,11 @@
       </div>
     </div>
 
-    <div class="hero" id="hero" style="cursor:pointer">
-      <div class="label">今日精力状态</div>
-      <div class="big" id="hero-score">—<span class="unit">/100</span></div>
-      <div class="mood" id="hero-mood">还没记录哦</div>
-      <div class="hint" id="hero-hint">点击进入记录</div>
+    <div class="hero note-hero" id="notes-entry" style="cursor:pointer">
+      <div class="label">每日小记</div>
+      <div class="note-hero-title">今天想记点什么？</div>
+      <div class="mood" id="notes-hero-mood">文字与心情，都可以慢慢写下来</div>
+      <div class="hint" id="notes-hero-hint">点击打开日历</div>
     </div>
 
     <div class="section-title">功能模块</div>
@@ -1390,6 +1484,51 @@
     </div>
   </div>
 
+  <!-- ============ 每日小记（独立顶级视图，日历为唯一展示入口） ============ -->
+  <div id="notes-view" class="hidden">
+    <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
+      <div class="back" id="notes-back"><span class="arr">←</span> 返回</div>
+      <div class="today-chip">每日小记</div>
+    </div>
+
+    <div class="card">
+      <h3>📔 每日小记</h3>
+      <div class="energy-history-nav">
+        <button class="btn small ghost" id="notes-prev">‹ 上一月</button>
+        <div class="energy-history-month" id="notes-month"></div>
+        <button class="btn small ghost" id="notes-next">下一月 ›</button>
+      </div>
+      <div class="energy-history-weekdays">
+        <div class="energy-history-weekday">一</div>
+        <div class="energy-history-weekday">二</div>
+        <div class="energy-history-weekday">三</div>
+        <div class="energy-history-weekday">四</div>
+        <div class="energy-history-weekday">五</div>
+        <div class="energy-history-weekday">六</div>
+        <div class="energy-history-weekday">日</div>
+      </div>
+      <div class="energy-month-grid" id="notes-calendar"></div>
+      <div class="cal-legend">点击任意日期查看或记录当天的小记</div>
+    </div>
+
+    <div class="card">
+      <h3>⚙️ 数据与提醒</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div class="row">
+          <button class="btn small ghost" id="notes-backup-btn">💾 备份数据</button>
+          <button class="btn small ghost" id="notes-restore-btn">📥 恢复数据</button>
+        </div>
+        <input type="file" id="notes-restore-file" accept=".json,application/json" style="display:none;">
+        <label class="field" style="margin:4px 0 6px;">每日小记提醒时间（可选）</label>
+        <div class="row">
+          <input type="time" id="notes-remind-time">
+          <button class="btn small" id="notes-remind-btn">保存提醒</button>
+        </div>
+        <div class="muted">文字与心情仅保存在本机；用「备份/恢复」可跨设备或重装后找回。</div>
+      </div>
+    </div>
+  </div>
+
   <!-- ============ 健身房Roi（独立顶级视图） ============ -->
   <div id="gym-view" class="hidden">
     <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
@@ -1477,6 +1616,57 @@
     </div>
   </div>
 
+  <!-- ============ 俄罗斯方块（独立顶级视图） ============ -->
+  <div id="tetris-view" class="hidden">
+    <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
+      <div class="back" id="tetris-back"><span class="arr">←</span> 返回</div>
+      <div class="today-chip">俄罗斯方块</div>
+    </div>
+
+    <div class="card tetris-card">
+      <div class="tetris-topline">
+        <div class="tetris-stats">
+          <div class="tetris-stat"><span class="k">分数</span><b id="tetris-score">0</b></div>
+          <div class="tetris-stat"><span class="k">等级</span><b id="tetris-level">1</b></div>
+          <div class="tetris-stat"><span class="k">消行</span><b id="tetris-lines">0</b></div>
+        </div>
+        <div class="tetris-next-box">
+          <span class="k">下一个</span>
+          <div class="tetris-next-grid" id="tetris-next"></div>
+        </div>
+      </div>
+      <div class="tetris-board-wrap">
+        <div class="tetris-board" id="tetris-board" aria-label="俄罗斯方块棋盘"></div>
+        <div class="tetris-overlay" id="tetris-overlay">
+          <div class="tetris-overlay-title" id="tetris-overlay-title">俄罗斯方块</div>
+          <div class="tetris-overlay-text" id="tetris-overlay-text">方向键或触控按钮操作</div>
+          <button class="btn tetris-start-btn" id="tetris-start">开始游戏</button>
+        </div>
+      </div>
+      <div class="tetris-actions">
+        <button class="btn small ghost" id="tetris-restart">重新开始</button>
+        <button class="btn small ghost" id="tetris-ranking-btn">排行榜</button>
+      </div>
+      <div class="tetris-help" id="tetris-help">键盘：← → 移动 · ↑ 旋转 · ↓ 加速 · 空格落底</div>
+    </div>
+
+    <div class="card">
+      <div class="tetris-controls" id="tetris-controls">
+        <button type="button" data-tetris-action="left" aria-label="左移">←</button>
+        <button type="button" data-tetris-action="rotate" aria-label="旋转">↻</button>
+        <button type="button" data-tetris-action="right" aria-label="右移">→</button>
+        <button type="button" data-tetris-action="down" aria-label="加速下落">↓</button>
+        <button type="button" data-tetris-action="drop" aria-label="直接落底">⤓</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🏆 个人成绩</h3>
+      <div class="tetris-best-line"><span class="k">历史最高分</span><b id="tetris-best">—</b></div>
+      <div class="tetris-recent" id="tetris-recent"></div>
+    </div>
+  </div>
+
   <!-- 生活工具集成入口：后续新工具只需追加到 LIFE_TOOLS 数组 -->
   <div class="modal-overlay" id="life-tools-modal" role="dialog" aria-modal="true" aria-labelledby="life-tools-title">
     <div class="modal-panel life-tools-panel">
@@ -1486,6 +1676,18 @@
       </div>
       <div class="muted" style="margin:-4px 0 12px;">把日常小事放在一处，按需进入。</div>
       <div class="life-tools-list" id="life-tools-list"></div>
+    </div>
+  </div>
+
+  <!-- 俄罗斯方块排行榜 -->
+  <div class="modal-overlay" id="tetris-ranking-modal">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h3>俄罗斯方块 · 排行榜</h3>
+        <button class="modal-close" id="tetris-ranking-close">&times;</button>
+      </div>
+      <div class="tetris-ranking-summary" id="tetris-ranking-summary"></div>
+      <div class="tetris-ranking-list" id="tetris-ranking-list"></div>
     </div>
   </div>
 
@@ -1680,6 +1882,17 @@
       <button class="modal-close" id="day-close">&times;</button>
     </div>
     <div id="day-detail"></div>
+  </div>
+</div>
+
+<!-- 每日小记：文字与心情 -->
+<div class="modal-overlay" id="note-modal">
+  <div class="modal-panel note-modal-panel">
+    <div class="modal-header">
+      <h3 id="note-modal-title">每日小记</h3>
+      <button class="modal-close" id="note-modal-close">&times;</button>
+    </div>
+    <div id="note-modal-body"></div>
   </div>
 </div>
 
@@ -1918,6 +2131,7 @@
 <script src="liuyao.bundle.js"></script>
 <script src="notify.bundle.js"></script>
 <script src="native.bundle.js"></script>
+<script src="tetris.bundle.js"></script>
 <!-- ============ 六爻记录页面（独立） ============ -->
 <div id="liuyao-history-view" class="view hidden">
   <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
@@ -2093,9 +2307,9 @@ function scoreTier(s){
 /* ---------------- 模块注册表 ---------------- */
 const modules = [
   {
-    id:'energy', name:'精力状态', icon:'⚡',
-    desc:'每天记录精力分数，看周/月波动',
-    active:true, render:openEnergy
+    id:'notes', name:'每日小记', icon:'📔',
+    desc:'用日历记录每天的文字与心情',
+    active:true, render:openNotes
   },
   {
     id:'bazi', name:'八字排盘', icon:'🔮',
@@ -2117,8 +2331,10 @@ function showView(id){
   document.getElementById('home-view').classList.toggle('hidden', id!=='home');
   document.getElementById('energy-view').classList.toggle('hidden', id!=='energy');
   document.getElementById('energy-history-view').classList.toggle('hidden', id!=='energy-history');
+  document.getElementById('notes-view').classList.toggle('hidden', id!=='notes');
   document.getElementById('gym-view').classList.toggle('hidden', id!=='gym');
   document.getElementById('travel-view').classList.toggle('hidden', id!=='travel');
+  document.getElementById('tetris-view').classList.toggle('hidden', id!=='tetris');
   document.getElementById('liuyao-view').classList.toggle('hidden', id!=='liuyao');
   document.getElementById('liuyao-history-view').classList.toggle('hidden', id!=='liuyao-history');
   document.getElementById('req-view').classList.toggle('hidden', id!=='req');
@@ -2126,11 +2342,14 @@ function showView(id){
   document.getElementById('bazi-records-view').classList.toggle('hidden', id!=='bazi-records');
   document.getElementById('bazi-info-view').classList.toggle('hidden', id!=='bazi-info');
   document.body.classList.toggle('bz-detail', id==='bazi-info');
-  if(id === 'travel') document.getElementById('req-float-btn').classList.add('hidden');
+  if(id === 'travel' || id === 'notes' || id === 'tetris') document.getElementById('req-float-btn').classList.add('hidden');
   else if(id !== 'bazi-records') document.getElementById('req-float-btn').classList.remove('hidden');
+  if(id !== 'tetris') stopTetrisGame();
   window.scrollTo(0,0);
   if(id==='energy') renderEnergy();
   if(id==='energy-history') renderEnergyHistory();
+  if(id==='notes') renderNotesView();
+  if(id==='tetris') startTetrisGame();
   if(id==='gym') renderGymView();
   if(id==='travel') renderTravelView();
   if(id==='liuyao') renderLiuyaoForm();
@@ -2159,7 +2378,9 @@ function currentPrimaryViewId(){
     ['bazi-form-view','bazi-form'],
     ['liuyao-view','liuyao'],
     ['energy-history-view','energy-history'],
+    ['notes-view','notes'],
     ['travel-view','travel'],
+    ['tetris-view','tetris'],
     ['gym-view','gym'],
     ['energy-view','energy'],
     ['home-view','home']
@@ -2256,12 +2477,9 @@ function renderHome(){
   // 注意：主界面右上角已改为「生活工具」入口按钮（#life-tools-entry-btn），
   // 原「今天 · X月X日」日期显示已取消（日期信息由「今日干支」卡片承担）。
   // 不要再往 #today-chip 写值 —— 该元素已不存在，写入会抛异常导致整页白屏。
-  const today = state.records[todayStr()];
-  const tier = scoreTier(today ? today.score : null);
-  document.getElementById('hero-score').innerHTML = (today?today.score:'—')+'<span class="unit">/100</span>';
-  document.getElementById('hero-mood').textContent = today ? tier.emoji+' '+tier.label : '还没记录哦';
-  document.getElementById('hero-hint').textContent = today ? '点击查看或修改' : '点击进入记录';
-  document.getElementById('hero').onclick = openEnergy;
+  // 主界面只保留「每日小记」入口，不在这里重复展示当天内容/心情。
+  const noteEntry = document.getElementById('notes-entry');
+  if(noteEntry) noteEntry.onclick = openNotes;
 
   const grid = document.getElementById('module-grid');
   grid.innerHTML = '';
@@ -2419,6 +2637,253 @@ function renderEnergyHistory(){
   }
 }
 
+/* ---------------- 每日小记 ---------------- */
+const NOTE_MOODS = [
+  { id:'happy', emoji:'😄', label:'开心' },
+  { id:'calm', emoji:'😌', label:'平静' },
+  { id:'okay', emoji:'🙂', label:'一般' },
+  { id:'low', emoji:'😔', label:'低落' },
+  { id:'tired', emoji:'😴', label:'疲惫' },
+  { id:'anxious', emoji:'😟', label:'焦虑' }
+];
+let notesYear = null;
+let notesMonth = null;
+let noteEditingDate = null;
+let noteDraftMood = '';
+
+function noteMoodMeta(id){
+  return NOTE_MOODS.find(item => item.id === id) || null;
+}
+function noteRecord(dateStr){
+  return state.records[dateStr] || null;
+}
+function noteContent(rec){
+  if(!rec) return '';
+  if(typeof rec.content === 'string') return rec.content;
+  return typeof rec.note === 'string' ? rec.note : '';
+}
+function noteMood(rec){
+  return rec && typeof rec.mood === 'string' ? rec.mood : '';
+}
+function noteHasEntry(rec){
+  return !!(noteContent(rec).trim() || noteMood(rec));
+}
+function noteDateLabel(dateStr){
+  const parts = dateStr.split('-').map(Number);
+  const date = new Date(parts[0], parts[1] - 1, parts[2]);
+  const weekdays = ['周日','周一','周二','周三','周四','周五','周六'];
+  return parts[0] + '年' + parts[1] + '月' + parts[2] + '日 · ' + weekdays[date.getDay()];
+}
+function openNotes(){
+  const now = new Date();
+  notesYear = now.getFullYear();
+  notesMonth = now.getMonth() + 1;
+  showView('notes');
+}
+function backFromNotes(){
+  showView('home');
+}
+function changeNotesMonth(delta){
+  if(notesYear == null || notesMonth == null){
+    const now = new Date();
+    notesYear = now.getFullYear();
+    notesMonth = now.getMonth() + 1;
+  }
+  const now = new Date();
+  const currentIndex = now.getFullYear() * 12 + now.getMonth();
+  const nextIndex = notesYear * 12 + (notesMonth - 1) + delta;
+  if(delta > 0 && nextIndex > currentIndex){
+    showToast('不能查看未来月份');
+    return;
+  }
+  const nextDate = new Date(Math.floor(nextIndex / 12), ((nextIndex % 12) + 12) % 12, 1);
+  notesYear = nextDate.getFullYear();
+  notesMonth = nextDate.getMonth() + 1;
+  renderNotesView();
+}
+function renderNotesView(){
+  if(notesYear == null || notesMonth == null){
+    const now = new Date();
+    notesYear = now.getFullYear();
+    notesMonth = now.getMonth() + 1;
+  }
+  const grid = document.getElementById('notes-calendar');
+  const current = new Date();
+  const currentIndex = current.getFullYear() * 12 + current.getMonth();
+  const monthIndex = notesYear * 12 + (notesMonth - 1);
+  document.getElementById('notes-month').textContent = notesYear + '年' + notesMonth + '月';
+  document.getElementById('notes-next').disabled = monthIndex >= currentIndex;
+  document.getElementById('notes-prev').disabled = false;
+  const remind = document.getElementById('notes-remind-time');
+  if(remind) remind.value = state.settings.remindTime || '';
+
+  const lead = (new Date(notesYear, notesMonth - 1, 1).getDay() + 6) % 7;
+  const daysInMonth = new Date(notesYear, notesMonth, 0).getDate();
+  const totalSlots = Math.ceil((lead + daysInMonth) / 7) * 7;
+  const pad = n => String(n).padStart(2, '0');
+  const today = todayStr();
+  grid.innerHTML = '';
+  for(let slot=0; slot<totalSlots; slot++){
+    const day = slot - lead + 1;
+    if(day < 1 || day > daysInMonth){
+      const blank = document.createElement('div');
+      blank.className = 'energy-month-blank';
+      grid.appendChild(blank);
+      continue;
+    }
+    const dateStr = notesYear + '-' + pad(notesMonth) + '-' + pad(day);
+    const rec = noteRecord(dateStr);
+    const mood = noteMoodMeta(noteMood(rec));
+    const hasText = noteContent(rec).trim() !== '';
+    const future = dateStr > today;
+    const cell = document.createElement('div');
+    cell.className = 'energy-month-day note-month-day' +
+      (dateStr === today ? ' today' : '') +
+      (future ? ' future' : '') +
+      (noteHasEntry(rec) ? ' recorded' : '');
+    cell.dataset.date = dateStr;
+    cell.innerHTML = '<div class="dn">' + day + '</div>' +
+      (mood
+        ? '<div class="note-mood-emoji" title="' + escapeHtmlAttr(mood.label) + '">' + mood.emoji + '</div>'
+        : '<div class="note-mood-empty">·</div>') +
+      (hasText
+        ? '<div class="note-content-dot"></div>'
+        : '<div class="note-content-dot" style="visibility:hidden;"></div>');
+    cell.onclick = () => {
+      if(future) return;
+      openNoteModal(dateStr);
+    };
+    grid.appendChild(cell);
+  }
+}
+function openNoteModal(dateStr){
+  if(dateStr > todayStr()){ showToast('未来日期不可记录'); return; }
+  noteEditingDate = dateStr;
+  const rec = noteRecord(dateStr);
+  noteDraftMood = noteMood(rec);
+  document.getElementById('note-modal-title').textContent = '每日小记';
+  renderNoteModal(dateStr);
+  document.getElementById('note-modal').classList.add('show');
+}
+function closeNoteModal(){
+  document.getElementById('note-modal').classList.remove('show');
+  noteEditingDate = null;
+  noteDraftMood = '';
+}
+function renderNoteModal(dateStr){
+  const rec = noteRecord(dateStr);
+  const latest = rec && rec.updatedAt ? new Date(rec.updatedAt) : null;
+  const body = document.getElementById('note-modal-body');
+  body.innerHTML =
+    '<div class="note-date-label">' + escapeHtml(noteDateLabel(dateStr)) + '</div>' +
+    '<label class="field" style="margin-top:0;">今日心情</label>' +
+    '<div class="note-mood-list" id="note-mood-list">' +
+      NOTE_MOODS.map(mood =>
+        '<button type="button" class="note-mood-btn' + (noteDraftMood === mood.id ? ' active' : '') +
+        '" data-note-mood="' + mood.id + '"><span class="emoji">' + mood.emoji + '</span>' + mood.label + '</button>'
+      ).join('') +
+    '</div>' +
+    '<label class="field">小记内容</label>' +
+    '<textarea id="note-content" class="note-content-area" maxlength="5000" placeholder="今天发生了什么、想记住什么…"></textarea>' +
+    '<div class="note-updated">' + (latest ? '上次保存：' + escapeHtml(latest.toLocaleString('zh-CN')) : '还没有保存过') + '</div>' +
+    '<div class="prompt-actions">' +
+      '<button class="btn ghost" id="note-cancel">取消</button>' +
+      '<button class="btn" id="note-save">保存</button>' +
+    '</div>';
+  const textarea = document.getElementById('note-content');
+  textarea.value = noteContent(rec);
+  body.querySelectorAll('[data-note-mood]').forEach(button => {
+    button.onclick = () => {
+      noteDraftMood = noteDraftMood === button.dataset.noteMood ? '' : button.dataset.noteMood;
+      body.querySelectorAll('[data-note-mood]').forEach(item => {
+        item.classList.toggle('active', item.dataset.noteMood === noteDraftMood);
+      });
+    };
+  });
+  document.getElementById('note-cancel').onclick = closeNoteModal;
+  document.getElementById('note-save').onclick = () => saveNote(dateStr);
+}
+function saveNote(dateStr){
+  if(dateStr > todayStr()){ showToast('未来日期不可记录'); return; }
+  const textarea = document.getElementById('note-content');
+  const rec = Object.assign({}, state.records[dateStr] || {});
+  rec.content = textarea ? textarea.value.slice(0, 5000) : '';
+  rec.mood = noteDraftMood;
+  rec.updatedAt = Date.now();
+  state.records[dateStr] = rec;
+  saveState();
+  closeNoteModal();
+  renderNotesView();
+  showToast('每日小记已保存');
+}
+
+document.getElementById('notes-back').addEventListener('click', backFromNotes);
+document.getElementById('notes-prev').addEventListener('click', ()=>changeNotesMonth(-1));
+document.getElementById('notes-next').addEventListener('click', ()=>changeNotesMonth(1));
+document.getElementById('note-modal-close').addEventListener('click', closeNoteModal);
+document.getElementById('note-modal').addEventListener('click', (event)=>{
+  if(event.target === document.getElementById('note-modal')) closeNoteModal();
+});
+document.getElementById('notes-backup-btn').addEventListener('click', async ()=>{
+  const json = JSON.stringify(state);
+  const blob = new Blob([json], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '观己备份_' + todayStr() + '.json';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+  if(window.Native && Native.isNative()){
+    try{ await Native.writeBackup(json); }
+    catch(e){}
+  }
+  showToast('备份文件已下载');
+});
+document.getElementById('notes-restore-btn').addEventListener('click', ()=>{
+  document.getElementById('notes-restore-file').click();
+});
+document.getElementById('notes-restore-file').addEventListener('change', (event)=>{
+  const file = event.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      if(!data || typeof data.records !== 'object'){ showToast('备份文件格式不对'); return; }
+      state = Object.assign({records:{}, settings:{remindTime:'', lowThreshold:40}}, data);
+      saveState();
+      renderHome();
+      renderNotesView();
+      showToast('数据恢复成功');
+    }catch(err){ showToast('恢复失败：' + err.message); }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+});
+document.getElementById('notes-remind-btn').addEventListener('click', async ()=>{
+  const t = document.getElementById('notes-remind-time').value;
+  state.settings.remindTime = t;
+  saveState();
+  if(t){
+    const [h,m] = t.split(':').map(Number);
+    if(window.Notify && Notify.isNative()){
+      const ok = await Notify.requestPermission();
+      if(!ok){ showToast('通知权限被拒绝，请到系统设置允许通知'); return; }
+      await Notify.scheduleDaily(h, m);
+      showToast('已设置每日 ' + t + ' 提醒');
+    } else if('Notification' in window){
+      if(Notification.permission === 'default') Notification.requestPermission();
+      showToast('已设置每日 ' + t + ' 提醒');
+    } else {
+      showToast('已保存 ' + t + '，当前环境不支持系统通知');
+    }
+  } else {
+    if(window.Notify && Notify.isNative()) await Notify.cancelRemind();
+    showToast('已关闭提醒');
+  }
+});
+
 /* ---------------- 健身房Roi ---------------- */
 // 口径常量：年卡价格与到期日按需求写死为具名常量，避免散落魔法数字。
 const GYM_CARD_PRICE = 2920;              // 年卡价格（元）
@@ -2441,7 +2906,10 @@ function gymLoad(){
       if(!rec || typeof rec !== 'object') return;                 // 缺字段/脏数据直接跳过，不抛错
       const minutes = Number(rec.minutes);
       if(!isFinite(minutes) || minutes <= 0) return;
-      clean[k] = { minutes: Math.round(minutes) };
+      clean[k] = {
+        minutes: Math.round(minutes),
+        note: typeof rec.note === 'string' ? rec.note.slice(0, 2000) : ''
+      };
     });
     return { sessions: clean };
   }catch(e){ return { sessions:{} }; }
@@ -2512,15 +2980,26 @@ function gymChangeMonth(delta){
   gymMonth = nextDate.getMonth() + 1;
   renderGymView();
 }
+function gymDayRecord(dateStr){
+  return gymState.sessions[dateStr] || null;
+}
 function gymDayDetail(dateStr){
-  const rec = gymState.sessions[dateStr] || null;
+  const rec = gymDayRecord(dateStr);
   return rec ? rec.minutes : null;
 }
-// 同一天只允许一条记录：已有则覆盖
+// 同一天只允许一条记录：时长与备注共用同一条记录，改时长不能抹掉备注。
 function gymSetDay(dateStr, minutes){
   const m = Math.round(Number(minutes));
   if(!isFinite(m) || m <= 0){ showToast('请输入大于 0 的整数分钟'); return false; }
-  gymState.sessions[dateStr] = { minutes: m };
+  const prev = gymState.sessions[dateStr] || {};
+  gymState.sessions[dateStr] = Object.assign({}, prev, { minutes:m });
+  gymSave();
+  return true;
+}
+function gymSetNote(dateStr, note){
+  const rec = gymState.sessions[dateStr];
+  if(!rec || !rec.minutes){ showToast('请先记录当天的训练时长'); return false; }
+  rec.note = String(note == null ? '' : note).slice(0, 2000);
   gymSave();
   return true;
 }
@@ -2573,13 +3052,15 @@ function renderGymView(){
       continue;
     }
     const dateStr = gymYear + '-' + pad(gymMonth) + '-' + pad(day);
-    const minutes = gymDayDetail(dateStr);
+    const rec = gymDayRecord(dateStr);
+    const minutes = rec ? rec.minutes : null;
+    const hasNote = !!(rec && rec.note && rec.note.trim());
     const future = dateStr > today;
     const cell = document.createElement('div');
     cell.className = 'energy-month-day gym-month-day' + (dateStr===today?' today':'') +
-      (future?' future':'') + (minutes?' recorded':'');
+      (future?' future':'') + (minutes?' recorded':'') + (hasNote?' noted':'');
     cell.dataset.date = dateStr;
-    cell.innerHTML = '<div class="dn">' + day + '</div>' +
+    cell.innerHTML = '<div class="dn">' + day + (hasNote ? '<span class="gym-note-mark" title="有训练备注">✎</span>' : '') + '</div>' +
       (minutes
         ? '<div class="gym-day-dot"></div><div class="gym-day-minutes">' + escapeHtml(formatMinutesCompact(minutes)) + '</div>'
         : '<div class="energy-history-placeholder">—</div>');
@@ -2598,18 +3079,33 @@ function openGymView(){
 function backFromGym(){ showView('home'); }
 
 function openGymDayDetail(dateStr){
-  const minutes = gymDayDetail(dateStr);
-  document.getElementById('gym-day-title').textContent = dateStr + ' 出勤';
+  const rec = gymDayRecord(dateStr);
+  const minutes = rec ? rec.minutes : null;
+  const note = rec && typeof rec.note === 'string' ? rec.note : '';
+  document.getElementById('gym-day-title').textContent = dateStr + ' 训练记录';
   const body = document.getElementById('gym-day-body');
   body.innerHTML =
-    '<div class="gym-day-row"><span class="k">时长</span><span class="v">' +
+    '<div class="gym-day-row"><span class="k">训练时长</span><span class="v">' +
       (minutes ? escapeHtml(formatMinutesCN(minutes)) : '未记录') + '</span></div>' +
-    '<div class="prompt-actions">' +
-      (minutes ? '<button class="btn small ghost" id="gym-day-del" style="flex:1;">删除记录</button>' : '') +
-      '<button class="btn small" id="gym-day-edit" style="flex:1;">' + (minutes ? '修改时长' : '记录时长') + '</button>' +
+    '<label class="field">训练备注</label>' +
+    '<textarea id="gym-day-note" class="gym-note-area" maxlength="2000" placeholder="今天练了什么、动作、组数、感受…">' +
+      escapeHtml(note) + '</textarea>' +
+    '<div class="gym-note-hint">备注与当天时长绑定保存；修改时长不会覆盖备注。</div>' +
+    '<div class="prompt-actions" style="flex-wrap:wrap;">' +
+      '<button class="btn small ghost" id="gym-day-edit" style="flex:1;min-width:104px;">' + (minutes ? '修改时长' : '记录时长') + '</button>' +
+      '<button class="btn small" id="gym-day-save-note" style="flex:1;min-width:104px;">保存备注</button>' +
+      (minutes ? '<button class="btn small ghost" id="gym-day-del" style="flex:1;min-width:104px;color:#d9534f;">删除记录</button>' : '') +
     '</div>';
   const editBtn = document.getElementById('gym-day-edit');
   if(editBtn) editBtn.addEventListener('click', () => gymEditDay(dateStr));
+  const saveNoteBtn = document.getElementById('gym-day-save-note');
+  if(saveNoteBtn) saveNoteBtn.addEventListener('click', () => {
+    const textarea = document.getElementById('gym-day-note');
+    if(!gymSetNote(dateStr, textarea ? textarea.value : '')) return;
+    closeGymDayDetail();
+    renderGymView();
+    showToast('训练备注已保存');
+  });
   const delBtn = document.getElementById('gym-day-del');
   if(delBtn) delBtn.addEventListener('click', () => {
     gymDeleteDay(dateStr);
@@ -2655,7 +3151,8 @@ document.getElementById('gym-day-modal').addEventListener('click', (e)=>{
 // 扩展方式：后续新增生活工具时，只在这里追加一项即可，入口与列表无需重复改造。
 const LIFE_TOOLS = [
   { id:'gym', icon:'🏋️', name:'健身房 ROI', desc:'年卡回本、出勤月历与单次成本', open:openGymView },
-  { id:'travel', icon:'🧳', name:'出差 / 旅行清单', desc:'模板化整理物品，勾选准备进度', open:openTravelList }
+  { id:'travel', icon:'🧳', name:'出差 / 旅行清单', desc:'模板化整理物品，勾选准备进度', open:openTravelList },
+  { id:'tetris', icon:'🧱', name:'俄罗斯方块', desc:'经典方块消除，记录个人历史最高分', open:openTetrisGame }
 ];
 
 function renderLifeTools(){
@@ -3126,6 +3623,333 @@ document.getElementById('travel-template-select').addEventListener('change', (e)
 document.querySelectorAll('#travel-tabs .tab').forEach(tab => {
   tab.addEventListener('click', () => travelSetTab(tab.dataset.travelTab));
 });
+
+/* ---------------- 俄罗斯方块 ---------------- */
+const TETRIS_STORAGE_KEY = 'guanji_tetris_v1';
+const TETRIS_MAX_RECORDS = 50;
+let tetrisGame = null;
+let tetrisRunning = false;
+let tetrisPaused = false;
+let tetrisRaf = null;
+let tetrisLast = 0;
+let tetrisRecorded = false;
+
+function tetrisLoad(){
+  const empty = { best:0, records:[] };
+  try{
+    const raw = localStorage.getItem(TETRIS_STORAGE_KEY);
+    if(!raw) return empty;
+    const data = JSON.parse(raw);
+    if(!data || typeof data !== 'object') return empty;
+    const records = (Array.isArray(data.records) ? data.records : []).map(item => {
+      if(!item || typeof item !== 'object') return null;
+      const score = Number(item.score);
+      const lines = Number(item.lines);
+      const level = Number(item.level);
+      if(!isFinite(score) || score < 0) return null;
+      return {
+        score:Math.round(score),
+        lines:isFinite(lines) && lines >= 0 ? Math.round(lines) : 0,
+        level:isFinite(level) && level >= 1 ? Math.round(level) : 1,
+        at:Number(item.at) || Date.now()
+      };
+    }).filter(Boolean).slice(0, TETRIS_MAX_RECORDS);
+    const best = Math.max(Number(data.best) || 0, ...records.map(item => item.score), 0);
+    return { best, records };
+  }catch(e){ return empty; }
+}
+function tetrisSave(data){
+  try{ localStorage.setItem(TETRIS_STORAGE_KEY, JSON.stringify(data)); }
+  catch(e){ showToast('排行榜保存失败'); }
+}
+function tetrisFormatTime(at){
+  const d = new Date(Number(at) || Date.now());
+  const pad = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+    ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function tetrisRecordResult(result){
+  if(tetrisRecorded) return;
+  tetrisRecorded = true;
+  const data = tetrisLoad();
+  const record = {
+    score: Math.max(0, Math.round(Number(result && result.score) || 0)),
+    lines: Math.max(0, Math.round(Number(result && result.lines) || 0)),
+    level: Math.max(1, Math.round(Number(result && result.level) || 1)),
+    at: Date.now()
+  };
+  data.records.unshift(record);
+  data.records = data.records.slice(0, TETRIS_MAX_RECORDS);
+  data.best = Math.max(data.best || 0, record.score);
+  tetrisSave(data);
+  renderTetrisMeta();
+}
+function renderTetrisMeta(){
+  const data = tetrisLoad();
+  const bestEl = document.getElementById('tetris-best');
+  if(bestEl) bestEl.textContent = data.best ? data.best + ' 分' : '—';
+  const recent = document.getElementById('tetris-recent');
+  if(!recent) return;
+  if(!data.records.length){
+    recent.innerHTML = '<div class="tetris-recent-empty">还没有成绩，先来一局吧。</div>';
+    return;
+  }
+  recent.innerHTML = data.records.slice(0, 3).map((record, index) =>
+    '<div class="tetris-recent-row"><span>#' + (index + 1) + ' · ' + tetrisFormatTime(record.at) + '</span><b>' +
+      record.score + ' 分</b></div>'
+  ).join('');
+}
+function initTetrisBoard(){
+  const board = document.getElementById('tetris-board');
+  if(board && board.children.length !== 200){
+    board.innerHTML = '';
+    for(let i=0; i<200; i++){
+      const cell = document.createElement('div');
+      cell.className = 'tetris-cell';
+      board.appendChild(cell);
+    }
+  }
+  const next = document.getElementById('tetris-next');
+  if(next && next.children.length !== 16){
+    next.innerHTML = '';
+    for(let i=0; i<16; i++){
+      const cell = document.createElement('div');
+      cell.className = 'tetris-next-cell';
+      next.appendChild(cell);
+    }
+  }
+}
+function renderTetrisBoard(){
+  initTetrisBoard();
+  const board = document.getElementById('tetris-board');
+  if(!board) return;
+  const cells = [...board.children];
+  const currentCells = new Set();
+  const ghostCells = new Set();
+  if(tetrisGame && tetrisGame.current){
+    const current = tetrisGame.current;
+    const ghostY = tetrisGame.getGhostY();
+    current.matrix.forEach((row, rowIndex) => {
+      row.forEach((value, colIndex) => {
+        if(!value) return;
+        currentCells.add((current.y + rowIndex) + ',' + (current.x + colIndex));
+        ghostCells.add((ghostY + rowIndex) + ',' + (current.x + colIndex));
+      });
+    });
+  }
+  cells.forEach((cell, index) => {
+    const row = Math.floor(index / 10);
+    const col = index % 10;
+    const key = row + ',' + col;
+    let type = tetrisGame && tetrisGame.board[row] && tetrisGame.board[row][col];
+    let ghost = false;
+    if(!type && currentCells.has(key) && tetrisGame && tetrisGame.current){
+      type = tetrisGame.current.type;
+    }else if(!type && ghostCells.has(key) && tetrisGame && tetrisGame.current){
+      type = tetrisGame.current.type;
+      ghost = true;
+    }
+    cell.className = 'tetris-cell' + (type ? ' t-' + type : '') + (ghost ? ' ghost' : '');
+  });
+}
+function renderTetrisNext(){
+  initTetrisBoard();
+  const box = document.getElementById('tetris-next');
+  if(!box) return;
+  const cells = [...box.children];
+  const type = tetrisGame ? tetrisGame.nextType : null;
+  const shape = type && window.Tetris ? Tetris.SHAPES[type] : null;
+  const offset = shape ? Math.floor((4 - shape[0].length) / 2) : 0;
+  cells.forEach((cell, index) => {
+    const row = Math.floor(index / 4);
+    const col = index % 4;
+    const value = shape && shape[row - 1] && shape[row - 1][col - offset];
+    cell.className = 'tetris-next-cell' + (value && type ? ' t-' + type : '');
+    cell.style.background = value && type && window.Tetris ? Tetris.COLORS[type] : '';
+  });
+}
+function updateTetrisStats(){
+  const game = tetrisGame;
+  document.getElementById('tetris-score').textContent = String(game ? game.score : 0);
+  document.getElementById('tetris-level').textContent = String(game ? game.level : 1);
+  document.getElementById('tetris-lines').textContent = String(game ? game.lines : 0);
+}
+function hideTetrisOverlay(){
+  document.getElementById('tetris-overlay').classList.add('hidden');
+}
+function showTetrisOverlay(mode){
+  const overlay = document.getElementById('tetris-overlay');
+  const title = document.getElementById('tetris-overlay-title');
+  const text = document.getElementById('tetris-overlay-text');
+  const button = document.getElementById('tetris-start');
+  overlay.classList.remove('hidden');
+  if(mode === 'gameover'){
+    title.textContent = '游戏结束';
+    text.textContent = '本局 ' + tetrisGame.score + ' 分 · 消除 ' + tetrisGame.lines + ' 行';
+    button.textContent = '再来一局';
+  }else{
+    title.textContent = '俄罗斯方块';
+    text.textContent = '七种方块 · 满行消除 · 分数越高速度越快';
+    button.textContent = '开始游戏';
+  }
+}
+function scheduleTetrisFrame(){
+  if(!tetrisRunning || tetrisPaused || !tetrisGame) return;
+  tetrisRaf = window.requestAnimationFrame
+    ? window.requestAnimationFrame(tetrisLoop)
+    : window.setTimeout(()=>tetrisLoop(Date.now()), 16);
+}
+function tetrisLoop(ts){
+  if(!tetrisRunning || tetrisPaused || !tetrisGame) return;
+  if(!tetrisLast) tetrisLast = ts;
+  const delta = Math.max(0, Math.min(ts - tetrisLast, 120));
+  tetrisLast = ts;
+  tetrisGame.tick(delta);
+  renderTetrisBoard();
+  renderTetrisNext();
+  updateTetrisStats();
+  if(tetrisGame.gameOver){ finishTetrisGame(); return; }
+  scheduleTetrisFrame();
+}
+function startTetrisGame(){
+  if(!window.Tetris || !Tetris.Game){
+    showToast('俄罗斯方块引擎未加载');
+    return;
+  }
+  stopTetrisGame();
+  initTetrisBoard();
+  tetrisGame = new Tetris.Game({ rng:Math.random });
+  tetrisGame.start();
+  tetrisRunning = true;
+  tetrisPaused = false;
+  tetrisRecorded = false;
+  tetrisLast = 0;
+  renderTetrisBoard();
+  renderTetrisNext();
+  updateTetrisStats();
+  renderTetrisMeta();
+  hideTetrisOverlay();
+  scheduleTetrisFrame();
+}
+function stopTetrisGame(){
+  tetrisRunning = false;
+  tetrisPaused = false;
+  if(tetrisRaf != null){
+    if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
+    else window.clearTimeout(tetrisRaf);
+    tetrisRaf = null;
+  }
+  tetrisGame = null;
+  tetrisLast = 0;
+}
+function finishTetrisGame(){
+  if(!tetrisGame) return;
+  tetrisRunning = false;
+  if(tetrisRaf != null){
+    if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
+    else window.clearTimeout(tetrisRaf);
+    tetrisRaf = null;
+  }
+  tetrisRecordResult(tetrisGame);
+  renderTetrisBoard();
+  renderTetrisNext();
+  updateTetrisStats();
+  renderTetrisMeta();
+  showTetrisOverlay('gameover');
+}
+function tetrisAfterAction(){
+  if(!tetrisGame) return;
+  renderTetrisBoard();
+  renderTetrisNext();
+  updateTetrisStats();
+  if(tetrisGame.gameOver) finishTetrisGame();
+}
+function openTetrisGame(){
+  showView('tetris');
+}
+function backFromTetris(){
+  stopTetrisGame();
+  showView('home');
+  openLifeTools();
+}
+function renderTetrisRanking(){
+  const data = tetrisLoad();
+  const summary = document.getElementById('tetris-ranking-summary');
+  if(summary) summary.textContent = '历史最高分 ' + (data.best || 0) + ' 分 · 共 ' + data.records.length + ' 局';
+  const list = document.getElementById('tetris-ranking-list');
+  if(!list) return;
+  if(!data.records.length){
+    list.innerHTML = '<div class="tetris-ranking-empty">还没有历史成绩，先完成一局吧。</div>';
+    return;
+  }
+  const sorted = data.records.slice().sort((a,b)=>b.score - a.score || a.at - b.at).slice(0, 10);
+  list.innerHTML = sorted.map((record, index) =>
+    '<div class="tetris-rank-row">' +
+      '<div class="tetris-rank-no">' + (index + 1) + '</div>' +
+      '<div class="tetris-rank-main"><b>' + record.score + ' 分</b><small>等级 ' + record.level + ' · 消除 ' + record.lines + ' 行</small></div>' +
+      '<div class="tetris-rank-time">' + tetrisFormatTime(record.at) + '</div>' +
+    '</div>'
+  ).join('');
+}
+function openTetrisRanking(){
+  if(tetrisRunning && tetrisGame && !tetrisGame.gameOver){
+    tetrisPaused = true;
+    if(tetrisRaf != null){
+      if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
+      else window.clearTimeout(tetrisRaf);
+      tetrisRaf = null;
+    }
+  }
+  renderTetrisRanking();
+  document.getElementById('tetris-ranking-modal').classList.add('show');
+}
+function closeTetrisRanking(){
+  document.getElementById('tetris-ranking-modal').classList.remove('show');
+  if(tetrisPaused && tetrisGame && !tetrisGame.gameOver && !document.getElementById('tetris-view').classList.contains('hidden')){
+    tetrisPaused = false;
+    tetrisRunning = true;
+    tetrisLast = 0;
+    scheduleTetrisFrame();
+  }
+}
+document.getElementById('tetris-back').addEventListener('click', backFromTetris);
+document.getElementById('tetris-start').addEventListener('click', startTetrisGame);
+document.getElementById('tetris-restart').addEventListener('click', startTetrisGame);
+document.getElementById('tetris-ranking-btn').addEventListener('click', openTetrisRanking);
+document.getElementById('tetris-ranking-close').addEventListener('click', closeTetrisRanking);
+document.getElementById('tetris-ranking-modal').addEventListener('click', (event)=>{
+  if(event.target === document.getElementById('tetris-ranking-modal')) closeTetrisRanking();
+});
+document.querySelectorAll('[data-tetris-action]').forEach(button => {
+  button.addEventListener('click', () => {
+    if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver) return;
+    const action = button.dataset.tetrisAction;
+    if(action === 'left') tetrisGame.move(-1);
+    else if(action === 'right') tetrisGame.move(1);
+    else if(action === 'rotate') tetrisGame.rotate(1);
+    else if(action === 'down') tetrisGame.softDrop();
+    else if(action === 'drop') tetrisGame.hardDrop();
+    tetrisAfterAction();
+  });
+});
+document.addEventListener('keydown', (event) => {
+  if(document.getElementById('tetris-view').classList.contains('hidden')) return;
+  if(document.getElementById('tetris-ranking-modal').classList.contains('show')) return;
+  const key = event.key;
+  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(key)) event.preventDefault();
+  if(!tetrisGame || tetrisGame.gameOver || !tetrisRunning){
+    if(key === 'Enter' || key === ' ') startTetrisGame();
+    return;
+  }
+  if(key === 'ArrowLeft') tetrisGame.move(-1);
+  else if(key === 'ArrowRight') tetrisGame.move(1);
+  else if(key === 'ArrowUp' && !event.repeat) tetrisGame.rotate(1);
+  else if(key === 'ArrowDown') tetrisGame.softDrop();
+  else if(key === ' ' && !event.repeat) tetrisGame.hardDrop();
+  else return;
+  tetrisAfterAction();
+});
+renderTetrisMeta();
 
 document.getElementById('energy-history-btn').addEventListener('click', openEnergyHistory);
 document.getElementById('energy-history-back').addEventListener('click', backFromEnergyHistory);
@@ -3643,6 +4467,14 @@ function handleBack(){
     closeLifeTools();
     return;
   }
+  if(document.getElementById('note-modal').classList.contains('show')){
+    closeNoteModal();
+    return;
+  }
+  if(document.getElementById('tetris-ranking-modal').classList.contains('show')){
+    closeTetrisRanking();
+    return;
+  }
   if(document.getElementById('bz-event-modal').classList.contains('show')){
     closeBaziEventModal();
     return;
@@ -3691,7 +4523,9 @@ function handleBack(){
   const liuyaoVisible = !document.getElementById('liuyao-view').classList.contains('hidden');
   const liuyaoResultVisible = liuyaoVisible && !document.getElementById('liuyao-result-view').classList.contains('hidden');
   const energyHistoryVisible = !document.getElementById('energy-history-view').classList.contains('hidden');
+  const notesVisible = !document.getElementById('notes-view').classList.contains('hidden');
   const travelVisible = !document.getElementById('travel-view').classList.contains('hidden');
+  const tetrisVisible = !document.getElementById('tetris-view').classList.contains('hidden');
   const gymVisible = !document.getElementById('gym-view').classList.contains('hidden');
   const energyVisible = !document.getElementById('energy-view').classList.contains('hidden');
   const baziFormVisible = !document.getElementById('bazi-form-view').classList.contains('hidden');
@@ -3707,10 +4541,14 @@ function handleBack(){
     showView('bazi-records');
   } else if(baziFormVisible){
     backFromBaziForm();  // 排盘页回它自己的来源页（主界面 / 命例记录 / 命盘信息页）
+  } else if(notesVisible){
+    backFromNotes();
   } else if(energyHistoryVisible){
     backFromEnergyHistory();
   } else if(travelVisible){
     backFromTravel();    // 出差/旅行清单是独立顶级视图 → 回主界面
+  } else if(tetrisVisible){
+    backFromTetris();    // 游戏返回生活工具面板
   } else if(gymVisible){
     backFromGym();       // 健身房Roi 是独立顶级视图 → 回主界面
   } else if(energyVisible || liuyaoVisible || baziRecordsVisible){

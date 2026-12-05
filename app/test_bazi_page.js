@@ -611,10 +611,10 @@ check('冷启动时卡片已有四柱内容（未经过 showView）',
   document.getElementById('ganzhi-clock').textContent.length > 0);
 
 const gzCard = document.getElementById('ganzhi-today-card');
-const gzHero = document.getElementById('hero');
+const gzEntry = document.getElementById('notes-entry');
 check('今日干支卡片存在', !!gzCard);
-check('今日干支卡片位于 #hero 之前（主界面第一张卡片）',
-  !!gzCard && !!gzHero && !!(gzCard.compareDocumentPosition(gzHero) & window.Node.DOCUMENT_POSITION_FOLLOWING));
+check('今日干支卡片位于每日小记入口之前（主界面第一张卡片）',
+  !!gzCard && !!gzEntry && !!(gzCard.compareDocumentPosition(gzEntry) & window.Node.DOCUMENT_POSITION_FOLLOWING));
 check('今日干支卡片不是 .mod-card（不影响模块注册表遍历）',
   !!gzCard && !gzCard.classList.contains('mod-card') && gzCard.className.indexOf('mod-card') < 0);
 check('今日干支卡片标题为「今日干支」',

@@ -46,7 +46,7 @@ document.getElementById('ly-history-btn').click();
 window.showView('bazi-records');
 check('切到八字页面时起卦记录已隐藏', visible('bazi-records-view') && !visible('liuyao-history-view'));
 
-const primaryViews = ['home', 'energy', 'energy-history', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req', 'gym', 'travel'];
+const primaryViews = ['home', 'notes', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req', 'gym', 'travel'];
 primaryViews.forEach(id => {
   window.showView(id);
   check('切到 '+id+' 时其他顶级页面全部隐藏', primaryViews.every(other => {
@@ -60,10 +60,14 @@ document.getElementById('req-float-btn').click();
 window.handleBack();
 check('需求页返回键回到打开它的八字页面', visible('bazi-info-view') && !visible('req-view'));
 
-window.showView('energy');
-document.getElementById('energy-history-btn').click();
+window.showView('notes');
+window.openNoteModal(window.todayStr());
+check('每日小记弹窗已打开且位于日历页之上', document.getElementById('note-modal').classList.contains('show') && visible('notes-view'));
 window.handleBack();
-check('精力历史页返回键回到精力状态页而不是主界面', visible('energy-view') && !visible('energy-history-view') && !visible('home-view'));
+check('返回键只关闭每日小记弹窗', !document.getElementById('note-modal').classList.contains('show'));
+check('关小记弹窗后仍停留在每日小记页', visible('notes-view') && !visible('home-view'));
+window.handleBack();
+check('再次返回才离开每日小记页回到主界面', visible('home-view') && !visible('notes-view'));
 
 window.showView('liuyao');
 document.getElementById('liuyao-cast-view').classList.add('hidden');
@@ -99,15 +103,15 @@ window.localStorage.setItem('guanji_bazi_persons_v1', JSON.stringify([
   { id:'p2', name:'波二', gender:'female', calendarType:'solar', solarDate:'1985-03-02', time:'13:00', groupId:'group_1', createdAt:2 }
 ]));
 
-// 第 1 条：精力状态 → 日期详情弹窗
-window.showView('energy');
-window.openDayDetail(window.todayStr());
-check('日期详情弹窗已打开且位于精力页之上', document.getElementById('day-modal').classList.contains('show') && visible('energy-view'));
+// 第 1 条：每日小记 → 文字/心情弹窗
+window.showView('notes');
+window.openNoteModal(window.todayStr());
+check('小记编辑弹窗已打开且位于日历页之上', document.getElementById('note-modal').classList.contains('show') && visible('notes-view'));
 window.handleBack();
-check('第1条：返回键只关闭日期详情弹窗', !document.getElementById('day-modal').classList.contains('show'));
-check('第1条：关弹窗后仍停留在精力状态页，背景未跳回主界面', visible('energy-view') && !visible('home-view'));
+check('第1条：返回键只关闭小记编辑弹窗', !document.getElementById('note-modal').classList.contains('show'));
+check('第1条：关弹窗后仍停留在每日小记页，背景未跳回主界面', visible('notes-view') && !visible('home-view'));
 window.handleBack();
-check('第1条：再次返回才离开精力状态页回到主界面', visible('home-view') && !visible('energy-view'));
+check('第1条：再次返回才离开每日小记页回到主界面', visible('home-view') && !visible('notes-view'));
 
 // 第 2 条：命例记录 → 长按命例（操作菜单）
 window.openBaziRecords();
