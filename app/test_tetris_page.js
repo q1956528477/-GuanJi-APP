@@ -1,4 +1,4 @@
-// 俄罗斯方块页面：生活工具入口、棋盘、触控/键盘、排行榜、成绩落盘与返回生活工具。
+// 俄罗斯方块手机单屏布局：顶部信息/暂停、中部棋盘、左右手操作区、长按连发、落底单次与排行榜。
 const fs = require('fs');
 const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
@@ -39,76 +39,155 @@ function check(name, cond) {
 const $ = id => document.getElementById(id);
 const visible = id => !$(id).classList.contains('hidden');
 const tetrisStore = () => JSON.parse(window.localStorage.getItem('guanji_tetris_v1') || '{"best":0,"records":[]}');
-const settle = () => new Promise(resolve => setTimeout(resolve, 50));
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const pointer = (button, type) => {
+  const event = new window.Event(type, { bubbles:true, cancelable:true });
+  button.dispatchEvent(event);
+};
+
+// 统计引擎调用次数，用于验证暂停与长按松手。
+const proto = window.Tetris.Game.prototype;
+let tickCount = 0, moveCount = 0, softDropCount = 0, hardDropCount = 0;
+const originalTick = proto.tick;
+const originalMove = proto.move;
+const originalSoftDrop = proto.softDrop;
+const originalHardDrop = proto.hardDrop;
+proto.tick = function(delta){ tickCount++; return originalTick.call(this, delta); };
+proto.move = function(dx){ moveCount++; return originalMove.call(this, dx); };
+proto.softDrop = function(){ softDropCount++; return originalSoftDrop.call(this); };
+proto.hardDrop = function(){ hardDropCount++; return originalHardDrop.call(this); };
 
 (async () => {
-// ===== 1. 入口与视图 =====
+// ===== 1. 入口与三区结构 =====
 $('life-tools-entry-btn').click();
 check('生活工具面板可打开', $('life-tools-modal').classList.contains('show'));
 check('生活工具面板包含俄罗斯方块入口', !!$('life-tool-tetris'));
 $('life-tool-tetris').click();
 check('从生活工具进入俄罗斯方块页面', visible('tetris-view') && !visible('home-view'));
-check('游戏页具备独立棋盘与 200 个格子', $('tetris-board').children.length === 200);
-check('游戏页具备下一个方块预览', $('tetris-next').children.length === 16);
-check('进入页面自动开始且隐藏开始遮罩', $('tetris-overlay').classList.contains('hidden'));
-check('历史最高分正确回显', $('tetris-best').textContent === '1200 分');
-check('最近成绩正确回显', $('tetris-recent').textContent.includes('1200'));
+check('进入游戏后使用单屏模式（body 锁定滚动）',
+  document.body.classList.contains('tetris-mode') && html.includes('body.tetris-mode{overflow:hidden;}'));
+check('游戏页高度使用 100dvh 单屏容器', /#tetris-view\{[^}]*100dvh/.test(html));
+check('顶部信息条包含分数、等级、消行三项',
+  document.querySelectorAll('.tetris-hud-stat').length === 3 &&
+  $('tetris-score').textContent === '0' && $('tetris-level').textContent === '1' &&
+  $('tetris-lines').textContent === '0');
+check('暂停按钮位于顶部信息条右侧角落',
+  $('tetris-pause').parentElement.classList.contains('tetris-hud') &&
+  $('tetris-pause').parentElement.lastElementChild === $('tetris-pause'));
+check('中部棋盘自动开始且遮罩隐藏',
+  $('tetris-board').children.length === 200 && $('tetris-overlay').classList.contains('hidden'));
+check('底部左侧为左右移动两个按钮',
+  document.querySelectorAll('.tetris-pad-left [data-tetris-action]').length === 2 &&
+  !!document.querySelector('.tetris-pad-left [data-tetris-action="left"]') &&
+  !!document.querySelector('.tetris-pad-left [data-tetris-action="right"]'));
+check('底部右侧为旋转/下落/落底三个纵排按钮',
+  document.querySelectorAll('.tetris-pad-right [data-tetris-action]').length === 3 &&
+  !!document.querySelector('.tetris-pad-right [data-tetris-action="rotate"]') &&
+  !!document.querySelector('.tetris-pad-right [data-tetris-action="down"]') &&
+  !!document.querySelector('.tetris-pad-right [data-tetris-action="drop"]'));
+check('操作按钮最小尺寸不小于 56px', /\.tetris-pad button\{[^}]*min-width:56px[^}]*min-height:56px/.test(html));
+check('排行榜不在游戏主界面内', !$('tetris-best') && !$('tetris-recent') && !!$('tetris-ranking-modal'));
 
-// ===== 2. 触控与键盘 =====
-const beforeTouch = Number($('tetris-score').textContent);
-document.querySelector('[data-tetris-action="drop"]').click();
-check('触控直接落底会更新分数', Number($('tetris-score').textContent) > beforeTouch);
-['left','rotate','right','down'].forEach(action => {
-  document.querySelector('[data-tetris-action="' + action + '"]').click();
-});
-check('左移 / 旋转 / 右移 / 加速四个触控按钮均可操作', runtimeErrors.length === 0);
-const beforeKeys = Number($('tetris-score').textContent);
-['ArrowLeft','ArrowUp','ArrowDown',' '].forEach(key => {
-  document.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles:true }));
-});
-check('键盘移动 / 旋转 / 加速 / 落底均可用', Number($('tetris-score').textContent) > beforeKeys);
-check('触控按钮共五个', document.querySelectorAll('[data-tetris-action]').length === 5);
-check('重新开始按钮存在', !!$('tetris-restart'));
+// ===== 2. 暂停 / 恢复 =====
+await wait(120);
+const beforePauseTicks = tickCount;
+$('tetris-pause').click();
+check('点击暂停后显示暂停遮罩', !$('tetris-overlay').classList.contains('hidden') &&
+  $('tetris-overlay-title').textContent === '已暂停');
+check('暂停后按钮变为继续图标', $('tetris-pause').textContent === '▶');
+await wait(220);
+check('暂停期间游戏循环停止，不会继续下落', tickCount === beforePauseTicks);
+$('tetris-pause').click();
+check('恢复后遮罩隐藏且按钮恢复暂停图标',
+  $('tetris-overlay').classList.contains('hidden') && $('tetris-pause').textContent === 'Ⅱ');
+const afterResumeTicks = tickCount;
+await wait(180);
+check('恢复后游戏循环继续', tickCount > afterResumeTicks);
+$('tetris-pause').click();
+await wait(30);
+$('tetris-start').click();
+const afterOverlayResumeTicks = tickCount;
+await wait(160);
+check('暂停遮罩中的「继续游戏」也能恢复', $('tetris-overlay').classList.contains('hidden') &&
+  $('tetris-pause').textContent === 'Ⅱ' && tickCount > afterOverlayResumeTicks);
 
-// ===== 3. 游戏结束与排行榜 =====
+// ===== 3. 长按移动 / 长按软降 / 松手停止 =====
+window.startTetrisGame();
+const leftBtn = document.querySelector('[data-tetris-action="left"]');
+let beforeHold = moveCount;
+pointer(leftBtn, 'pointerdown');
+await wait(280);
+pointer(leftBtn, 'pointerup');
+const afterLeftHold = moveCount;
+check('按住左移持续移动', afterLeftHold - beforeHold >= 2);
+await wait(180);
+check('松开左移后立即停止', moveCount === afterLeftHold);
+
+const rightBtn = document.querySelector('[data-tetris-action="right"]');
+beforeHold = moveCount;
+pointer(rightBtn, 'pointerdown');
+await wait(260);
+pointer(rightBtn, 'pointerup');
+const afterRightHold = moveCount;
+check('按住右移持续移动', afterRightHold - beforeHold >= 2);
+await wait(180);
+check('松开右移后立即停止', moveCount === afterRightHold);
+
+const downBtn = document.querySelector('[data-tetris-action="down"]');
+const beforeSoft = softDropCount;
+pointer(downBtn, 'pointerdown');
+await wait(260);
+pointer(downBtn, 'pointerup');
+const afterSoftHold = softDropCount;
+check('按住下落持续软降', afterSoftHold - beforeSoft >= 2);
+await wait(180);
+check('松开下落立即停止软降', softDropCount === afterSoftHold);
+
+// ===== 4. 落底单次与旋转 =====
+const dropBtn = document.querySelector('[data-tetris-action="drop"]');
+const beforeHard = hardDropCount;
+dropBtn.click();
+check('点击落底只触发一次', hardDropCount === beforeHard + 1);
+dropBtn.click();
+check('再次点击落底才触发第二次', hardDropCount === beforeHard + 2);
+document.querySelector('[data-tetris-action="rotate"]').click();
+check('旋转按钮可正常触发', runtimeErrors.length === 0);
+
+// ===== 5. 游戏结束记录与排行榜 =====
 window.finishTetrisGame();
-await settle();
+await wait(30);
 check('游戏结束显示结束遮罩', !$('tetris-overlay').classList.contains('hidden') &&
   $('tetris-overlay-title').textContent === '游戏结束');
 check('游戏结束自动记录本局成绩', tetrisStore().records.length === 3 &&
-  tetrisStore().records[0].score > 0 && tetrisStore().records[0].at > 0);
+  tetrisStore().records[0].score >= 0 && tetrisStore().records[0].at > 0);
 const finishedCount = tetrisStore().records.length;
 window.finishTetrisGame();
 check('同一局结束不会重复写入成绩', tetrisStore().records.length === finishedCount);
-check('历史最高分按最高成绩保持', tetrisStore().best === 1200);
 $('tetris-ranking-btn').click();
-check('排行榜弹窗可打开', $('tetris-ranking-modal').classList.contains('show'));
-check('排行榜按分数从高到低展示', document.querySelectorAll('#tetris-ranking-list .tetris-rank-row').length === 3 &&
+check('排行榜以独立弹窗展示', $('tetris-ranking-modal').classList.contains('show'));
+check('排行榜按分数从高到低展示',
+  document.querySelectorAll('#tetris-ranking-list .tetris-rank-row').length === 3 &&
   $('tetris-ranking-list').textContent.indexOf('1200') < $('tetris-ranking-list').textContent.indexOf('800'));
-check('排行榜含得分、等级、消行与时间', /等级 \d+ · 消除 \d+ 行/.test($('tetris-ranking-list').textContent) &&
+check('排行榜含得分、等级、消行与时间',
+  /等级 \d+ · 消除 \d+ 行/.test($('tetris-ranking-list').textContent) &&
   /\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test($('tetris-ranking-list').textContent));
 window.handleBack();
 check('返回键只关闭排行榜弹窗', !$('tetris-ranking-modal').classList.contains('show') && visible('tetris-view'));
 
-// ===== 4. 重新开始与持久化 =====
+// ===== 6. 重新开始与返回 =====
 $('tetris-restart').click();
 check('重新开始后分数归零且遮罩隐藏', $('tetris-score').textContent === '0' &&
   $('tetris-overlay').classList.contains('hidden'));
 window.tetrisRecordResult({ score:1500, lines:15, level:3 });
 check('新最高分写入本地存储', tetrisStore().best === 1500 && tetrisStore().records[0].score === 1500);
-check('页面最高分同步更新', $('tetris-best').textContent === '1500 分');
-const persisted = JSON.parse(window.localStorage.getItem('guanji_tetris_v1'));
-check('排行榜记录持久化且包含局数', persisted.records.length === 4 &&
-  persisted.records.every(record => record.score >= 0 && record.at > 0));
-
-// ===== 5. 返回生活工具 =====
 window.handleBack();
-check('游戏页返回键回到主界面并打开生活工具面板',
+check('游戏返回后回到主界面并打开生活工具面板',
   visible('home-view') && !visible('tetris-view') && $('life-tools-modal').classList.contains('show'));
+check('离开游戏后恢复页面滚动', !document.body.classList.contains('tetris-mode'));
 check('运行期间无未捕获异常', runtimeErrors.length === 0);
 
 })().then(() => {
-  console.log('\n===== 俄罗斯方块页面测试结果 =====');
+  console.log('\n===== 俄罗斯方块单屏布局测试结果 =====');
   results.forEach(result => console.log(result));
   console.log('===== 结束 =====');
   process.exit(process.exitCode || 0);

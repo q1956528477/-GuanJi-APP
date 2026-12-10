@@ -382,19 +382,33 @@
     .travel-template-actions button{padding:4px 6px;font-size:10px;}
   }
 
-  /* 俄罗斯方块 */
-  .tetris-card{padding:14px;}
-  .tetris-topline{display:flex;align-items:stretch;justify-content:space-between;gap:10px;margin-bottom:12px;}
-  .tetris-stats{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
-  .tetris-stat{background:#faf8f4;border:1px solid var(--line);border-radius:11px;padding:8px 6px;text-align:center;min-width:0;}
-  .tetris-stat .k{display:block;font-size:10px;color:var(--ink-soft);font-weight:700;}
-  .tetris-stat b{display:block;font-size:18px;line-height:1.25;color:var(--ink);margin-top:2px;white-space:nowrap;}
-  .tetris-next-box{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:5px;background:#faf8f4;border:1px solid var(--line);border-radius:11px;padding:7px 5px;}
-  .tetris-next-box .k{font-size:10px;color:var(--ink-soft);font-weight:700;}
-  .tetris-next-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:2px;width:52px;height:52px;}
-  .tetris-next-cell{background:#f0ede8;border-radius:2px;}
+  /* 俄罗斯方块：手机单屏三区（信息条 / 棋盘 / 双手操作区） */
+  body.tetris-mode{overflow:hidden;}
+  body.tetris-mode #app{padding-bottom:0;}
+  #tetris-view{
+    height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+    margin:0;width:100%;max-width:100%;
+  }
+  .tetris-screen{height:100%;min-height:0;display:flex;flex-direction:column;}
+  .tetris-hud{
+    flex:0 0 auto;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px;
+    padding:calc(6px + env(safe-area-inset-top)) 12px 6px;
+  }
+  .tetris-icon-btn{
+    width:44px;height:44px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.78);
+    color:var(--ink);font-family:inherit;font-size:18px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;
+  }
+  .tetris-icon-btn:active{background:#f1eefb;}
+  .tetris-icon-btn:disabled{opacity:.35;cursor:default;}
+  .tetris-pause-btn{font-size:20px;letter-spacing:1px;}
+  .tetris-hud-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;}
+  .tetris-hud-stat{background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:12px;padding:5px 3px;text-align:center;min-width:0;}
+  .tetris-hud-stat span{display:block;font-size:9px;color:var(--ink-soft);font-weight:700;line-height:1.2;}
+  .tetris-hud-stat b{display:block;font-size:16px;line-height:1.2;color:var(--ink);margin-top:1px;white-space:nowrap;}
+  .tetris-playfield{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 14px;overflow:hidden;}
   .tetris-board-wrap{
-    position:relative;width:min(56vw,230px);aspect-ratio:1 / 2;margin:0 auto;
+    position:relative;height:100%;width:auto;aspect-ratio:1 / 2;max-width:100%;max-height:100%;
     background:#f2f0ee;border:1px solid var(--line);border-radius:14px;padding:4px;
     box-shadow:inset 0 2px 8px rgba(80,60,120,.06);
   }
@@ -419,23 +433,38 @@
   .tetris-overlay-title{font-size:21px;font-weight:800;color:var(--ink);}
   .tetris-overlay-text{font-size:12px;line-height:1.6;color:var(--ink-soft);}
   .tetris-start-btn{width:auto;padding:10px 22px;font-size:14px;}
-  .tetris-actions{display:flex;gap:8px;margin-top:12px;}
-  .tetris-actions .btn{flex:1;}
-  .tetris-help{margin-top:10px;text-align:center;font-size:10px;line-height:1.6;color:var(--ink-faint);}
-  .tetris-controls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;}
-  .tetris-controls button{
-    border:none;border-radius:13px;background:#f1eefb;color:var(--primary);
-    min-height:50px;font-family:inherit;font-size:22px;font-weight:800;cursor:pointer;
-    touch-action:manipulation;transition:transform .1s ease,background .1s ease;
+  .tetris-pad{flex:0 0 auto;display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding:8px 18px 0;}
+  .tetris-pad-left{flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+  .tetris-pad-right{flex:0 0 86px;display:grid;grid-template-rows:repeat(3,58px);gap:7px;}
+  .tetris-pad button{
+    border:none;border-radius:16px;background:rgba(241,238,251,.96);color:var(--primary);
+    min-width:56px;min-height:56px;font-family:inherit;font-size:26px;font-weight:800;cursor:pointer;
+    touch-action:none;user-select:none;-webkit-user-select:none;
+    transition:transform .08s ease,background .08s ease;
+    box-shadow:0 3px 10px rgba(80,60,120,.06);
   }
-  .tetris-controls button:active{transform:scale(.95);background:#e5dcff;}
-  .tetris-best-line{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);}
-  .tetris-best-line .k{font-size:12px;color:var(--ink-soft);font-weight:600;}
-  .tetris-best-line b{font-size:26px;color:var(--primary);line-height:1.2;}
-  .tetris-recent{display:flex;flex-direction:column;gap:6px;margin-top:8px;}
-  .tetris-recent-empty{font-size:12px;color:var(--ink-faint);padding:4px 0;}
-  .tetris-recent-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink-soft);}
-  .tetris-recent-row b{font-size:14px;color:var(--ink);}
+  .tetris-pad-left button{height:64px;font-size:28px;}
+  .tetris-pad-right button{height:58px;}
+  .tetris-pad button:active,.tetris-pad button.is-held{transform:scale(.95);background:#e5dcff;}
+  .tetris-bottom-links{flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:20px;padding:4px 16px calc(6px + env(safe-area-inset-bottom));}
+  .tetris-bottom-links button{border:none;background:transparent;color:var(--ink-soft);font-family:inherit;font-size:11px;font-weight:700;padding:5px 8px;cursor:pointer;}
+  .tetris-bottom-links button:active{color:var(--primary);}
+  @media (max-height:640px){
+    .tetris-hud{grid-template-columns:40px minmax(0,1fr) 40px;padding-top:calc(3px + env(safe-area-inset-top));padding-bottom:3px;}
+    .tetris-icon-btn{width:40px;height:40px;}
+    .tetris-hud-stat b{font-size:14px;}
+    .tetris-pad-right{grid-template-rows:repeat(3,56px);}
+    .tetris-pad-left button{height:56px;}
+    .tetris-pad{padding-top:5px;}
+    .tetris-bottom-links{padding-top:2px;padding-bottom:calc(3px + env(safe-area-inset-bottom));}
+  }
+  @media (max-width:360px){
+    .tetris-hud{padding-left:8px;padding-right:8px;gap:5px;}
+    .tetris-pad{padding-left:12px;padding-right:12px;gap:12px;}
+    .tetris-pad-right{flex-basis:78px;}
+    .tetris-pad-right button{height:56px;}
+    .tetris-pad-left button{height:56px;}
+  }
   .tetris-ranking-summary{font-size:12px;line-height:1.6;color:var(--ink-soft);margin:-4px 0 10px;}
   .tetris-ranking-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;}
   .tetris-rank-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:9px;background:#faf8f4;border:1px solid var(--line);border-radius:12px;padding:9px 10px;}
@@ -445,12 +474,6 @@
   .tetris-rank-main small{display:block;font-size:10px;color:var(--ink-soft);margin-top:2px;}
   .tetris-rank-time{font-size:10px;color:var(--ink-faint);white-space:nowrap;}
   .tetris-ranking-empty{text-align:center;font-size:13px;color:var(--ink-soft);padding:24px 0;}
-  @media (max-width:360px){
-    .tetris-board-wrap{width:min(54vw,210px);}
-    .tetris-controls button{min-height:44px;font-size:19px;}
-    .tetris-next-box{flex-basis:60px;}
-    .tetris-next-grid{width:46px;height:46px;}
-  }
 
   /* 详情弹窗内容 */
   .detail-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);}
@@ -1616,54 +1639,49 @@
     </div>
   </div>
 
-  <!-- ============ 俄罗斯方块（独立顶级视图） ============ -->
+  <!-- ============ 俄罗斯方块（独立顶级视图，手机单屏三区） ============ -->
   <div id="tetris-view" class="hidden">
-    <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
-      <div class="back" id="tetris-back"><span class="arr">←</span> 返回</div>
-      <div class="today-chip">俄罗斯方块</div>
-    </div>
-
-    <div class="card tetris-card">
-      <div class="tetris-topline">
-        <div class="tetris-stats">
-          <div class="tetris-stat"><span class="k">分数</span><b id="tetris-score">0</b></div>
-          <div class="tetris-stat"><span class="k">等级</span><b id="tetris-level">1</b></div>
-          <div class="tetris-stat"><span class="k">消行</span><b id="tetris-lines">0</b></div>
+    <div class="tetris-screen" id="tetris-screen">
+      <!-- 顶部信息条：返回 / 分数等级行数 / 暂停 -->
+      <div class="tetris-hud">
+        <button type="button" class="tetris-icon-btn tetris-back-btn" id="tetris-back" aria-label="返回">←</button>
+        <div class="tetris-hud-stats">
+          <div class="tetris-hud-stat"><span>分数</span><b id="tetris-score">0</b></div>
+          <div class="tetris-hud-stat"><span>等级</span><b id="tetris-level">1</b></div>
+          <div class="tetris-hud-stat"><span>消行</span><b id="tetris-lines">0</b></div>
         </div>
-        <div class="tetris-next-box">
-          <span class="k">下一个</span>
-          <div class="tetris-next-grid" id="tetris-next"></div>
-        </div>
+        <button type="button" class="tetris-icon-btn tetris-pause-btn" id="tetris-pause" aria-label="暂停">Ⅱ</button>
       </div>
-      <div class="tetris-board-wrap">
-        <div class="tetris-board" id="tetris-board" aria-label="俄罗斯方块棋盘"></div>
-        <div class="tetris-overlay" id="tetris-overlay">
-          <div class="tetris-overlay-title" id="tetris-overlay-title">俄罗斯方块</div>
-          <div class="tetris-overlay-text" id="tetris-overlay-text">方向键或触控按钮操作</div>
-          <button class="btn tetris-start-btn" id="tetris-start">开始游戏</button>
+
+      <!-- 中部游戏区：由 JS 按可用高度等比缩放 -->
+      <div class="tetris-playfield" id="tetris-playfield">
+        <div class="tetris-board-wrap" id="tetris-board-wrap">
+          <div class="tetris-board" id="tetris-board" aria-label="俄罗斯方块棋盘"></div>
+          <div class="tetris-overlay" id="tetris-overlay">
+            <div class="tetris-overlay-title" id="tetris-overlay-title">俄罗斯方块</div>
+            <div class="tetris-overlay-text" id="tetris-overlay-text">方向键或触控按钮操作</div>
+            <button class="btn tetris-start-btn" id="tetris-start">开始游戏</button>
+          </div>
         </div>
       </div>
-      <div class="tetris-actions">
-        <button class="btn small ghost" id="tetris-restart">重新开始</button>
-        <button class="btn small ghost" id="tetris-ranking-btn">排行榜</button>
-      </div>
-      <div class="tetris-help" id="tetris-help">键盘：← → 移动 · ↑ 旋转 · ↓ 加速 · 空格落底</div>
-    </div>
 
-    <div class="card">
-      <div class="tetris-controls" id="tetris-controls">
-        <button type="button" data-tetris-action="left" aria-label="左移">←</button>
-        <button type="button" data-tetris-action="rotate" aria-label="旋转">↻</button>
-        <button type="button" data-tetris-action="right" aria-label="右移">→</button>
-        <button type="button" data-tetris-action="down" aria-label="加速下落">↓</button>
-        <button type="button" data-tetris-action="drop" aria-label="直接落底">⤓</button>
+      <!-- 底部双手拇指区：左移动 / 右旋转、软降、落底 -->
+      <div class="tetris-pad" id="tetris-pad">
+        <div class="tetris-pad-left">
+          <button type="button" data-tetris-action="left" aria-label="左移">←</button>
+          <button type="button" data-tetris-action="right" aria-label="右移">→</button>
+        </div>
+        <div class="tetris-pad-right">
+          <button type="button" data-tetris-action="rotate" aria-label="旋转">↻</button>
+          <button type="button" data-tetris-action="down" aria-label="加速下落">↓</button>
+          <button type="button" data-tetris-action="drop" aria-label="直接落底">⤓</button>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h3>🏆 个人成绩</h3>
-      <div class="tetris-best-line"><span class="k">历史最高分</span><b id="tetris-best">—</b></div>
-      <div class="tetris-recent" id="tetris-recent"></div>
+      <div class="tetris-bottom-links">
+        <button type="button" id="tetris-restart">重新开始</button>
+        <button type="button" id="tetris-ranking-btn">排行榜</button>
+      </div>
     </div>
   </div>
 
@@ -2335,6 +2353,7 @@ function showView(id){
   document.getElementById('gym-view').classList.toggle('hidden', id!=='gym');
   document.getElementById('travel-view').classList.toggle('hidden', id!=='travel');
   document.getElementById('tetris-view').classList.toggle('hidden', id!=='tetris');
+  document.body.classList.toggle('tetris-mode', id==='tetris');
   document.getElementById('liuyao-view').classList.toggle('hidden', id!=='liuyao');
   document.getElementById('liuyao-history-view').classList.toggle('hidden', id!=='liuyao-history');
   document.getElementById('req-view').classList.toggle('hidden', id!=='req');
@@ -3630,9 +3649,14 @@ const TETRIS_MAX_RECORDS = 50;
 let tetrisGame = null;
 let tetrisRunning = false;
 let tetrisPaused = false;
+let tetrisPauseKind = '';
+let tetrisOverlayMode = 'none';
 let tetrisRaf = null;
 let tetrisLast = 0;
 let tetrisRecorded = false;
+let tetrisHoldStartTimer = null;
+let tetrisHoldRepeatTimer = null;
+let tetrisHoldButton = null;
 
 function tetrisLoad(){
   const empty = { best:0, records:[] };
@@ -3775,22 +3799,124 @@ function updateTetrisStats(){
   document.getElementById('tetris-lines').textContent = String(game ? game.lines : 0);
 }
 function hideTetrisOverlay(){
-  document.getElementById('tetris-overlay').classList.add('hidden');
+  tetrisOverlayMode = 'none';
+  const overlay = document.getElementById('tetris-overlay');
+  if(overlay) overlay.classList.add('hidden');
 }
 function showTetrisOverlay(mode){
   const overlay = document.getElementById('tetris-overlay');
   const title = document.getElementById('tetris-overlay-title');
   const text = document.getElementById('tetris-overlay-text');
   const button = document.getElementById('tetris-start');
+  if(!overlay || !title || !text || !button) return;
+  tetrisOverlayMode = mode;
   overlay.classList.remove('hidden');
   if(mode === 'gameover'){
     title.textContent = '游戏结束';
     text.textContent = '本局 ' + tetrisGame.score + ' 分 · 消除 ' + tetrisGame.lines + ' 行';
     button.textContent = '再来一局';
+  }else if(mode === 'paused'){
+    title.textContent = '已暂停';
+    text.textContent = '方块位置与下落计时保持原状';
+    button.textContent = '继续游戏';
   }else{
     title.textContent = '俄罗斯方块';
     text.textContent = '七种方块 · 满行消除 · 分数越高速度越快';
     button.textContent = '开始游戏';
+  }
+}
+function fitTetrisBoard(){
+  const field = document.getElementById('tetris-playfield');
+  const wrap = document.getElementById('tetris-board-wrap');
+  if(!field || !wrap) return;
+  const availableW = Math.max(0, field.clientWidth - 12);
+  const availableH = Math.max(0, field.clientHeight - 8);
+  const height = Math.max(60, Math.min(availableH, availableW * 2));
+  wrap.style.height = Math.floor(height) + 'px';
+  wrap.style.width = Math.floor(height / 2) + 'px';
+}
+function clearTetrisHold(){
+  if(tetrisHoldStartTimer != null) window.clearTimeout(tetrisHoldStartTimer);
+  if(tetrisHoldRepeatTimer != null) window.clearInterval(tetrisHoldRepeatTimer);
+  tetrisHoldStartTimer = null;
+  tetrisHoldRepeatTimer = null;
+  if(tetrisHoldButton) tetrisHoldButton.classList.remove('is-held');
+  tetrisHoldButton = null;
+}
+function updateTetrisPauseButton(){
+  const button = document.getElementById('tetris-pause');
+  if(!button) return;
+  const active = !!(tetrisGame && tetrisRunning && !tetrisGame.gameOver);
+  button.disabled = !active;
+  button.textContent = tetrisPaused ? '▶' : 'Ⅱ';
+  button.setAttribute('aria-label', tetrisPaused ? '继续游戏' : '暂停');
+}
+function pauseTetrisGame(kind){
+  if(!tetrisGame || !tetrisRunning || tetrisGame.gameOver || tetrisPaused) return false;
+  clearTetrisHold();
+  tetrisPaused = true;
+  tetrisPauseKind = kind || 'manual';
+  if(tetrisRaf != null){
+    if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
+    else window.clearTimeout(tetrisRaf);
+    tetrisRaf = null;
+  }
+  tetrisLast = 0;
+  if(tetrisPauseKind === 'manual') showTetrisOverlay('paused');
+  updateTetrisPauseButton();
+  return true;
+}
+function resumeTetrisGame(kind){
+  if(!tetrisPaused || !tetrisGame || tetrisGame.gameOver) return false;
+  if(kind && tetrisPauseKind && kind !== tetrisPauseKind) return false;
+  tetrisPaused = false;
+  tetrisPauseKind = '';
+  tetrisLast = 0;
+  hideTetrisOverlay();
+  updateTetrisPauseButton();
+  scheduleTetrisFrame();
+  return true;
+}
+function toggleTetrisPause(){
+  if(tetrisPaused){
+    resumeTetrisGame('manual');
+  }else{
+    pauseTetrisGame('manual');
+  }
+}
+function executeTetrisAction(action){
+  if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver) return false;
+  let changed = false;
+  if(action === 'left') changed = tetrisGame.move(-1);
+  else if(action === 'right') changed = tetrisGame.move(1);
+  else if(action === 'rotate') changed = tetrisGame.rotate(1);
+  else if(action === 'down') changed = tetrisGame.softDrop();
+  else if(action === 'drop'){ tetrisGame.hardDrop(); changed = true; }
+  else return false;
+  tetrisAfterAction();
+  return changed;
+}
+function beginTetrisHold(action, button){
+  clearTetrisHold();
+  tetrisHoldButton = button;
+  button.classList.add('is-held');
+  executeTetrisAction(action);
+  if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver){
+    clearTetrisHold();
+    return;
+  }
+  const delay = action === 'down' ? 160 : 190;
+  const interval = action === 'down' ? 55 : 75;
+  tetrisHoldStartTimer = window.setTimeout(()=>{
+    tetrisHoldStartTimer = null;
+    executeTetrisAction(action);
+    tetrisHoldRepeatTimer = window.setInterval(()=>executeTetrisAction(action), interval);
+  }, delay);
+}
+function endTetrisHold(button){
+  clearTetrisHold();
+  if(button){
+    window.setTimeout(()=>{ delete button.dataset.holdSuppressClick; }, 0);
   }
 }
 function scheduleTetrisFrame(){
@@ -3818,10 +3944,12 @@ function startTetrisGame(){
   }
   stopTetrisGame();
   initTetrisBoard();
+  fitTetrisBoard();
   tetrisGame = new Tetris.Game({ rng:Math.random });
   tetrisGame.start();
   tetrisRunning = true;
   tetrisPaused = false;
+  tetrisPauseKind = '';
   tetrisRecorded = false;
   tetrisLast = 0;
   renderTetrisBoard();
@@ -3829,11 +3957,15 @@ function startTetrisGame(){
   updateTetrisStats();
   renderTetrisMeta();
   hideTetrisOverlay();
+  updateTetrisPauseButton();
   scheduleTetrisFrame();
+  window.requestAnimationFrame(fitTetrisBoard);
 }
 function stopTetrisGame(){
+  clearTetrisHold();
   tetrisRunning = false;
   tetrisPaused = false;
+  tetrisPauseKind = '';
   if(tetrisRaf != null){
     if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
     else window.clearTimeout(tetrisRaf);
@@ -3841,10 +3973,14 @@ function stopTetrisGame(){
   }
   tetrisGame = null;
   tetrisLast = 0;
+  updateTetrisPauseButton();
 }
 function finishTetrisGame(){
   if(!tetrisGame) return;
+  clearTetrisHold();
   tetrisRunning = false;
+  tetrisPaused = false;
+  tetrisPauseKind = '';
   if(tetrisRaf != null){
     if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
     else window.clearTimeout(tetrisRaf);
@@ -3856,6 +3992,7 @@ function finishTetrisGame(){
   updateTetrisStats();
   renderTetrisMeta();
   showTetrisOverlay('gameover');
+  updateTetrisPauseButton();
 }
 function tetrisAfterAction(){
   if(!tetrisGame) return;
@@ -3892,44 +4029,55 @@ function renderTetrisRanking(){
   ).join('');
 }
 function openTetrisRanking(){
-  if(tetrisRunning && tetrisGame && !tetrisGame.gameOver){
-    tetrisPaused = true;
-    if(tetrisRaf != null){
-      if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
-      else window.clearTimeout(tetrisRaf);
-      tetrisRaf = null;
-    }
+  if(tetrisRunning && tetrisGame && !tetrisGame.gameOver && !tetrisPaused){
+    pauseTetrisGame('ranking');
   }
   renderTetrisRanking();
   document.getElementById('tetris-ranking-modal').classList.add('show');
 }
 function closeTetrisRanking(){
   document.getElementById('tetris-ranking-modal').classList.remove('show');
-  if(tetrisPaused && tetrisGame && !tetrisGame.gameOver && !document.getElementById('tetris-view').classList.contains('hidden')){
-    tetrisPaused = false;
-    tetrisRunning = true;
-    tetrisLast = 0;
-    scheduleTetrisFrame();
+  if(tetrisPaused && tetrisPauseKind === 'ranking' &&
+     tetrisGame && !tetrisGame.gameOver &&
+     !document.getElementById('tetris-view').classList.contains('hidden')){
+    resumeTetrisGame('ranking');
   }
 }
 document.getElementById('tetris-back').addEventListener('click', backFromTetris);
-document.getElementById('tetris-start').addEventListener('click', startTetrisGame);
+document.getElementById('tetris-start').addEventListener('click', ()=>{
+  if(tetrisOverlayMode === 'paused') resumeTetrisGame('manual');
+  else startTetrisGame();
+});
 document.getElementById('tetris-restart').addEventListener('click', startTetrisGame);
 document.getElementById('tetris-ranking-btn').addEventListener('click', openTetrisRanking);
+document.getElementById('tetris-pause').addEventListener('click', toggleTetrisPause);
 document.getElementById('tetris-ranking-close').addEventListener('click', closeTetrisRanking);
 document.getElementById('tetris-ranking-modal').addEventListener('click', (event)=>{
   if(event.target === document.getElementById('tetris-ranking-modal')) closeTetrisRanking();
 });
 document.querySelectorAll('[data-tetris-action]').forEach(button => {
-  button.addEventListener('click', () => {
-    if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver) return;
-    const action = button.dataset.tetrisAction;
-    if(action === 'left') tetrisGame.move(-1);
-    else if(action === 'right') tetrisGame.move(1);
-    else if(action === 'rotate') tetrisGame.rotate(1);
-    else if(action === 'down') tetrisGame.softDrop();
-    else if(action === 'drop') tetrisGame.hardDrop();
-    tetrisAfterAction();
+  const action = button.dataset.tetrisAction;
+  if(action === 'left' || action === 'right' || action === 'down'){
+    button.addEventListener('pointerdown', (event)=>{
+      if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver) return;
+      event.preventDefault();
+      button.dataset.holdSuppressClick = '1';
+      if(event.pointerId != null && button.setPointerCapture){
+        try{ button.setPointerCapture(event.pointerId); }catch(e){}
+      }
+      beginTetrisHold(action, button);
+    });
+    const stopHold = ()=>endTetrisHold(button);
+    ['pointerup','pointercancel','lostpointercapture'].forEach(name => {
+      button.addEventListener(name, stopHold);
+    });
+  }
+  button.addEventListener('click', ()=>{
+    if(button.dataset.holdSuppressClick){
+      delete button.dataset.holdSuppressClick;
+      return;
+    }
+    executeTetrisAction(action);
   });
 });
 document.addEventListener('keydown', (event) => {
@@ -3941,13 +4089,28 @@ document.addEventListener('keydown', (event) => {
     if(key === 'Enter' || key === ' ') startTetrisGame();
     return;
   }
-  if(key === 'ArrowLeft') tetrisGame.move(-1);
-  else if(key === 'ArrowRight') tetrisGame.move(1);
-  else if(key === 'ArrowUp' && !event.repeat) tetrisGame.rotate(1);
-  else if(key === 'ArrowDown') tetrisGame.softDrop();
-  else if(key === ' ' && !event.repeat) tetrisGame.hardDrop();
-  else return;
-  tetrisAfterAction();
+  if(key === 'ArrowLeft') executeTetrisAction('left');
+  else if(key === 'ArrowRight') executeTetrisAction('right');
+  else if(key === 'ArrowUp' && !event.repeat) executeTetrisAction('rotate');
+  else if(key === 'ArrowDown') executeTetrisAction('down');
+  else if(key === ' ' && !event.repeat) executeTetrisAction('drop');
+});
+window.addEventListener('pointerup', ()=>{
+  if(tetrisHoldButton) endTetrisHold(tetrisHoldButton);
+});
+window.addEventListener('pointercancel', ()=>{
+  if(tetrisHoldButton) endTetrisHold(tetrisHoldButton);
+});
+window.addEventListener('blur', ()=>{
+  if(tetrisHoldButton) endTetrisHold(tetrisHoldButton);
+});
+window.addEventListener('resize', ()=>{
+  if(!document.getElementById('tetris-view').classList.contains('hidden')) fitTetrisBoard();
+});
+window.addEventListener('orientationchange', ()=>{
+  if(!document.getElementById('tetris-view').classList.contains('hidden')){
+    window.setTimeout(fitTetrisBoard, 120);
+  }
 });
 renderTetrisMeta();
 
