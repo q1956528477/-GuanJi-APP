@@ -52,10 +52,32 @@ const originalTick = proto.tick;
 const originalMove = proto.move;
 const originalSoftDrop = proto.softDrop;
 const originalHardDrop = proto.hardDrop;
+const originalSpawn = proto.spawnPiece;
+let spawnCount = 0, lastSpawnedType = null;
 proto.tick = function(delta){ tickCount++; return originalTick.call(this, delta); };
 proto.move = function(dx){ moveCount++; return originalMove.call(this, dx); };
 proto.softDrop = function(){ softDropCount++; return originalSoftDrop.call(this); };
 proto.hardDrop = function(){ hardDropCount++; return originalHardDrop.call(this); };
+proto.spawnPiece = function(){
+  const result = originalSpawn.call(this);
+  spawnCount++;
+  lastSpawnedType = this.current ? this.current.type : null;
+  return result;
+};
+function previewType(){
+  for(const cell of document.querySelectorAll('#tetris-next .tetris-next-cell')){
+    const match = cell.className.match(/\bt-([IOTSZJL])\b/);
+    if(match) return match[1];
+  }
+  return null;
+}
+function previewBlockCount(){
+  let count = 0;
+  for(const cell of document.querySelectorAll('#tetris-next .tetris-next-cell')){
+    if(/\bt-([IOTSZJL])\b/.test(cell.className)) count++;
+  }
+  return count;
+}
 
 (async () => {
 // ===== 1. 入口与三区结构 =====
@@ -76,6 +98,17 @@ check('暂停按钮位于顶部信息条右侧角落',
   $('tetris-pause').parentElement.lastElementChild === $('tetris-pause'));
 check('中部棋盘自动开始且遮罩隐藏',
   $('tetris-board').children.length === 200 && $('tetris-overlay').classList.contains('hidden'));
+check('棋盘右侧存在独立的下一个方块预览区',
+  !!$('tetris-next-panel') && $('tetris-next-panel').previousElementSibling === $('tetris-board-wrap') &&
+  $('tetris-next-panel').parentElement.id === 'tetris-stage');
+check('预览区含「下一个」标签与 4×4 图形格',
+  document.querySelector('.tetris-next-label').textContent === '下一个' &&
+  $('tetris-next').children.length === 16);
+check('游戏开始后预览区立即显示四个有色方块',
+  previewBlockCount() === 4 && !!previewType());
+check('预览方块与棋盘使用同一套七种方块配色',
+  ['I','O','T','S','Z','J','L'].every(type =>
+    html.includes('.tetris-cell.t-' + type + ',.tetris-next-cell.t-' + type)));
 check('底部左侧为左右移动两个按钮',
   document.querySelectorAll('.tetris-pad-left [data-tetris-action]').length === 2 &&
   !!document.querySelector('.tetris-pad-left [data-tetris-action="left"]') &&
@@ -90,16 +123,20 @@ check('排行榜不在游戏主界面内', !$('tetris-best') && !$('tetris-recen
 
 // ===== 2. 暂停 / 恢复 =====
 await wait(120);
+const previewBeforePause = previewType();
 const beforePauseTicks = tickCount;
 $('tetris-pause').click();
 check('点击暂停后显示暂停遮罩', !$('tetris-overlay').classList.contains('hidden') &&
   $('tetris-overlay-title').textContent === '已暂停');
 check('暂停后按钮变为继续图标', $('tetris-pause').textContent === '▶');
+check('暂停后预览区保持当前方块', !!previewBeforePause && previewType() === previewBeforePause);
 await wait(220);
 check('暂停期间游戏循环停止，不会继续下落', tickCount === beforePauseTicks);
+check('暂停期间预览区内容不变', previewType() === previewBeforePause);
 $('tetris-pause').click();
 check('恢复后遮罩隐藏且按钮恢复暂停图标',
   $('tetris-overlay').classList.contains('hidden') && $('tetris-pause').textContent === 'Ⅱ');
+check('恢复后预览区仍保持原方块', previewType() === previewBeforePause);
 const afterResumeTicks = tickCount;
 await wait(180);
 check('恢复后游戏循环继续', tickCount > afterResumeTicks);
@@ -113,6 +150,8 @@ check('暂停遮罩中的「继续游戏」也能恢复', $('tetris-overlay').cl
 
 // ===== 3. 长按移动 / 长按软降 / 松手停止 =====
 window.startTetrisGame();
+check('重新开始后预览区随新一局重新初始化',
+  $('tetris-next').children.length === 16 && previewBlockCount() === 4 && !!previewType());
 const leftBtn = document.querySelector('[data-tetris-action="left"]');
 let beforeHold = moveCount;
 pointer(leftBtn, 'pointerdown');
@@ -152,6 +191,29 @@ dropBtn.click();
 check('再次点击落底才触发第二次', hardDropCount === beforeHard + 2);
 document.querySelector('[data-tetris-action="rotate"]').click();
 check('旋转按钮可正常触发', runtimeErrors.length === 0);
+
+// 连续多局核对：落底前看到的预览，必须等于本次实际生成的新当前方块。
+let previewTotal = 0, previewMatched = 0;
+for(let round = 0; round < 4; round++){
+  window.startTetrisGame();
+  await wait(25);
+  for(let piece = 0; piece < 4; piece++){
+    const expected = previewType();
+    const spawnsBefore = spawnCount;
+    const hardDropsBefore = hardDropCount;
+    dropBtn.click();
+    previewTotal++;
+    if(expected &&
+       hardDropCount === hardDropsBefore + 1 &&
+       spawnCount === spawnsBefore + 1 &&
+       lastSpawnedType === expected &&
+       previewBlockCount() === 4){
+      previewMatched++;
+    }
+  }
+}
+check('连续 4 局 16 次落底：预览与下一次实际生成完全一致',
+  previewTotal === 16 && previewMatched === 16);
 
 // ===== 5. 游戏结束记录与排行榜 =====
 window.finishTetrisGame();

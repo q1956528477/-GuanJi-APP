@@ -27,6 +27,17 @@ check('七袋随机一轮包含全部七种且不重复', (() => {
   for(let i=0; i<7; i++) bag.push(game.drawType());
   return new Set(bag).size === 7;
 })());
+check('nextType 预告与下一次实际生成一致（连续 50 次）', (() => {
+  const game = new Tetris.Game({ rng:() => 0.37 });
+  game.start();
+  for(let i=0; i<50; i++){
+    const expected = game.nextType;
+    game.board = Tetris.createEmptyBoard();
+    const spawned = game.spawnPiece();
+    if(!spawned || !game.current || game.current.type !== expected) return false;
+  }
+  return true;
+})());
 check('旋转矩阵保持方块格子数', (() => {
   const before = Tetris.SHAPES.T.flat().filter(Boolean).length;
   const after = Tetris.rotateMatrix(Tetris.SHAPES.T, 1).flat().filter(Boolean).length;

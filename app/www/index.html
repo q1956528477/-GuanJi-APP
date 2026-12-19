@@ -407,6 +407,15 @@
   .tetris-hud-stat span{display:block;font-size:9px;color:var(--ink-soft);font-weight:700;line-height:1.2;}
   .tetris-hud-stat b{display:block;font-size:16px;line-height:1.2;color:var(--ink);margin-top:1px;white-space:nowrap;}
   .tetris-playfield{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:4px 14px;overflow:hidden;}
+  .tetris-stage{display:flex;align-items:flex-start;justify-content:center;gap:8px;}
+  .tetris-next-panel{flex:0 0 64px;width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .tetris-next-label{font-size:10px;line-height:1.2;font-weight:700;color:var(--ink-soft);}
+  .tetris-next-grid{
+    width:64px;height:64px;padding:4px;background:#f2f0ee;border:1px solid var(--line);border-radius:12px;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:2px;
+    box-shadow:inset 0 2px 8px rgba(80,60,120,.06);
+  }
+  .tetris-next-cell{background:#fbfaf8;border-radius:2px;min-width:0;min-height:0;}
   .tetris-board-wrap{
     position:relative;height:100%;width:auto;aspect-ratio:1 / 2;max-width:100%;max-height:100%;
     background:#f2f0ee;border:1px solid var(--line);border-radius:14px;padding:4px;
@@ -417,13 +426,13 @@
     grid-template-rows:repeat(20,minmax(0,1fr));gap:1px;
   }
   .tetris-cell{background:#fbfaf8;border-radius:2px;min-width:0;min-height:0;}
-  .tetris-cell.t-I{background:#2ec4c7;}
-  .tetris-cell.t-O{background:#f2c94c;}
-  .tetris-cell.t-T{background:#9b7bf2;}
-  .tetris-cell.t-S{background:#57b95f;}
-  .tetris-cell.t-Z{background:#ff7b72;}
-  .tetris-cell.t-J{background:#5b7bd5;}
-  .tetris-cell.t-L{background:#f2a93b;}
+  .tetris-cell.t-I,.tetris-next-cell.t-I{background:#2ec4c7;}
+  .tetris-cell.t-O,.tetris-next-cell.t-O{background:#f2c94c;}
+  .tetris-cell.t-T,.tetris-next-cell.t-T{background:#9b7bf2;}
+  .tetris-cell.t-S,.tetris-next-cell.t-S{background:#57b95f;}
+  .tetris-cell.t-Z,.tetris-next-cell.t-Z{background:#ff7b72;}
+  .tetris-cell.t-J,.tetris-next-cell.t-J{background:#5b7bd5;}
+  .tetris-cell.t-L,.tetris-next-cell.t-L{background:#f2a93b;}
   .tetris-cell.ghost{background:rgba(124,108,240,.10);box-shadow:inset 0 0 0 1px rgba(124,108,240,.35);}
   .tetris-overlay{
     position:absolute;inset:4px;border-radius:10px;background:rgba(255,255,255,.93);
@@ -1653,14 +1662,20 @@
         <button type="button" class="tetris-icon-btn tetris-pause-btn" id="tetris-pause" aria-label="暂停">Ⅱ</button>
       </div>
 
-      <!-- 中部游戏区：由 JS 按可用高度等比缩放 -->
+      <!-- 中部游戏区：棋盘 + 右侧下一个方块预览，由 JS 按可用宽高等比缩放 -->
       <div class="tetris-playfield" id="tetris-playfield">
-        <div class="tetris-board-wrap" id="tetris-board-wrap">
-          <div class="tetris-board" id="tetris-board" aria-label="俄罗斯方块棋盘"></div>
-          <div class="tetris-overlay" id="tetris-overlay">
-            <div class="tetris-overlay-title" id="tetris-overlay-title">俄罗斯方块</div>
-            <div class="tetris-overlay-text" id="tetris-overlay-text">方向键或触控按钮操作</div>
-            <button class="btn tetris-start-btn" id="tetris-start">开始游戏</button>
+        <div class="tetris-stage" id="tetris-stage">
+          <div class="tetris-board-wrap" id="tetris-board-wrap">
+            <div class="tetris-board" id="tetris-board" aria-label="俄罗斯方块棋盘"></div>
+            <div class="tetris-overlay" id="tetris-overlay">
+              <div class="tetris-overlay-title" id="tetris-overlay-title">俄罗斯方块</div>
+              <div class="tetris-overlay-text" id="tetris-overlay-text">方向键或触控按钮操作</div>
+              <button class="btn tetris-start-btn" id="tetris-start">开始游戏</button>
+            </div>
+          </div>
+          <div class="tetris-next-panel" id="tetris-next-panel">
+            <div class="tetris-next-label">下一个</div>
+            <div class="tetris-next-grid" id="tetris-next" aria-label="下一个方块预览"></div>
           </div>
         </div>
       </div>
@@ -3789,7 +3804,7 @@ function renderTetrisNext(){
     const col = index % 4;
     const value = shape && shape[row - 1] && shape[row - 1][col - offset];
     cell.className = 'tetris-next-cell' + (value && type ? ' t-' + type : '');
-    cell.style.background = value && type && window.Tetris ? Tetris.COLORS[type] : '';
+    cell.style.background = '';
   });
 }
 function updateTetrisStats(){
@@ -3829,8 +3844,16 @@ function fitTetrisBoard(){
   const field = document.getElementById('tetris-playfield');
   const wrap = document.getElementById('tetris-board-wrap');
   if(!field || !wrap) return;
-  const availableW = Math.max(0, field.clientWidth - 12);
-  const availableH = Math.max(0, field.clientHeight - 8);
+  const nextPanel = document.getElementById('tetris-next-panel');
+  const stage = document.getElementById('tetris-stage');
+  const fieldStyle = window.getComputedStyle(field);
+  const stageStyle = stage ? window.getComputedStyle(stage) : null;
+  const nextWidth = nextPanel ? (nextPanel.getBoundingClientRect().width || 64) : 0;
+  const gap = stageStyle ? (parseFloat(stageStyle.columnGap || stageStyle.gap) || 8) : 8;
+  const padX = (parseFloat(fieldStyle.paddingLeft) || 0) + (parseFloat(fieldStyle.paddingRight) || 0);
+  const padY = (parseFloat(fieldStyle.paddingTop) || 0) + (parseFloat(fieldStyle.paddingBottom) || 0);
+  const availableW = Math.max(0, field.clientWidth - padX - nextWidth - gap);
+  const availableH = Math.max(0, field.clientHeight - padY);
   const height = Math.max(60, Math.min(availableH, availableW * 2));
   wrap.style.height = Math.floor(height) + 'px';
   wrap.style.width = Math.floor(height / 2) + 'px';
