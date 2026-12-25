@@ -3296,8 +3296,6 @@ let tetrisOverlayMode = 'none';
 let tetrisRaf = null;
 let tetrisLast = 0;
 let tetrisRecorded = false;
-const tetrisPointerHolds = new Map();
-const tetrisDropPointers = new Set();
 function tetrisLoad(){
   const empty = { best:0, records:[] };
   try{
@@ -3721,8 +3719,8 @@ document.querySelectorAll('[data-tetris-action]').forEach(button=>{
     if(!tetrisGame||!tetrisRunning||tetrisPaused||tetrisGame.gameOver)return;
     event.preventDefault();
     if(action==='drop'){
-      if(tetrisDropPointers.size)return;
-      tetrisDropPointers.add(event.pointerId);button.classList.add('is-held');executeTetrisAction('drop');
+      if(dailyDropPointers.size)return;
+      dailyDropPointers.add(event.pointerId);button.classList.add('is-held');executeTetrisAction('drop');
     }else if(action==='left'||action==='right'||action==='down')beginTetrisHold(action,button,event);
     else if(action==='rotate'){
       if(dailyPointerHolds.has(event.pointerId)||[...dailyPointerHolds.values()].some(item=>item.button===button))return;

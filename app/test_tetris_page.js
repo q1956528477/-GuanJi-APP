@@ -50,6 +50,8 @@ check('旋转位于左侧移动区上方，左右键位于下排，右区只有�
   window.startTetrisGame();const drop=document.querySelector('[data-tetris-action="drop"]'),rotate=document.querySelector('[data-tetris-action="rotate"]'),hard0=hardDropCount;pointer(drop,'pointerdown',41);check('落底 pointerdown 立即只触发一次',hardDropCount===hard0+1);await wait(60);pointer(drop,'pointerup',41);await wait(80);check('落底触点没有重复硬降',hardDropCount===hard0+1);
   const rotateBefore=rotateCount;pointer(rotate,'pointerdown',51);pointer(rotate,'pointerup',51);check('旋转按下即响应一次且抬手释放触点',rotateCount===rotateBefore+1&&!rotate.classList.contains('is-held'));
   window.startTetrisGame();const hardBeforeLong=hardDropCount;pointer(down,'pointerdown',61);await wait(1600);pointer(down,'pointerup',61);check('软降按住超过 1.5 秒仍不会触发硬降',hardDropCount===hardBeforeLong);
+  window.startTetrisGame();const hardBeforeRepeat=hardDropCount;for(const pointerId of [71,72,73]){pointer(drop,'pointerdown',pointerId);pointer(drop,'pointerup',pointerId);}check('连续多次点击落底每次都能生效且抬手后清理触点',hardDropCount===hardBeforeRepeat+3&&!drop.classList.contains('is-held'));
+  window.startTetrisGame();pointer(drop,'pointerdown',81);pointer(drop,'pointercancel',81);const hardAfterCancel=hardDropCount;pointer(drop,'pointerdown',82);pointer(drop,'pointerup',82);check('落底触点被取消后下一次点击仍能落底',hardDropCount===hardAfterCancel+1);
 
   // 5) 后台与暂停接口检查：页面/Android 原生生命周期均会清理 hold 并调用暂停。
   check('DOM 与 Android 原生后台监听已连接统一暂停路径',html.includes("document.addEventListener('visibilitychange'")&&html.includes("window.addEventListener('blur'")&&html.includes('Native.onAppStateChange')&&html.includes('clearTetrisHold()'));
