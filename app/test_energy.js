@@ -30,7 +30,12 @@ const seed = {
   },
   settings: { remindTime:'', lowThreshold:40 }
 };
+const gymSeed = {sessions:{
+  [todayKey]:[{id:'today-workout-a',minutes:60,note:'上肢训练\n深蹲辅助',createdAt:5,updatedAt:6},{id:'today-workout-b',minutes:30,note:'椭圆机',createdAt:7,updatedAt:8}],
+  [pastKey]:{minutes:45,note:'旧版训练备注'}
+},card:{price:3600,periodStart:'2026-01-01',expiry:'2027-08-08',defaultMinutes:45}};
 window.localStorage.setItem('guanji_data_v1', JSON.stringify(seed));
+window.localStorage.setItem('guanji_gym_v1', JSON.stringify(gymSeed));
 
 ['bazi.bundle.js', 'liuyao.bundle.js', 'notify.bundle.js', 'native.bundle.js'].forEach(file => {
   window.eval(fs.readFileSync(path.join('www', file), 'utf8'));
@@ -58,7 +63,7 @@ function setMood(id){
 function saveNote(text, mood){
   if(mood) setMood(mood);
   $('note-content').value = text;
-  $('note-save').click();
+  $('daily-save-record').click();
 }
 
 // ===== 1. 首页与模块入口 =====
@@ -69,8 +74,9 @@ check('功能模块中不再有「精力状态」，改为「每日小记」',
   [...document.querySelectorAll('.mod-card .t')].some(el => el.textContent === '每日小记'));
 $('notes-entry').click();
 check('点击首页入口进入每日小记页', visible('notes-view') && !visible('home-view'));
-check('小记页只有日历作为展示入口，不重复展示列表',
-  !!$('notes-calendar') && document.querySelectorAll('#notes-view .cal-day').length === 0 &&
+check('小记页使用唯一月历，健身统计摘要紧凑并可折叠',
+  !!$('notes-calendar') && !!$('daily-stats-toggle') && !!$('gym-config-save') &&
+  document.querySelectorAll('#notes-view .cal-day').length === 0 &&
   !$('notes-view').textContent.includes('精力分数'));
 
 // ===== 2. 日历 =====
@@ -85,23 +91,29 @@ check('今天高亮', !!cell(todayKey) && cell(todayKey).classList.contains('tod
 // ===== 3. 今日小记：文字 + 心情 =====
 cell(todayKey).click();
 check('点击日期打开小记弹窗', $('note-modal').classList.contains('show'));
-check('小记弹窗提供六种心情', document.querySelectorAll('#note-mood-list [data-note-mood]').length === 6);
-check('小记内容为多行文本框', $('note-content').tagName === 'TEXTAREA');
+check('统一详情提供六种心情', document.querySelectorAll('#note-mood-list [data-note-mood]').length === 6);
+check('小记内容为多行文本框且同一详情包含健身输入', $('note-content').tagName === 'TEXTAREA' && $('gym-duration-input').tagName === 'INPUT' && $('gym-session-note').tagName === 'TEXTAREA');
+check('历史多条训练记录均保留并可选择', document.querySelectorAll('#note-modal-body [data-gym-session]').length === 2 && $('gym-session-note').value === '上肢训练\n深蹲辅助');
 saveNote('今天很平静\n读了一会儿书', 'calm');
 check('保存后弹窗关闭', !$('note-modal').classList.contains('show'));
 let saved = store().records[todayKey];
 check('日期、文字与心情准确落盘', saved.content === '今天很平静\n读了一会儿书' && saved.mood === 'calm');
-check('日历格显示心情与文字标记',
+check('日历格显示心情、小记及两条健身标记',
   cell(todayKey).textContent.includes('😌') &&
-  !!cell(todayKey).querySelector('.note-content-dot'));
+  !!cell(todayKey).querySelector('.daily-note-mark') &&
+  cell(todayKey).querySelectorAll('.daily-gym-mark').length === 1 &&
+  cell(todayKey).textContent.includes('🏋2'));
 
 cell(todayKey).click();
 check('再次打开可回显文字', $('note-content').value === '今天很平静\n读了一会儿书');
 check('再次打开可回显心情', document.querySelector('#note-mood-list [data-note-mood="calm"]').classList.contains('active'));
+check('仅保存小记时同日多条训练保持不变', JSON.parse(window.localStorage.getItem('guanji_gym_v1')).sessions[todayKey].length === 2 && JSON.parse(window.localStorage.getItem('guanji_gym_v1')).sessions[todayKey][0].note === '上肢训练\n深蹲辅助');
 saveNote('改成了开心的一天', 'happy');
 saved = store().records[todayKey];
 check('修改文字与心情后持久化', saved.content === '改成了开心的一天' && saved.mood === 'happy');
 check('日历心情同步更新', cell(todayKey).textContent.includes('😄'));
+check('健身月度摘要按当前月三条训练统计 135 分钟', $('daily-month-count').textContent.includes('3次') && $('daily-month-minutes').textContent === '2小时15分钟');
+check('健身卡设置读取旧数据并区分卡周期成本', $('gym-card-price').value === '3600' && $('gym-period-start').value === '2026-01-01' && $('daily-cost-label').textContent.includes('卡周期'));
 
 // ===== 4. 历史日期与旧备注兼容 =====
 openMonth(past.getFullYear(), past.getMonth() + 1);
@@ -116,6 +128,14 @@ check('旧数据字段未被覆盖', saved.score === 88 && saved.sleepTime === '
 check('今天与历史日期数据不串位',
   store().records[todayKey].content === '改成了开心的一天' &&
   store().records[pastKey].content === '历史日期的新小记');
+check('历史日期的独立训练备注保留且可同时联查', JSON.parse(window.localStorage.getItem('guanji_gym_v1')).sessions[pastKey][0].note === '旧版训练备注');
+
+// 单独删除某类记录不影响同日其他记录。
+cell(pastKey).click();
+const pastGymId = document.querySelector('#note-modal-body [data-gym-session]').dataset.gymSession;
+document.querySelector('#note-modal-body [data-delete-gym="' + pastGymId + '"]').click();
+check('删除健身记录不影响同日小记/心情/旧精力字段', store().records[pastKey].content === '历史日期的新小记' && store().records[pastKey].mood === 'low' && store().records[pastKey].score === 88 && JSON.parse(window.localStorage.getItem('guanji_gym_v1')).sessions[pastKey] === undefined);
+$('note-modal-close').click();
 
 // 未来日期不可编辑
 openMonth(now.getFullYear(), now.getMonth() + 1);

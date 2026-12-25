@@ -73,12 +73,12 @@ check('右上角入口存在且文案为「生活工具」', !!entry && entry.te
 check('旧「健身房Roi」直入口已移除', !$('gym-entry-btn'));
 entry.click();
 check('点击入口打开生活工具面板且不直接进入健身房',
-  $('life-tools-modal').classList.contains('show') && visible('home-view') && !visible('gym-view'));
-check('面板至少包含健身房 ROI、出差 / 旅行清单与俄罗斯方块',
-  !!$('life-tool-gym') && !!$('life-tool-travel') && !!$('life-tool-tetris'));
-check('生活工具列表由统一工具数组渲染，可继续扩展',
-  document.querySelectorAll('.life-tool-item').length === 3 &&
-  !!document.querySelector('#life-tools-list [data-life-tool="gym"]'));
+  $('life-tools-modal').classList.contains('show') && visible('home-view') && !$('gym-view'));
+check('生活工具只保留出差 / 旅行清单，不重复展示健身或游戏',
+  !!$('life-tool-travel') && !$('life-tool-gym') && !$('life-tool-tetris'));
+check('生活工具列表仍由统一工具数组渲染',
+  document.querySelectorAll('.life-tool-item').length === 1 &&
+  !!document.querySelector('#life-tools-list [data-life-tool="travel"]'));
 window.handleBack();
 check('返回键关闭生活工具面板且主界面不动',
   !$('life-tools-modal').classList.contains('show') && visible('home-view'));

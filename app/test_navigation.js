@@ -46,12 +46,12 @@ document.getElementById('ly-history-btn').click();
 window.showView('bazi-records');
 check('切到八字页面时起卦记录已隐藏', visible('bazi-records-view') && !visible('liuyao-history-view'));
 
-const primaryViews = ['home', 'notes', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req', 'gym', 'travel'];
+const primaryViews = ['home', 'notes', 'liuyao', 'bazi-form', 'bazi-records', 'bazi-info', 'req', 'travel', 'tetris'];
 primaryViews.forEach(id => {
   window.showView(id);
   check('切到 '+id+' 时其他顶级页面全部隐藏', primaryViews.every(other => {
     const otherEl = document.getElementById(other + '-view');
-    return other === id ? visible(other + '-view') : otherEl.classList.contains('hidden');
+    return other === id ? visible(other + '-view') : !!otherEl && otherEl.classList.contains('hidden');
   }) && !visible('liuyao-history-view'));
 });
 
@@ -72,6 +72,7 @@ check('再次返回才离开每日小记页回到主界面', visible('home-view'
 window.showView('liuyao');
 document.getElementById('liuyao-cast-view').classList.add('hidden');
 document.getElementById('liuyao-result-view').classList.remove('hidden');
+window.tetrisGame = null;
 window.showView('home');
 window.handleBack();
 check('隐藏的六爻结果页不会劫持主页返回键', visible('home-view'));

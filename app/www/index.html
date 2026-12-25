@@ -59,6 +59,10 @@
   /* ---------- 模块网格 ---------- */
   .section-title{font-size:15px;font-weight:700;margin:24px 4px 12px;color:var(--ink);}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .home-module-grid .mod-card[data-module="notes"]{grid-column:1 / -1;}
+  .home-module-grid .mod-card[data-module="bazi"]{grid-column:2;grid-row:2;}
+  .home-module-grid .mod-card[data-module="liuyao"]{grid-column:1;grid-row:3;}
+  .home-module-grid .mod-card[data-module="tetris"]{grid-column:2;grid-row:3;}
   .mod-card{
     background:var(--card);border-radius:var(--radius);padding:18px 16px;cursor:pointer;
     box-shadow:var(--shadow-sm);border:1px solid var(--line);transition:transform .15s ease,box-shadow .15s ease;
@@ -304,6 +308,30 @@
   .gym-day-row:last-child{border-bottom:none;}
   .gym-day-row .k{font-size:12px;color:var(--ink-soft);font-weight:600;}
   .gym-day-row .v{font-size:14px;font-weight:700;color:var(--ink);white-space:nowrap;}
+  #notes-view{height:calc(100vh - 30px - env(safe-area-inset-bottom));height:calc(100dvh - 30px - env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden;margin:0 -16px;width:calc(100% + 32px);padding:0 max(16px,calc((100vw - 480px)/2));box-sizing:border-box;}
+  @media(max-width:360px){#notes-view{margin-left:0;margin-right:0;width:100%;padding-left:4px;padding-right:4px;}}
+  #notes-view>.daily-stats-card,#notes-view>.daily-calendar-card,#notes-view>.daily-data-card{flex:0 0 auto;}
+  #notes-view>.daily-data-card{margin-top:auto;margin-bottom:calc(4px + env(safe-area-inset-bottom));}
+  #notes-view .topbar{flex:0 0 auto;}
+  .daily-stats-card{margin-bottom:8px;padding:0;overflow:hidden;}
+  .daily-stats-head{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:10px;text-align:left;padding:9px 12px;font-family:inherit;cursor:pointer;}
+  .daily-stats-head-icon{width:30px;height:30px;border-radius:10px;background:#eaf7f2;display:flex;align-items:center;justify-content:center;font-size:16px;flex:0 0 auto;}
+  .daily-stats-head-copy{min-width:0;display:flex;flex:1;flex-direction:column;gap:2px;}
+  .daily-stats-head-copy b{font-size:13px;color:var(--ink);}.daily-stats-head-copy small{font-size:10px;color:var(--ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .daily-stats-chevron{font-size:10px;color:var(--primary);font-weight:700;}
+  .daily-stats-body{border-top:1px solid var(--line);padding:10px 12px 12px;}
+  .daily-metric-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+  .daily-metric{min-width:0;background:#faf8f4;border-radius:10px;padding:7px 9px;}.daily-metric span{display:block;font-size:9px;color:var(--ink-soft);}.daily-metric b{display:block;font-size:13px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere;}
+  .daily-period-line{font-size:9px;line-height:1.4;color:var(--ink-faint);margin-top:6px;}
+  .daily-config{border-top:1px solid var(--line);margin-top:8px;padding-top:8px;}.daily-config-title{font-size:11px;font-weight:700;margin-bottom:6px;}
+  .daily-config-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;}.daily-config-grid label{font-size:9px;color:var(--ink-soft);min-width:0;}.daily-config-grid input{margin-top:3px;padding:6px 7px;min-height:32px;font-size:11px;border-radius:9px;}
+  .daily-config-save{margin-top:7px;min-height:32px;padding:6px 10px;font-size:10px;}.daily-config-hint{font-size:9px;color:var(--ink-faint);margin-top:5px;}
+  .daily-calendar-card{margin-bottom:8px;padding:9px 10px;}.daily-month-nav{margin-bottom:4px;}.daily-year-row{display:flex;align-items:center;gap:8px;font-size:10px;font-weight:700;color:var(--ink-soft);margin:0 0 2px;}.daily-year-row select{width:auto;min-width:80px;margin-left:auto;padding:4px 7px;min-height:30px;font-size:11px;}
+  #notes-calendar .energy-month-day{height:clamp(34px,5.8vh,48px);border-radius:8px;padding:2px 1px;}#notes-calendar .energy-month-blank{min-height:0;}#notes-calendar .daily-month-day .dn{font-size:.7rem;}#notes-calendar .daily-mood-mark{font-size:.76rem;}#notes-calendar .daily-gym-mark{font-size:.48rem;}
+  .daily-calendar-legend{display:flex;justify-content:center;align-items:center;gap:10px;font-size:9px;color:var(--ink-soft);margin-top:5px;}.daily-calendar-legend span{display:flex;align-items:center;gap:4px;}.daily-legend-mood{font-style:normal;font-size:12px;}.daily-legend-note{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--primary);}.daily-legend-gym{font-size:10px;font-style:normal;color:#2b8a6b;}
+  .daily-data-card{margin-top:6px;margin-bottom:0;padding:7px 10px;}.daily-data-card h3{font-size:12px;margin-bottom:5px;}.daily-data-card .row{gap:6px;}.daily-data-card .row .btn{min-height:30px;padding:5px 8px;font-size:10px;}.daily-data-card .field{margin:5px 0 3px;font-size:9px;}.daily-data-card input[type=time]{padding:5px 8px;min-height:30px;font-size:11px;}
+  .home-tetris-launch{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:90;min-width:54px;height:46px;padding:0 12px;border:0;border-radius:16px;background:linear-gradient(135deg,var(--primary),#9b7bf2);color:#fff;font-family:inherit;font-size:14px;font-weight:800;box-shadow:0 6px 16px rgba(109,93,240,.28);}
+  @media(max-height:700px){#notes-view .topbar{padding-top:calc(8px + env(safe-area-inset-top)) !important;padding-bottom:5px;}#notes-view .topbar .today-chip{font-size:13px;}.daily-top-actions .btn{padding:6px 8px;font-size:10px;}.daily-stats-head{padding:7px 10px;}.daily-stats-head-icon{width:26px;height:26px;font-size:14px;}.daily-stats-head-copy b{font-size:12px;}.daily-stats-head-copy small{font-size:9px;}.daily-metric{padding:6px 7px;}.daily-metric b{font-size:12px;}.daily-config-grid input{min-height:29px;padding:4px 6px;}.daily-config-hint{display:none;}#notes-calendar .energy-month-day{height:clamp(30px,5vh,37px);}}
 
   /* 生活工具：沿用弹窗、卡片与胶囊视觉，不另造一套入口 */
   .life-tools-panel{max-height:min(78vh,620px);}
@@ -1384,13 +1412,13 @@
     </div>
 
     <div class="section-title">功能模块</div>
-    <div class="grid" id="module-grid"></div>
+    <div class="grid home-module-grid" id="module-grid"></div>
   </div>
 
   <button class="req-float-btn" id="req-float-btn" title="迭代需求记录">📝</button>
 
-  <!-- ============ 精力状态模块 ============ -->
-  <div id="energy-view" class="hidden">
+  <!-- ============ 精力状态历史兼容视图（旧入口隐藏，旧记录保留在 guanji_data_v1） ============ -->
+  <div id="energy-view" class="hidden" aria-hidden="true">
     <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
       <div class="back" id="energy-back"><span class="arr">←</span> 返回</div>
       <div class="today-chip">精力状态</div>
@@ -1487,7 +1515,7 @@
     </div>
   </div>
 
-  <div id="energy-history-view" class="hidden">
+  <div id="energy-history-view" class="hidden" aria-hidden="true">
     <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
       <div class="back" id="energy-history-back"><span class="arr">←</span> 返回</div>
       <div class="today-chip">精力历史</div>
@@ -1516,113 +1544,32 @@
     </div>
   </div>
 
-  <!-- ============ 每日小记（独立顶级视图，日历为唯一展示入口） ============ -->
+  <!-- ============ 每日小记 + 健身 ROI（统一日历与每日详情） ============ -->
   <div id="notes-view" class="hidden">
-    <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
+    <div class="topbar daily-topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
       <div class="back" id="notes-back"><span class="arr">←</span> 返回</div>
       <div class="today-chip">每日小记</div>
+      <div class="daily-top-actions"><button type="button" class="btn small ghost daily-today-btn" id="notes-today">今天</button><button type="button" class="btn small ghost daily-export-btn" id="daily-export-btn">导出</button></div>
     </div>
-
-    <div class="card">
-      <h3>📔 每日小记</h3>
-      <div class="energy-history-nav">
-        <button class="btn small ghost" id="notes-prev">‹ 上一月</button>
-        <div class="energy-history-month" id="notes-month"></div>
-        <button class="btn small ghost" id="notes-next">下一月 ›</button>
+    <div class="card daily-stats-card" id="daily-stats-card">
+      <button type="button" class="daily-stats-head" id="daily-stats-toggle" aria-expanded="false"><span class="daily-stats-head-icon">🏋️</span><span class="daily-stats-head-copy"><b>健身统计</b><small id="daily-stats-summary">本月训练 0 次 · 0分钟</small></span><span class="daily-stats-chevron" id="daily-stats-chevron">展开</span></button>
+      <div class="daily-stats-body hidden" id="daily-stats-body">
+        <div class="daily-metric-grid"><div class="daily-metric"><span>本月训练</span><b id="daily-month-count">0次</b></div><div class="daily-metric"><span>本月时长</span><b id="daily-month-minutes">0分钟</b></div><div class="daily-metric"><span>健身卡剩余</span><b id="daily-card-remain">未设置</b></div><div class="daily-metric"><span id="daily-cost-label">单次成本 · 全历史均摊</span><b id="daily-card-cost">—</b></div></div>
+        <div class="daily-period-line" id="daily-period-line"></div>
+        <div class="daily-config"><div class="daily-config-title">健身卡与默认值</div><div class="daily-config-grid"><label>卡费（元）<input type="number" id="gym-card-price" min="0" step="0.01" inputmode="decimal"></label><label>周期起始日<input type="date" id="gym-period-start"></label><label>有效期至<input type="date" id="gym-expiry-date"></label><label>快捷默认时长（分）<input type="number" id="gym-default-minutes" min="1" step="1" inputmode="numeric"></label></div><button type="button" class="btn small ghost daily-config-save" id="gym-config-save">保存健身卡设置</button><div class="daily-config-hint" id="daily-config-hint"></div></div>
       </div>
-      <div class="energy-history-weekdays">
-        <div class="energy-history-weekday">一</div>
-        <div class="energy-history-weekday">二</div>
-        <div class="energy-history-weekday">三</div>
-        <div class="energy-history-weekday">四</div>
-        <div class="energy-history-weekday">五</div>
-        <div class="energy-history-weekday">六</div>
-        <div class="energy-history-weekday">日</div>
-      </div>
+    </div>
+    <div class="card daily-calendar-card">
+      <div class="energy-history-nav daily-month-nav"><button class="btn small ghost" id="notes-prev">‹ 上一月</button><div class="energy-history-month" id="notes-month"></div><button class="btn small ghost" id="notes-next">下一月 ›</button></div>
+      <label class="daily-year-row">年份<select id="daily-year-select" aria-label="选择年份"></select></label>
+      <div class="energy-history-weekdays"><div class="energy-history-weekday">一</div><div class="energy-history-weekday">二</div><div class="energy-history-weekday">三</div><div class="energy-history-weekday">四</div><div class="energy-history-weekday">五</div><div class="energy-history-weekday">六</div><div class="energy-history-weekday">日</div></div>
       <div class="energy-month-grid" id="notes-calendar"></div>
-      <div class="cal-legend">点击任意日期查看或记录当天的小记</div>
+      <div class="daily-calendar-legend"><span><i class="daily-legend-mood">🙂</i>心情</span><span><i class="daily-legend-note"></i>小记</span><span><i class="daily-legend-gym">🏋</i>健身</span></div>
     </div>
-
-    <div class="card">
-      <h3>⚙️ 数据与提醒</h3>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        <div class="row">
-          <button class="btn small ghost" id="notes-backup-btn">💾 备份数据</button>
-          <button class="btn small ghost" id="notes-restore-btn">📥 恢复数据</button>
-        </div>
-        <input type="file" id="notes-restore-file" accept=".json,application/json" style="display:none;">
-        <label class="field" style="margin:4px 0 6px;">每日小记提醒时间（可选）</label>
-        <div class="row">
-          <input type="time" id="notes-remind-time">
-          <button class="btn small" id="notes-remind-btn">保存提醒</button>
-        </div>
-        <div class="muted">文字与心情仅保存在本机；用「备份/恢复」可跨设备或重装后找回。</div>
-      </div>
-    </div>
+    <div class="card daily-data-card"><h3>⚙️ 数据与提醒</h3><div class="row"><button class="btn small ghost" id="notes-backup-btn">💾 备份</button><button class="btn small ghost" id="notes-restore-btn">📥 恢复</button></div><input type="file" id="notes-restore-file" accept=".json,application/json" style="display:none;"><label class="field">每日提醒时间（可选）</label><div class="row"><input type="time" id="notes-remind-time"><button class="btn small" id="notes-remind-btn">保存提醒</button></div></div>
   </div>
 
-  <!-- ============ 健身房Roi（独立顶级视图） ============ -->
-  <div id="gym-view" class="hidden">
-    <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
-      <div class="back" id="gym-back"><span class="arr">←</span> 返回</div>
-      <div class="today-chip">健身房Roi</div>
-    </div>
-
-    <!-- 自上而下顺序固定：顶栏 → 基础数据区 → 月历区 → 结论区 -->
-    <div class="card">
-      <h3>基础数据</h3>
-      <div class="gym-stats">
-        <div class="gym-stat">
-          <div class="k">年卡价格</div>
-          <div class="v"><span id="gym-price">2920</span><span class="u">元</span></div>
-        </div>
-        <div class="gym-stat">
-          <div class="k">总出勤天数</div>
-          <div class="v"><span id="gym-days">0</span><span class="u">天</span></div>
-        </div>
-        <div class="gym-stat">
-          <div class="k">累计总时长</div>
-          <div class="v"><span id="gym-total">0分钟</span></div>
-        </div>
-        <div class="gym-stat">
-          <div class="k">距年卡到期</div>
-          <div class="v"><span id="gym-remain">—</span><span class="u">天</span></div>
-        </div>
-      </div>
-      <button class="btn small ghost gym-today-btn" id="gym-today-btn">今天去了</button>
-    </div>
-
-    <div class="card">
-      <div class="energy-history-nav gym-month-nav">
-        <button class="btn small ghost" id="gym-prev">‹ 上一月</button>
-        <div class="energy-history-month" id="gym-month"></div>
-        <button class="btn small ghost" id="gym-next">下一月 ›</button>
-      </div>
-      <div class="energy-history-weekdays">
-        <div class="energy-history-weekday">一</div>
-        <div class="energy-history-weekday">二</div>
-        <div class="energy-history-weekday">三</div>
-        <div class="energy-history-weekday">四</div>
-        <div class="energy-history-weekday">五</div>
-        <div class="energy-history-weekday">六</div>
-        <div class="energy-history-weekday">日</div>
-      </div>
-      <div class="energy-month-grid" id="gym-month-grid"></div>
-    </div>
-
-    <div class="card gym-conclusion">
-      <h3>结论</h3>
-      <div class="gym-concl-row">
-        <span class="k">单次价格</span>
-        <span class="gym-concl-num"><span id="gym-percost">—</span><span class="u">元</span></span>
-      </div>
-      <div class="gym-concl-row">
-        <span class="k">每次平均时长</span>
-        <span class="gym-concl-num"><span id="gym-peravg">—</span></span>
-      </div>
-    </div>
-  </div>
-
+  <!-- 健身 ROI 已并入每日小记统一日历；旧数据仍保留在 guanji_gym_v1。 -->
   <!-- ============ 出差/旅行清单（独立顶级视图） ============ -->
   <div id="travel-view" class="hidden">
     <div class="topbar" style="padding-top:calc(18px + env(safe-area-inset-top));">
@@ -1725,14 +1672,15 @@
   </div>
 
   <!-- 健身房出勤日详情弹窗（独立一层，已登记进 handleBack 最前几层） -->
-  <div class="modal-overlay" id="gym-day-modal">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="gym-day-title">出勤记录</h3>
-        <button class="modal-close" id="gym-day-close">&times;</button>
-      </div>
-      <div id="gym-day-body"></div>
-    </div>
+  <div class="modal-overlay" id="gym-day-modal" aria-hidden="true">
+    <div class="modal-panel"><div class="modal-header"><h3 id="gym-day-title">每日记录</h3><button class="modal-close" id="gym-day-close">&times;</button></div><div id="gym-day-body"></div></div>
+  </div>
+
+  <div class="modal-overlay daily-confirm-overlay" id="daily-unsaved-modal">
+    <div class="modal-panel daily-confirm-panel"><div class="modal-header"><h3>内容尚未保存</h3></div><div class="daily-confirm-copy">当前日期的记录有未保存修改，是否保存后再离开？</div><div class="prompt-actions"><button type="button" class="btn ghost" id="daily-unsaved-stay">继续编辑</button><button type="button" class="btn ghost" id="daily-unsaved-discard">放弃修改</button><button type="button" class="btn" id="daily-unsaved-save">保存记录</button></div></div>
+  </div>
+  <div class="modal-overlay daily-confirm-overlay" id="tetris-abandon-modal">
+    <div class="modal-panel daily-confirm-panel"><div class="modal-header"><h3>离开当前对局？</h3></div><div class="daily-confirm-copy">当前对局尚未结束。重新开始或返回首页会放弃本局，历史成绩会保留。</div><div class="prompt-actions"><button type="button" class="btn ghost" id="tetris-abandon-stay">继续游戏</button><button type="button" class="btn ghost" id="tetris-abandon-restart">重新开始</button><button type="button" class="btn" id="tetris-abandon-leave">返回首页</button></div></div>
   </div>
 
 
@@ -2339,25 +2287,19 @@ function scoreTier(s){
 
 /* ---------------- 模块注册表 ---------------- */
 const modules = [
-  {
-    id:'notes', name:'每日小记', icon:'📔',
-    desc:'用日历记录每天的文字与心情',
-    active:true, render:openNotes
-  },
-  {
-    id:'bazi', name:'八字排盘', icon:'🔮',
-    desc:'四柱八字、大运流年推算',
-    active:true, render:openBaziForm
-  },
-  {
-    id:'liuyao', name:'六爻卜卦', icon:'🪙',
-    desc:'铜钱起卦、六爻断事',
-    active:true, render:openLiuyao
-  }
+  { id:'notes', name:'每日小记', icon:'📔', desc:'记录心情、小记与每日训练', active:true, render:openNotes },
+  { id:'bazi', name:'八字排盘', icon:'🔮', desc:'四柱八字、大运流年推算', active:true, render:openBaziForm },
+  { id:'liuyao', name:'六爻卜卦', icon:'🪙', desc:'铜钱起卦、六爻断事', active:true, render:openLiuyao },
+  { id:'tetris', name:'俄罗斯方块', icon:'🧱', desc:'双手触控，经典方块消除', active:true, render:openTetrisGame }
 ];
 
 /* ---------------- 路由 ---------------- */
 function showView(id){
+  if(currentPrimaryViewId()==='tetris'&&id!=='tetris'&&tetrisGame&&tetrisRunning&&!tetrisGame.gameOver&&!tetrisExitBypass){
+    if(!tetrisPaused)pauseTetrisGame('manual');
+    tetrisAbandonAction=()=>{tetrisExitBypass=true;showView(id);tetrisExitBypass=false;};
+    document.getElementById('tetris-abandon-modal').classList.add('show');return;
+  }
   if(id !== 'liuyao') cancelCoinSession();
   // 主界面「今日干支」卡片的分钟级定时器：只有主界面才需要，切走即清（不重复注册）
   if(id !== 'home') clearGanZhiTimer();
@@ -2365,7 +2307,6 @@ function showView(id){
   document.getElementById('energy-view').classList.toggle('hidden', id!=='energy');
   document.getElementById('energy-history-view').classList.toggle('hidden', id!=='energy-history');
   document.getElementById('notes-view').classList.toggle('hidden', id!=='notes');
-  document.getElementById('gym-view').classList.toggle('hidden', id!=='gym');
   document.getElementById('travel-view').classList.toggle('hidden', id!=='travel');
   document.getElementById('tetris-view').classList.toggle('hidden', id!=='tetris');
   document.body.classList.toggle('tetris-mode', id==='tetris');
@@ -2384,7 +2325,6 @@ function showView(id){
   if(id==='energy-history') renderEnergyHistory();
   if(id==='notes') renderNotesView();
   if(id==='tetris') startTetrisGame();
-  if(id==='gym') renderGymView();
   if(id==='travel') renderTravelView();
   if(id==='liuyao') renderLiuyaoForm();
   if(id==='liuyao-history') renderLiuyaoHistoryList();
@@ -2415,7 +2355,6 @@ function currentPrimaryViewId(){
     ['notes-view','notes'],
     ['travel-view','travel'],
     ['tetris-view','tetris'],
-    ['gym-view','gym'],
     ['energy-view','energy'],
     ['home-view','home']
   ];
@@ -2520,10 +2459,15 @@ function renderHome(){
   modules.forEach(m=>{
     const el = document.createElement('div');
     el.className = 'mod-card' + (m.soon?' soon':'');
+    el.dataset.module = m.id;
     el.innerHTML = '<div class="icon">'+m.icon+'</div>'+
       '<div class="t">'+m.name+'</div>'+
       '<div class="d">'+m.desc+'</div>'+
       (m.soon?'<div class="badge">即将上线</div>':'<div class="badge">已上线</div>');
+    if(m.id === 'tetris') el.dataset.view = 'tetris-view';
+    else if(m.id === 'notes') el.dataset.view = 'notes-view';
+    else if(m.id === 'bazi') el.dataset.view = 'bazi-form-view';
+    else if(m.id === 'liuyao') el.dataset.view = 'liuyao-view';
     if(m.active) el.onclick = m.render;
     grid.appendChild(el);
   });
@@ -2671,522 +2615,206 @@ function renderEnergyHistory(){
   }
 }
 
-/* ---------------- 每日小记 ---------------- */
-const NOTE_MOODS = [
-  { id:'happy', emoji:'😄', label:'开心' },
-  { id:'calm', emoji:'😌', label:'平静' },
-  { id:'okay', emoji:'🙂', label:'一般' },
-  { id:'low', emoji:'😔', label:'低落' },
-  { id:'tired', emoji:'😴', label:'疲惫' },
-  { id:'anxious', emoji:'😟', label:'焦虑' }
+/* ---------------- 每日小记 + 健身 ROI：统一日历、详情与双存储 ---------------- */
+const NOTE_MOODS=[
+  {id:'happy',emoji:'😄',label:'开心'},{id:'calm',emoji:'😌',label:'平静'},
+  {id:'okay',emoji:'🙂',label:'一般'},{id:'low',emoji:'😔',label:'低落'},
+  {id:'tired',emoji:'😴',label:'疲惫'},{id:'anxious',emoji:'😟',label:'焦虑'}
 ];
-let notesYear = null;
-let notesMonth = null;
-let noteEditingDate = null;
-let noteDraftMood = '';
-
-function noteMoodMeta(id){
-  return NOTE_MOODS.find(item => item.id === id) || null;
+const GYM_STORAGE_KEY='guanji_gym_v1';
+const GYM_DEFAULT_CARD={price:2920,periodStart:'',expiry:'2027-08-08',defaultMinutes:60};
+const DAILY_UI_KEY='guanji_daily_ui_v1';
+let notesYear=null,notesMonth=null,noteEditingDate=null,noteDraftMood='';
+let dailySelectedDate=null,dailyGymEditingId='',dailyGymMinutesDraft=null,dailyGymNoteDraft='',dailyGymExpanded=false;
+let dailyLeaveAction=null,dailyPointerHolds=new Map(),dailyDropPointers=new Set(),tetrisAbandonAction=null,tetrisExitBypass=false;
+let gymState={sessions:{},card:Object.assign({},GYM_DEFAULT_CARD)};
+let dailyStatsExpanded=(function(){try{return !!JSON.parse(localStorage.getItem(DAILY_UI_KEY)||'{}').statsExpanded;}catch(e){return false;}})();
+function noteMoodMeta(id){return NOTE_MOODS.find(x=>x.id===id)||null;}
+function noteRecord(date){return state.records&&state.records[date]&&typeof state.records[date]==='object'?state.records[date]:null;}
+function noteContent(rec){if(!rec)return '';if(typeof rec.content==='string'&&rec.content.length)return rec.content;return typeof rec.note==='string'?rec.note:'';}
+function noteMood(rec){return rec&&typeof rec.mood==='string'?rec.mood:'';}
+function noteHasEntry(rec){return !!(noteContent(rec).trim()||noteMood(rec));}
+function noteDateLabel(date){const [y,m,d]=date.split('-').map(Number);return y+'年'+m+'月'+d+'日 · '+['周日','周一','周二','周三','周四','周五','周六'][new Date(y,m-1,d).getDay()];}
+function gymDefaultCardSettings(){return Object.assign({},GYM_DEFAULT_CARD);}
+function gymNormalizeSessions(input){
+  const result={};if(!input||typeof input!=='object'||Array.isArray(input))return result;
+  Object.keys(input).forEach(date=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return;const [y,m,d]=date.split('-').map(Number);if(toDateStr(new Date(y,m-1,d))!==date)return;
+    const raw=input[date],list=Array.isArray(raw)?raw:[raw],sessions=[];
+    list.forEach((r,i)=>{if(!r||typeof r!=='object')return;const minutes=r.minutes==null||r.minutes===''?null:Number(r.minutes);if(minutes!=null&&(!Number.isInteger(minutes)||minutes<=0))return;const note=typeof r.note==='string'?r.note.slice(0,2000):'';if(minutes==null&&!note.trim())return;sessions.push({id:String(r.id||('legacy-'+i)),minutes,note,createdAt:Number(r.createdAt)||0,updatedAt:Number(r.updatedAt)||0});});
+    if(sessions.length)result[date]=sessions;
+  });return result;
 }
-function noteRecord(dateStr){
-  return state.records[dateStr] || null;
+function gymLoad(){
+  const defaults=gymDefaultCardSettings();try{const raw=localStorage.getItem(GYM_STORAGE_KEY);if(!raw)return{sessions:{},card:defaults};const data=JSON.parse(raw)||{},c=data.card&&typeof data.card==='object'?data.card:{};const price=c.price==null?defaults.price:Number(c.price),defaultMinutes=c.defaultMinutes==null?defaults.defaultMinutes:Number(c.defaultMinutes);
+    return{sessions:gymNormalizeSessions(data.sessions),card:{price:Number.isFinite(price)&&price>=0?price:defaults.price,periodStart:typeof c.periodStart==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(c.periodStart)?c.periodStart:'',expiry:typeof c.expiry==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(c.expiry)?c.expiry:defaults.expiry,defaultMinutes:Number.isInteger(defaultMinutes)&&defaultMinutes>0?defaultMinutes:defaults.defaultMinutes}};
+  }catch(e){return{sessions:{},card:defaults};}
 }
-function noteContent(rec){
-  if(!rec) return '';
-  if(typeof rec.content === 'string') return rec.content;
-  return typeof rec.note === 'string' ? rec.note : '';
+function gymSave(){try{localStorage.setItem(GYM_STORAGE_KEY,JSON.stringify(gymState));}catch(e){showToast('健身记录保存失败');}}
+function gymSessionsForDate(date){return Array.isArray(gymState.sessions[date])?gymState.sessions[date]:[];}
+function gymMakeId(){return 'gym_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,9);}
+function gymStats(){const dates=Object.keys(gymState.sessions).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d));const all=dates.flatMap(gymSessionsForDate);return{days:dates.length,totalSessions:all.filter(x=>x.minutes>0).length,totalMinutes:all.reduce((sum,x)=>sum+(Number(x.minutes)||0),0)};}
+function gymMonthStats(year,month){const prefix=year+'-'+String(month).padStart(2,'0')+'-',all=Object.keys(gymState.sessions).filter(d=>d.startsWith(prefix)).flatMap(gymSessionsForDate);return{count:all.filter(x=>x.minutes>0).length,minutes:all.reduce((sum,x)=>sum+(Number(x.minutes)||0),0)};}
+function gymAllSessions(){return Object.keys(gymState.sessions).sort().flatMap(date=>gymSessionsForDate(date).map(session=>({date,session})));}
+function gymPeriodStats(){const start=gymState.card.periodStart||'',end=gymState.card.expiry||GYM_DEFAULT_CARD.expiry,rows=gymAllSessions().filter(x=>(!start||x.date>=start)&&x.date<=end&&x.session.minutes>0);return{start,end,count:rows.length,cost:rows.length?Number(gymState.card.price||0)/rows.length:null};}
+function gymDaysLeft(){const [y,m,d]=(gymState.card.expiry||GYM_DEFAULT_CARD.expiry).split('-').map(Number),now=new Date();return Math.round((new Date(y,m-1,d)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);}
+function formatMinutesCN(value){const n=Math.max(0,Math.round(Number(value)||0));if(n<60)return n+'分钟';const h=Math.floor(n/60),r=n%60;return r?h+'小时'+r+'分钟':h+'小时';}
+function formatMinutesCompact(value){const n=Math.max(0,Math.round(Number(value)||0));if(n<60)return n+'分';const h=Math.floor(n/60),r=n%60;return r?h+'h'+r:h+'h';}
+function dailyStatsSave(){try{localStorage.setItem(DAILY_UI_KEY,JSON.stringify({statsExpanded:dailyStatsExpanded}));}catch(e){}}
+function dailySaveGymSettings(){
+  const price=Number(document.getElementById('gym-card-price').value),periodStart=document.getElementById('gym-period-start').value,expiry=document.getElementById('gym-expiry-date').value,defaultMinutes=Number(document.getElementById('gym-default-minutes').value);
+  if(!Number.isFinite(price)||price<0){showToast('卡费请输入不小于 0 的金额');return false;}
+  if(!Number.isInteger(defaultMinutes)||defaultMinutes<=0){showToast('默认时长请输入正整数');return false;}
+  if(periodStart&&expiry&&periodStart>expiry){showToast('周期起始日不能晚于有效期');return false;}
+  gymState.card={price,periodStart,expiry:expiry||GYM_DEFAULT_CARD.expiry,defaultMinutes};gymSave();renderDailyStats();showToast('健身卡设置已保存');return true;
 }
-function noteMood(rec){
-  return rec && typeof rec.mood === 'string' ? rec.mood : '';
-}
-function noteHasEntry(rec){
-  return !!(noteContent(rec).trim() || noteMood(rec));
-}
-function noteDateLabel(dateStr){
-  const parts = dateStr.split('-').map(Number);
-  const date = new Date(parts[0], parts[1] - 1, parts[2]);
-  const weekdays = ['周日','周一','周二','周三','周四','周五','周六'];
-  return parts[0] + '年' + parts[1] + '月' + parts[2] + '日 · ' + weekdays[date.getDay()];
-}
-function openNotes(){
-  const now = new Date();
-  notesYear = now.getFullYear();
-  notesMonth = now.getMonth() + 1;
-  showView('notes');
-}
-function backFromNotes(){
-  showView('home');
-}
-function changeNotesMonth(delta){
-  if(notesYear == null || notesMonth == null){
-    const now = new Date();
-    notesYear = now.getFullYear();
-    notesMonth = now.getMonth() + 1;
-  }
-  const now = new Date();
-  const currentIndex = now.getFullYear() * 12 + now.getMonth();
-  const nextIndex = notesYear * 12 + (notesMonth - 1) + delta;
-  if(delta > 0 && nextIndex > currentIndex){
-    showToast('不能查看未来月份');
-    return;
-  }
-  const nextDate = new Date(Math.floor(nextIndex / 12), ((nextIndex % 12) + 12) % 12, 1);
-  notesYear = nextDate.getFullYear();
-  notesMonth = nextDate.getMonth() + 1;
-  renderNotesView();
+function renderDailyStats(){
+  const now=new Date(),year=notesYear||now.getFullYear(),month=notesMonth||now.getMonth()+1,monthly=gymMonthStats(year,month),period=gymPeriodStats(),overall=gymStats();
+  document.getElementById('daily-month-count').textContent=monthly.count+'次';
+  document.getElementById('daily-month-minutes').textContent=formatMinutesCN(monthly.minutes);
+  document.getElementById('daily-card-remain').textContent=gymDaysLeft()+'天';
+  document.getElementById('daily-card-cost').textContent=period.cost==null?'—':period.cost.toFixed(2)+'元';
+  document.getElementById('daily-cost-label').textContent=gymState.card.periodStart?'单次成本 · 卡周期':'单次成本 · 全历史均摊';
+  document.getElementById('daily-period-line').textContent='本月 '+year+'年'+month+'月：'+monthly.count+' 次 / '+formatMinutesCN(monthly.minutes)+'；健身卡周期 '+(period.start||'全部历史')+' 至 '+period.end+'：'+period.count+' 次。';
+  document.getElementById('daily-stats-summary').textContent='本月 '+monthly.count+' 次 · '+formatMinutesCN(monthly.minutes);
+  const statsCard=document.getElementById('daily-stats-card');if(statsCard)statsCard.classList.toggle('expanded',dailyStatsExpanded);
+  document.getElementById('daily-stats-body').classList.toggle('hidden',!dailyStatsExpanded);
+  document.getElementById('daily-stats-toggle').setAttribute('aria-expanded',dailyStatsExpanded?'true':'false');
+  document.getElementById('daily-stats-chevron').textContent=dailyStatsExpanded?'收起':'展开';
+  document.getElementById('gym-card-price').value=String(gymState.card.price);
+  document.getElementById('gym-period-start').value=gymState.card.periodStart||'';
+  document.getElementById('gym-expiry-date').value=gymState.card.expiry;
+  document.getElementById('gym-default-minutes').value=String(gymState.card.defaultMinutes);
+  document.getElementById('daily-config-hint').textContent=overall.totalSessions+' 次有效训练 · '+formatMinutesCN(overall.totalMinutes)+'；月度统计与卡周期成本分开计算。';
 }
 function renderNotesView(){
-  if(notesYear == null || notesMonth == null){
-    const now = new Date();
-    notesYear = now.getFullYear();
-    notesMonth = now.getMonth() + 1;
-  }
-  const grid = document.getElementById('notes-calendar');
-  const current = new Date();
-  const currentIndex = current.getFullYear() * 12 + current.getMonth();
-  const monthIndex = notesYear * 12 + (notesMonth - 1);
-  document.getElementById('notes-month').textContent = notesYear + '年' + notesMonth + '月';
-  document.getElementById('notes-next').disabled = monthIndex >= currentIndex;
-  document.getElementById('notes-prev').disabled = false;
-  const remind = document.getElementById('notes-remind-time');
-  if(remind) remind.value = state.settings.remindTime || '';
-
-  const lead = (new Date(notesYear, notesMonth - 1, 1).getDay() + 6) % 7;
-  const daysInMonth = new Date(notesYear, notesMonth, 0).getDate();
-  const totalSlots = Math.ceil((lead + daysInMonth) / 7) * 7;
-  const pad = n => String(n).padStart(2, '0');
-  const today = todayStr();
-  grid.innerHTML = '';
-  for(let slot=0; slot<totalSlots; slot++){
-    const day = slot - lead + 1;
-    if(day < 1 || day > daysInMonth){
-      const blank = document.createElement('div');
-      blank.className = 'energy-month-blank';
-      grid.appendChild(blank);
-      continue;
-    }
-    const dateStr = notesYear + '-' + pad(notesMonth) + '-' + pad(day);
-    const rec = noteRecord(dateStr);
-    const mood = noteMoodMeta(noteMood(rec));
-    const hasText = noteContent(rec).trim() !== '';
-    const future = dateStr > today;
-    const cell = document.createElement('div');
-    cell.className = 'energy-month-day note-month-day' +
-      (dateStr === today ? ' today' : '') +
-      (future ? ' future' : '') +
-      (noteHasEntry(rec) ? ' recorded' : '');
-    cell.dataset.date = dateStr;
-    cell.innerHTML = '<div class="dn">' + day + '</div>' +
-      (mood
-        ? '<div class="note-mood-emoji" title="' + escapeHtmlAttr(mood.label) + '">' + mood.emoji + '</div>'
-        : '<div class="note-mood-empty">·</div>') +
-      (hasText
-        ? '<div class="note-content-dot"></div>'
-        : '<div class="note-content-dot" style="visibility:hidden;"></div>');
-    cell.onclick = () => {
-      if(future) return;
-      openNoteModal(dateStr);
-    };
-    grid.appendChild(cell);
+  if(notesYear==null){const now=new Date();notesYear=now.getFullYear();notesMonth=now.getMonth()+1;}
+  const now=new Date(),index=notesYear*12+notesMonth-1,max=now.getFullYear()*12+now.getMonth();
+  document.getElementById('notes-month').textContent=notesYear+'年'+notesMonth+'月';
+  document.getElementById('notes-prev').disabled=false;document.getElementById('notes-next').disabled=index>=max;
+  const dates=Object.keys(state.records||{}).concat(Object.keys(gymState.sessions||{})).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  const minYear=Math.min(dates.length?Number(dates[0].slice(0,4)):now.getFullYear(),now.getFullYear()),select=document.getElementById('daily-year-select');
+  select.innerHTML='';for(let y=now.getFullYear();y>=minYear;y--){const option=document.createElement('option');option.value=String(y);option.textContent=y+'年';select.appendChild(option);}select.value=String(notesYear);
+  const remind=document.getElementById('notes-remind-time');if(remind)remind.value=(state.settings&&state.settings.remindTime)||'';
+  renderDailyCalendar();renderDailyStats();
+}
+function changeNotesMonth(delta){const now=new Date();if(notesYear==null){notesYear=now.getFullYear();notesMonth=now.getMonth()+1;}const idx=notesYear*12+notesMonth-1+delta,max=now.getFullYear()*12+now.getMonth();if(idx>max){showToast('不能查看未来月份');return;}const next=new Date(Math.floor(idx/12),((idx%12)+12)%12,1);notesYear=next.getFullYear();notesMonth=next.getMonth()+1;renderNotesView();}
+function openNotes(){const now=new Date();notesYear=now.getFullYear();notesMonth=now.getMonth()+1;dailySelectedDate=todayStr();showView('notes');}
+function backFromNotes(){showView('home');}
+function renderDailyCalendar(){
+  const grid=document.getElementById('notes-calendar'),lead=(new Date(notesYear,notesMonth-1,1).getDay()+6)%7,days=new Date(notesYear,notesMonth,0).getDate(),slots=Math.ceil((lead+days)/7)*7,today=todayStr();
+  grid.innerHTML='';
+  for(let i=0;i<slots;i++){
+    const day=i-lead+1;if(day<1||day>days){const blank=document.createElement('div');blank.className='energy-month-blank';grid.appendChild(blank);continue;}
+    const date=notesYear+'-'+String(notesMonth).padStart(2,'0')+'-'+String(day).padStart(2,'0'),rec=noteRecord(date),mood=noteMoodMeta(noteMood(rec)),hasText=!!noteContent(rec).trim(),sessions=gymSessionsForDate(date),future=date>today,totalMinutes=sessions.reduce((sum,x)=>sum+(Number(x.minutes)||0),0),cell=document.createElement('div');
+    cell.className='energy-month-day note-month-day daily-month-day'+(date===today?' today':'')+(date===dailySelectedDate?' selected':'')+(future?' future':'')+((mood||hasText||sessions.length)?' recorded':'')+(sessions.length?' has-gym':'');
+    cell.dataset.date=date;cell.innerHTML='<div class="dn">'+day+'</div><div class="daily-day-marks">'+(mood?'<span class="daily-mood-mark" title="'+escapeHtmlAttr(mood.label)+'">'+mood.emoji+'</span>':'')+(hasText?'<i class="daily-note-mark" title="有小记"></i>':'')+(sessions.length?'<span class="daily-gym-mark" title="'+sessions.length+' 条训练 · '+formatMinutesCN(totalMinutes)+'">🏋'+(sessions.length>1?sessions.length:'')+'</span>':'')+'</div>';
+    cell.onclick=()=>{if(!future)openNoteModal(date);};grid.appendChild(cell);
   }
 }
-function openNoteModal(dateStr){
-  if(dateStr > todayStr()){ showToast('未来日期不可记录'); return; }
-  noteEditingDate = dateStr;
-  const rec = noteRecord(dateStr);
-  noteDraftMood = noteMood(rec);
-  document.getElementById('note-modal-title').textContent = '每日小记';
-  renderNoteModal(dateStr);
-  document.getElementById('note-modal').classList.add('show');
+function dailyRecordsDirty(){
+  if(!noteEditingDate)return false;
+  const rec=noteRecord(noteEditingDate)||{},content=document.getElementById('note-content'),duration=document.getElementById('gym-duration-input'),gymNote=document.getElementById('gym-session-note');
+  return (!!content&&content.value!==noteContent(rec))||noteDraftMood!==noteMood(rec)|| (!!duration&&duration.value!==(dailyGymMinutesDraft==null?'':String(dailyGymMinutesDraft)))|| (!!gymNote&&gymNote.value!==(dailyGymNoteDraft||''));
 }
-function closeNoteModal(){
+function dailyCloseNow(){
   document.getElementById('note-modal').classList.remove('show');
-  noteEditingDate = null;
-  noteDraftMood = '';
+  document.getElementById('note-modal-body').innerHTML='';
+  noteEditingDate=null;noteDraftMood='';dailyGymEditingId='';dailyGymMinutesDraft=null;dailyGymNoteDraft='';
+  if(!document.getElementById('notes-view').classList.contains('hidden'))renderNotesView();
 }
-function renderNoteModal(dateStr){
-  const rec = noteRecord(dateStr);
-  const latest = rec && rec.updatedAt ? new Date(rec.updatedAt) : null;
-  const body = document.getElementById('note-modal-body');
-  body.innerHTML =
-    '<div class="note-date-label">' + escapeHtml(noteDateLabel(dateStr)) + '</div>' +
-    '<label class="field" style="margin-top:0;">今日心情</label>' +
-    '<div class="note-mood-list" id="note-mood-list">' +
-      NOTE_MOODS.map(mood =>
-        '<button type="button" class="note-mood-btn' + (noteDraftMood === mood.id ? ' active' : '') +
-        '" data-note-mood="' + mood.id + '"><span class="emoji">' + mood.emoji + '</span>' + mood.label + '</button>'
-      ).join('') +
-    '</div>' +
-    '<label class="field">小记内容</label>' +
-    '<textarea id="note-content" class="note-content-area" maxlength="5000" placeholder="今天发生了什么、想记住什么…"></textarea>' +
-    '<div class="note-updated">' + (latest ? '上次保存：' + escapeHtml(latest.toLocaleString('zh-CN')) : '还没有保存过') + '</div>' +
-    '<div class="prompt-actions">' +
-      '<button class="btn ghost" id="note-cancel">取消</button>' +
-      '<button class="btn" id="note-save">保存</button>' +
-    '</div>';
-  const textarea = document.getElementById('note-content');
-  textarea.value = noteContent(rec);
-  body.querySelectorAll('[data-note-mood]').forEach(button => {
-    button.onclick = () => {
-      noteDraftMood = noteDraftMood === button.dataset.noteMood ? '' : button.dataset.noteMood;
-      body.querySelectorAll('[data-note-mood]').forEach(item => {
-        item.classList.toggle('active', item.dataset.noteMood === noteDraftMood);
-      });
-    };
-  });
-  document.getElementById('note-cancel').onclick = closeNoteModal;
-  document.getElementById('note-save').onclick = () => saveNote(dateStr);
-}
-function saveNote(dateStr){
-  if(dateStr > todayStr()){ showToast('未来日期不可记录'); return; }
-  const textarea = document.getElementById('note-content');
-  const rec = Object.assign({}, state.records[dateStr] || {});
-  rec.content = textarea ? textarea.value.slice(0, 5000) : '';
-  rec.mood = noteDraftMood;
-  rec.updatedAt = Date.now();
-  state.records[dateStr] = rec;
-  saveState();
-  closeNoteModal();
-  renderNotesView();
-  showToast('每日小记已保存');
-}
-
-document.getElementById('notes-back').addEventListener('click', backFromNotes);
-document.getElementById('notes-prev').addEventListener('click', ()=>changeNotesMonth(-1));
-document.getElementById('notes-next').addEventListener('click', ()=>changeNotesMonth(1));
-document.getElementById('note-modal-close').addEventListener('click', closeNoteModal);
-document.getElementById('note-modal').addEventListener('click', (event)=>{
-  if(event.target === document.getElementById('note-modal')) closeNoteModal();
-});
-document.getElementById('notes-backup-btn').addEventListener('click', async ()=>{
-  const json = JSON.stringify(state);
-  const blob = new Blob([json], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = '观己备份_' + todayStr() + '.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(a.href);
-  if(window.Native && Native.isNative()){
-    try{ await Native.writeBackup(json); }
-    catch(e){}
+function openNoteModal(date){
+  if(date>todayStr()){showToast('未来日期不可记录');return;}
+  if(noteEditingDate){
+    if(noteEditingDate===date)return;
+    if(dailyRecordsDirty()){dailyLeaveAction=()=>{dailyCloseNow();openNoteModal(date);};document.getElementById('daily-unsaved-modal').classList.add('show');return;}
+    dailyCloseNow();
   }
-  showToast('备份文件已下载');
+  dailySelectedDate=date;noteEditingDate=date;
+  const rec=noteRecord(date),sessions=gymSessionsForDate(date);
+  noteDraftMood=noteMood(rec);dailyGymEditingId='';dailyGymMinutesDraft=null;dailyGymNoteDraft='';dailyGymExpanded=sessions.length>0;
+  renderNoteModal(date);document.getElementById('note-modal').classList.add('show');
+  const firstSession=sessions[0];if(firstSession){dailyGymEditingId=firstSession.id;dailyGymMinutesDraft=firstSession.minutes;dailyGymNoteDraft=firstSession.note;}
+  renderNoteModal(date);
+}
+function closeNoteModal(force){
+  if(!noteEditingDate)return;
+  if(!force&&dailyRecordsDirty()){dailyLeaveAction=()=>dailyCloseNow();document.getElementById('daily-unsaved-modal').classList.add('show');return;}
+  dailyCloseNow();
+}
+function dailyDeleteGymRecord(id){
+  if(!noteEditingDate)return;
+  const date=noteEditingDate,remaining=gymSessionsForDate(date).filter(x=>x.id!==id);
+  if(remaining.length)gymState.sessions[date]=remaining;else delete gymState.sessions[date];
+  gymSave();const selected=remaining[0];dailyGymEditingId=selected?selected.id:'';dailyGymMinutesDraft=selected?selected.minutes:null;dailyGymNoteDraft=selected?selected.note:'';
+  renderNoteModal(date);renderNotesView();showToast('所选训练记录已删除');
+}
+function renderNoteModal(date){
+  const rec=noteRecord(date)||{},sessions=gymSessionsForDate(date),selected=sessions.find(x=>x.id===dailyGymEditingId),body=document.getElementById('note-modal-body');document.getElementById('note-modal-title').textContent='每日记录';
+  const sessionRows=sessions.length?'<div class="daily-existing-sessions">'+sessions.map((x,i)=>'<div class="daily-session-row'+(x.id===dailyGymEditingId?' active':'')+'"><button type="button" data-gym-session="'+escapeHtmlAttr(x.id)+'"><b>训练 '+(i+1)+'</b><small>'+(x.minutes?formatMinutesCN(x.minutes):'未填时长')+(x.note?' · '+escapeHtml(x.note.slice(0,26)):'')+'</small></button><button type="button" class="daily-session-delete" data-delete-gym="'+escapeHtmlAttr(x.id)+'">删除</button></div>').join('')+'</div>':'';
+  body.innerHTML='<div class="note-date-label">'+escapeHtml(noteDateLabel(date))+'</div><section class="daily-section"><div class="daily-section-title"><span>当日心情</span><small>可选，点已选心情可清除</small></div><div class="note-mood-list" id="note-mood-list">'+NOTE_MOODS.map(m=>'<button type="button" class="note-mood-btn'+(noteDraftMood===m.id?' active':'')+'" data-note-mood="'+m.id+'"><span class="emoji">'+m.emoji+'</span>'+m.label+'</button>').join('')+'</div></section><section class="daily-section"><div class="daily-section-title"><span>每日小记</span><small>最多 5000 字</small></div><textarea id="note-content" class="note-content-area" maxlength="5000" placeholder="记录日记、备忘内容……"></textarea></section><section class="daily-section"><div class="daily-section-title"><span>健身记录</span><button type="button" class="btn small ghost" id="daily-gym-toggle">'+(dailyGymExpanded?'收起':'展开')+'</button></div><div id="daily-gym-content" class="'+(dailyGymExpanded?'':'hidden')+'">'+sessionRows+'<label class="daily-field-label">训练时长（分钟，可留空）</label><div class="daily-duration-row"><input type="number" id="gym-duration-input" min="1" step="1" inputmode="numeric" placeholder="可留空" value="'+(selected&&selected.minutes?selected.minutes:'')+'"><span class="daily-duration-unit">分钟</span></div><div class="daily-quick-minutes">'+[30,45,60,90].map(n=>'<button type="button" data-gym-minutes="'+n+'" class="'+(selected&&selected.minutes===n?'active':'')+'">'+n+'</button>').join('')+'</div><label class="daily-field-label">训练备注（最多 2000 字）</label><textarea id="gym-session-note" class="daily-gym-note" maxlength="2000" placeholder="训练项目、动作、组数、感受……">'+escapeHtml(selected?selected.note:'')+'</textarea><div class="daily-gym-actions">'+(sessions.length?'<button type="button" class="btn small ghost" id="daily-gym-new">＋ 添加一条训练</button>':'<div class="daily-gym-empty">没有训练时可保持折叠；心情和小记可单独记录。</div>')+'</div></div></section><div class="note-updated">'+(rec.updatedAt?'最近保存：'+escapeHtml(new Date(rec.updatedAt).toLocaleString('zh-CN')):'')+'</div><div class="daily-save-bar"><button type="button" class="btn" id="daily-save-record">保存记录</button></div>';
+  document.getElementById('note-content').value=noteContent(rec);body.querySelectorAll('[data-note-mood]').forEach(b=>b.onclick=()=>{noteDraftMood=noteDraftMood===b.dataset.noteMood?'':b.dataset.noteMood;body.querySelectorAll('[data-note-mood]').forEach(x=>x.classList.toggle('active',x.dataset.noteMood===noteDraftMood));});
+  const duration=document.getElementById('gym-duration-input'),gymNote=document.getElementById('gym-session-note');if(duration){duration.oninput=()=>{dailyGymMinutesDraft=duration.value?Number(duration.value):null;};duration.onchange=duration.oninput;}if(gymNote)gymNote.oninput=()=>{dailyGymNoteDraft=gymNote.value;};
+  body.querySelectorAll('[data-gym-minutes]').forEach(b=>b.onclick=()=>{duration.value=b.dataset.gymMinutes;duration.oninput();body.querySelectorAll('[data-gym-minutes]').forEach(x=>x.classList.toggle('active',x===b));});
+  body.querySelectorAll('[data-gym-session]').forEach(b=>b.onclick=()=>{const sessionId=b.dataset.gymSession;if(dailyRecordsDirty()){dailyShowAbandon(()=>{dailyCloseNow();openNoteModal(date);dailyGymEditingId=sessionId;const session=gymSessionsForDate(date).find(x=>x.id===sessionId);dailyGymMinutesDraft=session?session.minutes:null;dailyGymNoteDraft=session?session.note:'';renderNoteModal(date);});return;}dailyGymEditingId=sessionId;const x=gymSessionsForDate(date).find(y=>y.id===sessionId);dailyGymMinutesDraft=x?x.minutes:null;dailyGymNoteDraft=x?x.note:'';renderNoteModal(date);});
+  body.querySelectorAll('[data-delete-gym]').forEach(b=>b.onclick=()=>dailyDeleteGymRecord(b.dataset.deleteGym));
+  document.getElementById('daily-gym-toggle').onclick=()=>{dailyGymExpanded=!dailyGymExpanded;renderNoteModal(date);};const add=document.getElementById('daily-gym-new');if(add)add.onclick=()=>{dailyGymEditingId='';dailyGymMinutesDraft=null;dailyGymNoteDraft='';renderNoteModal(date);};document.getElementById('daily-save-record').onclick=()=>saveNote(date);
+}
+function saveNote(date){
+  if(date!==noteEditingDate)return false;const duration=document.getElementById('gym-duration-input'),gymNote=document.getElementById('gym-session-note'),raw=duration?duration.value.trim():'',contentNode=document.getElementById('note-content');
+  let minutes=null;if(raw){minutes=Number(raw);if(!Number.isInteger(minutes)||minutes<=0){showToast('训练时长请输入大于 0 的整数分钟，未训练可留空');duration.focus();return false;}}
+  const text=gymNote?gymNote.value.slice(0,2000):'',content=contentNode?contentNode.value.slice(0,5000):'',rec=Object.assign({},noteRecord(date)||{});
+  if(content.trim())rec.content=content;else if(typeof rec.note==='string'&&rec.note&&!Object.prototype.hasOwnProperty.call(rec,'content'))rec.content='';else delete rec.content;
+  if(noteDraftMood)rec.mood=noteDraftMood;else delete rec.mood;if(content.trim()||noteDraftMood)rec.updatedAt=Date.now();
+  if(content.trim()||noteDraftMood||rec.note||rec.score!=null||rec.sleepTime||rec.wakeTime)state.records[date]=rec;else delete state.records[date];
+  const sessions=gymSessionsForDate(date).slice();if(minutes!=null||text.trim()){if(dailyGymEditingId){const current=sessions.find(x=>x.id===dailyGymEditingId);if(current){current.minutes=minutes;current.note=text;current.updatedAt=Date.now();}}else sessions.push({id:gymMakeId(),minutes,note:text,createdAt:Date.now(),updatedAt:Date.now()});gymState.sessions[date]=sessions;}else if(dailyGymEditingId){showToast('修改训练请保留时长或备注；删除请使用对应记录的删除按钮');return false;}
+  saveState();gymSave();dailyCloseNow();renderNotesView();showToast('每日记录已保存');return true;
+}
+function gymDayRecord(date){return gymSessionsForDate(date)[0]||null;}
+function gymDayDetail(date){const r=gymDayRecord(date);return r&&r.minutes?r.minutes:null;}
+function gymSetDay(date,minutes){const m=Number(minutes);if(!Number.isInteger(m)||m<=0){showToast('请输入大于 0 的整数分钟');return false;}const sessions=gymSessionsForDate(date).slice();if(sessions.length){sessions[0].minutes=m;sessions[0].updatedAt=Date.now();}else sessions.push({id:gymMakeId(),minutes:m,note:'',createdAt:Date.now(),updatedAt:Date.now()});gymState.sessions[date]=sessions;gymSave();return true;}
+function gymSetNote(date,note){const sessions=gymSessionsForDate(date).slice();if(!sessions.length){showToast('请先保存训练记录');return false;}sessions[0].note=String(note||'').slice(0,2000);sessions[0].updatedAt=Date.now();gymState.sessions[date]=sessions;gymSave();return true;}
+function gymDeleteDay(date){delete gymState.sessions[date];gymSave();}
+function openGymDayDetail(date){openNoteModal(date);}
+function closeGymDayDetail(){closeNoteModal();}
+function gymEditDay(date){openNoteModal(date);}
+
+function dailyCloseModalRequest(action){
+  if(dailyRecordsDirty()){dailyLeaveAction=action;document.getElementById('daily-unsaved-modal').classList.add('show');return;}
+  action();
+}
+document.getElementById('notes-back').addEventListener('click',()=>dailyCloseModalRequest(backFromNotes));
+document.getElementById('notes-prev').addEventListener('click',()=>changeNotesMonth(-1));
+document.getElementById('notes-next').addEventListener('click',()=>changeNotesMonth(1));
+document.getElementById('notes-today').addEventListener('click',()=>{const now=new Date();notesYear=now.getFullYear();notesMonth=now.getMonth()+1;dailySelectedDate=todayStr();renderNotesView();});
+document.getElementById('daily-year-select').addEventListener('change',event=>{const year=Number(event.target.value);if(!Number.isInteger(year))return;notesYear=year;if(notesYear===new Date().getFullYear()&&notesMonth>new Date().getMonth()+1)notesMonth=new Date().getMonth()+1;renderNotesView();});
+document.getElementById('daily-stats-toggle').addEventListener('click',()=>{dailyStatsExpanded=!dailyStatsExpanded;dailyStatsSave();renderDailyStats();});
+document.getElementById('gym-config-save').addEventListener('click',dailySaveGymSettings);
+document.getElementById('note-modal-close').addEventListener('click',()=>closeNoteModal());
+document.getElementById('note-modal').addEventListener('click',event=>{if(event.target===event.currentTarget)closeNoteModal();});
+document.getElementById('daily-unsaved-stay').addEventListener('click',()=>{dailyLeaveAction=null;document.getElementById('daily-unsaved-modal').classList.remove('show');});
+document.getElementById('daily-unsaved-discard').addEventListener('click',()=>{const action=dailyLeaveAction;dailyLeaveAction=null;document.getElementById('daily-unsaved-modal').classList.remove('show');dailyCloseNow();if(action)action();});
+document.getElementById('daily-unsaved-save').addEventListener('click',()=>{const action=dailyLeaveAction;if(saveNote(noteEditingDate)){dailyLeaveAction=null;document.getElementById('daily-unsaved-modal').classList.remove('show');if(action)action();}});
+document.getElementById('notes-backup-btn').addEventListener('click',async()=>{
+  const json=JSON.stringify({format:'guanji-backup-v2',state,gym:localStorage.getItem(GYM_STORAGE_KEY)||JSON.stringify({sessions:{},card:gymDefaultCardSettings()})});const blob=new Blob([json],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='观己备份_'+todayStr()+'.json';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(a.href);if(window.Native&&Native.isNative()){try{await Native.writeBackup(json);}catch(e){}}showToast('每日记录与健身记录已备份');
 });
-document.getElementById('notes-restore-btn').addEventListener('click', ()=>{
-  document.getElementById('notes-restore-file').click();
+document.getElementById('notes-restore-btn').addEventListener('click',()=>document.getElementById('notes-restore-file').click());
+document.getElementById('notes-restore-file').addEventListener('change',event=>{
+  const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const data=JSON.parse(reader.result);if(!data||typeof data!=='object'||Array.isArray(data)){showToast('备份文件格式不对');return;}
+    if(data.format==='guanji-backup-v2'){if(!data.state||typeof data.state!=='object'||!data.state.records||typeof data.state.records!=='object'||Array.isArray(data.state.records)){showToast('每日记录格式不对');return;}state=Object.assign({records:{},settings:{remindTime:'',lowThreshold:40}},data.state);if(typeof data.gym==='string')localStorage.setItem(GYM_STORAGE_KEY,data.gym);else if(data.gym)localStorage.setItem(GYM_STORAGE_KEY,JSON.stringify(data.gym));gymState=gymLoad();saveState();gymSave();}
+    else{if(!data.records||typeof data.records!=='object'||Array.isArray(data.records)){showToast('旧备份格式不对');return;}state=Object.assign({records:{},settings:{remindTime:'',lowThreshold:40}},data);saveState();}
+    renderHome();renderNotesView();showToast('数据恢复成功');
+  }catch(error){showToast('恢复失败：'+error.message);}};reader.readAsText(file);event.target.value='';
 });
-document.getElementById('notes-restore-file').addEventListener('change', (event)=>{
-  const file = event.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=>{
-    try{
-      const data = JSON.parse(reader.result);
-      if(!data || typeof data.records !== 'object'){ showToast('备份文件格式不对'); return; }
-      state = Object.assign({records:{}, settings:{remindTime:'', lowThreshold:40}}, data);
-      saveState();
-      renderHome();
-      renderNotesView();
-      showToast('数据恢复成功');
-    }catch(err){ showToast('恢复失败：' + err.message); }
-  };
-  reader.readAsText(file);
-  event.target.value = '';
-});
-document.getElementById('notes-remind-btn').addEventListener('click', async ()=>{
-  const t = document.getElementById('notes-remind-time').value;
-  state.settings.remindTime = t;
-  saveState();
-  if(t){
-    const [h,m] = t.split(':').map(Number);
-    if(window.Notify && Notify.isNative()){
-      const ok = await Notify.requestPermission();
-      if(!ok){ showToast('通知权限被拒绝，请到系统设置允许通知'); return; }
-      await Notify.scheduleDaily(h, m);
-      showToast('已设置每日 ' + t + ' 提醒');
-    } else if('Notification' in window){
-      if(Notification.permission === 'default') Notification.requestPermission();
-      showToast('已设置每日 ' + t + ' 提醒');
-    } else {
-      showToast('已保存 ' + t + '，当前环境不支持系统通知');
-    }
-  } else {
-    if(window.Notify && Notify.isNative()) await Notify.cancelRemind();
-    showToast('已关闭提醒');
-  }
-});
-
-/* ---------------- 健身房Roi ---------------- */
-// 口径常量：年卡价格与到期日按需求写死为具名常量，避免散落魔法数字。
-const GYM_CARD_PRICE = 2920;              // 年卡价格（元）
-const GYM_CARD_EXPIRY = '2027-08-08';     // 年卡到期日
-const GYM_STORAGE_KEY = 'guanji_gym_v1';
-const GYM_DEFAULT_MINUTES = 60;           // 「今天去了」快捷记录的默认时长（分钟），可在详情里改
-let gymState = { sessions: {} };
-let gymYear = null;
-let gymMonth = null;
-
-function gymLoad(){
-  try{
-    const raw = localStorage.getItem(GYM_STORAGE_KEY);
-    if(!raw) return { sessions:{} };
-    const data = JSON.parse(raw);
-    const sessions = data && typeof data.sessions === 'object' && data.sessions ? data.sessions : {};
-    const clean = {};
-    Object.keys(sessions).forEach(k=>{
-      const rec = sessions[k];
-      if(!rec || typeof rec !== 'object') return;                 // 缺字段/脏数据直接跳过，不抛错
-      const minutes = Number(rec.minutes);
-      if(!isFinite(minutes) || minutes <= 0) return;
-      clean[k] = {
-        minutes: Math.round(minutes),
-        note: typeof rec.note === 'string' ? rec.note.slice(0, 2000) : ''
-      };
-    });
-    return { sessions: clean };
-  }catch(e){ return { sessions:{} }; }
-}
-function gymSave(){
-  try{ localStorage.setItem(GYM_STORAGE_KEY, JSON.stringify(gymState)); }
-  catch(e){ showToast('保存失败'); }
-}
-// 有出勤记录的日期数量（同一天只算 1 天）
-function gymStats(){
-  const dates = Object.keys(gymState.sessions).sort();
-  let total = 0;
-  dates.forEach(d=>{ total += gymState.sessions[d].minutes; });
-  return { days:dates.length, totalMinutes:total };
-}
-// 分钟 → 展示文案：不满 1 小时只写「xx分钟」；满 1 小时写「x小时xx分钟」（整点写「x小时」）。
-// 注意：不要叫 formatDuration —— 项目里已有同名的「小时」口径函数给睡眠时长用（见精力状态页），
-// 同名会互相覆盖，属于静默改坏既有功能。
-function formatMinutesCN(minutes){
-  const m = Math.max(0, Math.round(Number(minutes) || 0));
-  if(m < 60) return m + '分钟';
-  const h = Math.floor(m / 60), rest = m % 60;
-  return rest === 0 ? h + '小时' : h + '小时' + rest + '分钟';
-}
-// 月历格专用的紧凑写法（中文完整写法在 320px 一格内放不下会溢出）：
-// 不满 1 小时仍写「xx分」，满 1 小时写「xhxx」/「xh」。详情弹窗与按钮反馈仍用 formatMinutesCN 的完整文案。
-function formatMinutesCompact(minutes){
-  const m = Math.max(0, Math.round(Number(minutes) || 0));
-  if(m < 60) return m + '分';
-  const h = Math.floor(m / 60), rest = m % 60;
-  return rest === 0 ? h + 'h' : h + 'h' + rest;
-}
-// 距年卡到期天数：按设备本地日历日差（到期当天 0，过期后为负）
-function gymDaysLeft(){
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  const parts = GYM_CARD_EXPIRY.split('-').map(Number);
-  const expiry = new Date(parts[0], parts[1]-1, parts[2]);
-  return Math.round((expiry - today) / 86400000);
-}
-// 最早有出勤记录的月份（用于「上一月」的下界）
-function gymEarliestMonth(){
-  const dates = Object.keys(gymState.sessions).sort();
-  if(!dates.length) return null;
-  const [year, month] = dates[0].split('-').map(Number);
-  return { year, month };
-}
-function gymOpenMonth(){
-  const now = new Date();
-  gymYear = now.getFullYear();
-  gymMonth = now.getMonth() + 1;
-}
-function gymChangeMonth(delta){
-  if(gymYear == null || gymMonth == null) gymOpenMonth();
-  const now = new Date();
-  const currentIndex = now.getFullYear() * 12 + now.getMonth();
-  const nextIndex = gymYear * 12 + (gymMonth - 1) + delta;
-  if(delta > 0 && nextIndex > currentIndex){ showToast('不能查看未来月份'); return; }
-  if(delta < 0){
-    const earliest = gymEarliestMonth();
-    if(earliest){
-      const earliestIndex = earliest.year * 12 + (earliest.month - 1);
-      if(nextIndex < earliestIndex){ showToast('已到最早记录月份'); return; }
-    }
-  }
-  const nextDate = new Date(Math.floor(nextIndex / 12), ((nextIndex % 12) + 12) % 12, 1);
-  gymYear = nextDate.getFullYear();
-  gymMonth = nextDate.getMonth() + 1;
-  renderGymView();
-}
-function gymDayRecord(dateStr){
-  return gymState.sessions[dateStr] || null;
-}
-function gymDayDetail(dateStr){
-  const rec = gymDayRecord(dateStr);
-  return rec ? rec.minutes : null;
-}
-// 同一天只允许一条记录：时长与备注共用同一条记录，改时长不能抹掉备注。
-function gymSetDay(dateStr, minutes){
-  const m = Math.round(Number(minutes));
-  if(!isFinite(m) || m <= 0){ showToast('请输入大于 0 的整数分钟'); return false; }
-  const prev = gymState.sessions[dateStr] || {};
-  gymState.sessions[dateStr] = Object.assign({}, prev, { minutes:m });
-  gymSave();
-  return true;
-}
-function gymSetNote(dateStr, note){
-  const rec = gymState.sessions[dateStr];
-  if(!rec || !rec.minutes){ showToast('请先记录当天的训练时长'); return false; }
-  rec.note = String(note == null ? '' : note).slice(0, 2000);
-  gymSave();
-  return true;
-}
-function gymDeleteDay(dateStr){
-  if(gymState.sessions[dateStr]){ delete gymState.sessions[dateStr]; gymSave(); }
-}
-
-function renderGymView(){
-  if(gymYear == null || gymMonth == null) gymOpenMonth();
-  const stats = gymStats();
-  const priceEl = document.getElementById('gym-price');
-  if(priceEl) priceEl.textContent = String(GYM_CARD_PRICE);
-  document.getElementById('gym-days').textContent = String(stats.days);
-  document.getElementById('gym-total').textContent = formatMinutesCN(stats.totalMinutes);
-  document.getElementById('gym-remain').textContent = String(gymDaysLeft());
-  // 除零保护：没有出勤时一律显示「—」，不出现 Infinity / NaN
-  document.getElementById('gym-percost').textContent =
-    stats.days > 0 ? (GYM_CARD_PRICE / stats.days).toFixed(2) : '—';
-  document.getElementById('gym-peravg').textContent =
-    stats.days > 0 ? formatMinutesCN(stats.totalMinutes / stats.days) : '—';
-  // 「今天去了」按钮的当前态反馈
-  const todayBtn = document.getElementById('gym-today-btn');
-  if(todayBtn){
-    const todayMin = gymDayDetail(todayStr());
-    todayBtn.textContent = todayMin ? ('今天已记录 ' + formatMinutesCN(todayMin) + ' · 点击修改') : '今天去了';
-    todayBtn.classList.toggle('done', !!todayMin);
-  }
-  // 月历
-  const current = new Date();
-  const currentIndex = current.getFullYear() * 12 + current.getMonth();
-  const monthIndex = gymYear * 12 + (gymMonth - 1);
-  const earliest = gymEarliestMonth();
-  document.getElementById('gym-month').textContent = gymYear + '年' + gymMonth + '月';
-  document.getElementById('gym-next').disabled = monthIndex >= currentIndex;
-  document.getElementById('gym-prev').disabled = !!earliest && monthIndex <= earliest.year * 12 + (earliest.month - 1);
-
-  const grid = document.getElementById('gym-month-grid');
-  const lead = (new Date(gymYear, gymMonth - 1, 1).getDay() + 6) % 7;   // 周一为每周首日
-  const daysInMonth = new Date(gymYear, gymMonth, 0).getDate();
-  const totalSlots = Math.ceil((lead + daysInMonth) / 7) * 7;
-  const pad = n => String(n).padStart(2, '0');
-  const today = todayStr();
-  grid.innerHTML = '';
-  for(let slot=0; slot<totalSlots; slot++){
-    const day = slot - lead + 1;
-    if(day < 1 || day > daysInMonth){
-      const blank = document.createElement('div');
-      blank.className = 'energy-month-blank';
-      grid.appendChild(blank);
-      continue;
-    }
-    const dateStr = gymYear + '-' + pad(gymMonth) + '-' + pad(day);
-    const rec = gymDayRecord(dateStr);
-    const minutes = rec ? rec.minutes : null;
-    const hasNote = !!(rec && rec.note && rec.note.trim());
-    const future = dateStr > today;
-    const cell = document.createElement('div');
-    cell.className = 'energy-month-day gym-month-day' + (dateStr===today?' today':'') +
-      (future?' future':'') + (minutes?' recorded':'') + (hasNote?' noted':'');
-    cell.dataset.date = dateStr;
-    cell.innerHTML = '<div class="dn">' + day + (hasNote ? '<span class="gym-note-mark" title="有训练备注">✎</span>' : '') + '</div>' +
-      (minutes
-        ? '<div class="gym-day-dot"></div><div class="gym-day-minutes">' + escapeHtml(formatMinutesCompact(minutes)) + '</div>'
-        : '<div class="energy-history-placeholder">—</div>');
-    cell.onclick = () => {
-      if(future) return;                       // 未来日期不可操作
-      openGymDayDetail(dateStr);
-    };
-    grid.appendChild(cell);
-  }
-}
-
-function openGymView(){
-  gymOpenMonth();                              // 每次进入默认当前月
-  showView('gym');
-}
-function backFromGym(){ showView('home'); }
-
-function openGymDayDetail(dateStr){
-  const rec = gymDayRecord(dateStr);
-  const minutes = rec ? rec.minutes : null;
-  const note = rec && typeof rec.note === 'string' ? rec.note : '';
-  document.getElementById('gym-day-title').textContent = dateStr + ' 训练记录';
-  const body = document.getElementById('gym-day-body');
-  body.innerHTML =
-    '<div class="gym-day-row"><span class="k">训练时长</span><span class="v">' +
-      (minutes ? escapeHtml(formatMinutesCN(minutes)) : '未记录') + '</span></div>' +
-    '<label class="field">训练备注</label>' +
-    '<textarea id="gym-day-note" class="gym-note-area" maxlength="2000" placeholder="今天练了什么、动作、组数、感受…">' +
-      escapeHtml(note) + '</textarea>' +
-    '<div class="gym-note-hint">备注与当天时长绑定保存；修改时长不会覆盖备注。</div>' +
-    '<div class="prompt-actions" style="flex-wrap:wrap;">' +
-      '<button class="btn small ghost" id="gym-day-edit" style="flex:1;min-width:104px;">' + (minutes ? '修改时长' : '记录时长') + '</button>' +
-      '<button class="btn small" id="gym-day-save-note" style="flex:1;min-width:104px;">保存备注</button>' +
-      (minutes ? '<button class="btn small ghost" id="gym-day-del" style="flex:1;min-width:104px;color:#d9534f;">删除记录</button>' : '') +
-    '</div>';
-  const editBtn = document.getElementById('gym-day-edit');
-  if(editBtn) editBtn.addEventListener('click', () => gymEditDay(dateStr));
-  const saveNoteBtn = document.getElementById('gym-day-save-note');
-  if(saveNoteBtn) saveNoteBtn.addEventListener('click', () => {
-    const textarea = document.getElementById('gym-day-note');
-    if(!gymSetNote(dateStr, textarea ? textarea.value : '')) return;
-    closeGymDayDetail();
-    renderGymView();
-    showToast('训练备注已保存');
-  });
-  const delBtn = document.getElementById('gym-day-del');
-  if(delBtn) delBtn.addEventListener('click', () => {
-    gymDeleteDay(dateStr);
-    closeGymDayDetail();
-    renderGymView();
-    showToast('已删除该日出勤');
-  });
-  document.getElementById('gym-day-modal').classList.add('show');
-}
-function closeGymDayDetail(){
-  document.getElementById('gym-day-modal').classList.remove('show');
-}
-// 时长输入走项目自绘弹窗（原生 prompt() 在本项目里不可用）
-function gymEditDay(dateStr){
-  const current = gymDayDetail(dateStr);
-  const isToday = dateStr === todayStr();
-  openTextPrompt({
-    title: dateStr + ' 使用时长（分钟）',
-    value: current == null ? String(GYM_DEFAULT_MINUTES) : String(current),
-    placeholder: '例如 75',
-    confirmText: '保存'
-  }).then(value => {
-    if(value === null) return;                 // 取消 / 返回键 / 点遮罩 → 不写回
-    const m = Number(String(value).trim());
-    if(!isFinite(m) || !Number.isInteger(m) || m <= 0){ showToast('请输入大于 0 的整数分钟'); return; }
-    gymSetDay(dateStr, m);
-    closeGymDayDetail();
-    renderGymView();
-    showToast(isToday ? '已记录今天的出勤' : '已记录 ' + dateStr + ' 的出勤');
-  });
-}
-
-document.getElementById('gym-back').addEventListener('click', backFromGym);
-document.getElementById('gym-prev').addEventListener('click', ()=>gymChangeMonth(-1));
-document.getElementById('gym-next').addEventListener('click', ()=>gymChangeMonth(1));
-document.getElementById('gym-today-btn').addEventListener('click', ()=>{ openGymDayDetail(todayStr()); });
-document.getElementById('gym-day-close').addEventListener('click', closeGymDayDetail);
-document.getElementById('gym-day-modal').addEventListener('click', (e)=>{
-  if(e.target === document.getElementById('gym-day-modal')) closeGymDayDetail();
+document.getElementById('notes-remind-btn').addEventListener('click',async()=>{const time=document.getElementById('notes-remind-time').value;state.settings=state.settings||{};state.settings.remindTime=time;saveState();if(time){const [hour,minute]=time.split(':').map(Number);if(window.Notify&&Notify.isNative()){const allowed=await Notify.requestPermission();if(!allowed){showToast('通知权限被拒绝');return;}await Notify.scheduleDaily(hour,minute);}showToast('已设置每日 '+time+' 提醒');}else{if(window.Notify&&Notify.isNative())await Notify.cancelRemind();showToast('已关闭提醒');}});
+document.getElementById('daily-export-btn').addEventListener('click',()=>{
+  const rows=[['date','mood','content','gym_count','minutes','gym_note']],dates=new Set([...Object.keys(state.records||{}),...Object.keys(gymState.sessions||{})]);for(const date of [...dates].sort()){const rec=noteRecord(date)||{},sessions=gymSessionsForDate(date);if(sessions.length)sessions.forEach(x=>rows.push([date,noteMood(rec),noteContent(rec).replace(/[\r\n,]/g,' '),sessions.length,x.minutes||'',(x.note||'').replace(/[\r\n,]/g,' ')]));else rows.push([date,noteMood(rec),noteContent(rec).replace(/[\r\n,]/g,' '),'','','']);}const csv='\ufeff'+rows.map(row=>row.join(',')).join('\r\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));a.download='观己每日记录_'+todayStr()+'.csv';a.click();URL.revokeObjectURL(a.href);showToast('每日记录已导出');
 });
 
 /* ---------------- 生活工具集成入口 ---------------- */
 // 扩展方式：后续新增生活工具时，只在这里追加一项即可，入口与列表无需重复改造。
 const LIFE_TOOLS = [
-  { id:'gym', icon:'🏋️', name:'健身房 ROI', desc:'年卡回本、出勤月历与单次成本', open:openGymView },
-  { id:'travel', icon:'🧳', name:'出差 / 旅行清单', desc:'模板化整理物品，勾选准备进度', open:openTravelList },
-  { id:'tetris', icon:'🧱', name:'俄罗斯方块', desc:'经典方块消除，记录个人历史最高分', open:openTetrisGame }
+  { id:'travel', icon:'🧳', name:'出差 / 旅行清单', desc:'模板化整理物品，勾选准备进度', open:openTravelList }
 ];
 
 function renderLifeTools(){
@@ -3669,10 +3297,8 @@ let tetrisOverlayMode = 'none';
 let tetrisRaf = null;
 let tetrisLast = 0;
 let tetrisRecorded = false;
-let tetrisHoldStartTimer = null;
-let tetrisHoldRepeatTimer = null;
-let tetrisHoldButton = null;
-
+const tetrisPointerHolds = new Map();
+const tetrisDropPointers = new Set();
 function tetrisLoad(){
   const empty = { best:0, records:[] };
   try{
@@ -3724,19 +3350,15 @@ function tetrisRecordResult(result){
   renderTetrisMeta();
 }
 function renderTetrisMeta(){
-  const data = tetrisLoad();
-  const bestEl = document.getElementById('tetris-best');
-  if(bestEl) bestEl.textContent = data.best ? data.best + ' 分' : '—';
-  const recent = document.getElementById('tetris-recent');
-  if(!recent) return;
-  if(!data.records.length){
-    recent.innerHTML = '<div class="tetris-recent-empty">还没有成绩，先来一局吧。</div>';
-    return;
-  }
-  recent.innerHTML = data.records.slice(0, 3).map((record, index) =>
-    '<div class="tetris-recent-row"><span>#' + (index + 1) + ' · ' + tetrisFormatTime(record.at) + '</span><b>' +
-      record.score + ' 分</b></div>'
-  ).join('');
+  const data=tetrisLoad();
+  const launch=document.getElementById('home-tetris-launch');
+  if(launch){launch.classList.toggle('hidden',!data.records.length);launch.textContent=data.best?('🏆 '+data.best):'▶';launch.setAttribute('aria-label',data.records.length?'俄罗斯方块最高分 '+data.best+'，点击开始':'开始俄罗斯方块');}
+  const bestEl=document.getElementById('tetris-best');
+  if(bestEl)bestEl.textContent=data.best?data.best+' 分':'—';
+  const recent=document.getElementById('tetris-recent');
+  if(!recent)return;
+  if(!data.records.length){recent.innerHTML='<div class="tetris-recent-empty">还没有成绩，先来一局吧。</div>';return;}
+  recent.innerHTML=data.records.slice(0,3).map((record,index)=>'<div class="tetris-recent-row"><span>#'+(index+1)+' · '+tetrisFormatTime(record.at)+'</span><b>'+record.score+' 分</b></div>').join('');
 }
 function initTetrisBoard(){
   const board = document.getElementById('tetris-board');
@@ -3858,13 +3480,20 @@ function fitTetrisBoard(){
   wrap.style.height = Math.floor(height) + 'px';
   wrap.style.width = Math.floor(height / 2) + 'px';
 }
+function tetrisUpdateHeldClass(button){
+  if(!button)return;
+  const active=[...dailyPointerHolds.values()].some(item=>item.button===button)||button.dataset.tetrisAction==='drop'&&dailyDropPointers.size>0;
+  button.classList.toggle('is-held',active);
+}
+function tetrisStopPointer(pointerId){
+  const item=dailyPointerHolds.get(pointerId);
+  if(item){if(item.startTimer)window.clearTimeout(item.startTimer);if(item.repeatTimer)window.clearInterval(item.repeatTimer);dailyPointerHolds.delete(pointerId);tetrisUpdateHeldClass(item.button);return;}
+  const wasDrop=dailyDropPointers.delete(pointerId);
+  if(wasDrop){for(const button of document.querySelectorAll('[data-tetris-action="drop"]'))tetrisUpdateHeldClass(button);}
+}
 function clearTetrisHold(){
-  if(tetrisHoldStartTimer != null) window.clearTimeout(tetrisHoldStartTimer);
-  if(tetrisHoldRepeatTimer != null) window.clearInterval(tetrisHoldRepeatTimer);
-  tetrisHoldStartTimer = null;
-  tetrisHoldRepeatTimer = null;
-  if(tetrisHoldButton) tetrisHoldButton.classList.remove('is-held');
-  tetrisHoldButton = null;
+  [...dailyPointerHolds.keys()].forEach(tetrisStopPointer);
+  [...dailyDropPointers.keys()].forEach(tetrisStopPointer);
 }
 function updateTetrisPauseButton(){
   const button = document.getElementById('tetris-pause');
@@ -3879,6 +3508,7 @@ function pauseTetrisGame(kind){
   clearTetrisHold();
   tetrisPaused = true;
   tetrisPauseKind = kind || 'manual';
+  if(tetrisGame)tetrisGame.paused=true;
   if(tetrisRaf != null){
     if(window.cancelAnimationFrame) window.cancelAnimationFrame(tetrisRaf);
     else window.clearTimeout(tetrisRaf);
@@ -3894,6 +3524,7 @@ function resumeTetrisGame(kind){
   if(kind && tetrisPauseKind && kind !== tetrisPauseKind) return false;
   tetrisPaused = false;
   tetrisPauseKind = '';
+  if(tetrisGame)tetrisGame.paused=false;
   tetrisLast = 0;
   hideTetrisOverlay();
   updateTetrisPauseButton();
@@ -3902,6 +3533,8 @@ function resumeTetrisGame(kind){
 }
 function toggleTetrisPause(){
   if(tetrisPaused){
+    clearTetrisHold();
+    tetrisPauseKind='manual';
     resumeTetrisGame('manual');
   }else{
     pauseTetrisGame('manual');
@@ -3919,29 +3552,16 @@ function executeTetrisAction(action){
   tetrisAfterAction();
   return changed;
 }
-function beginTetrisHold(action, button){
-  clearTetrisHold();
-  tetrisHoldButton = button;
-  button.classList.add('is-held');
+function beginTetrisHold(action,button,event){
+  const pointerId=event.pointerId;
+  if(dailyPointerHolds.has(pointerId)||[...dailyPointerHolds.values()].some(item=>item.button===button))return;
+  const item={action,button,startTimer:null,repeatTimer:null};dailyPointerHolds.set(pointerId,item);button.classList.add('is-held');
   executeTetrisAction(action);
-  if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver){
-    clearTetrisHold();
-    return;
-  }
-  const delay = action === 'down' ? 160 : 190;
-  const interval = action === 'down' ? 55 : 75;
-  tetrisHoldStartTimer = window.setTimeout(()=>{
-    tetrisHoldStartTimer = null;
-    executeTetrisAction(action);
-    tetrisHoldRepeatTimer = window.setInterval(()=>executeTetrisAction(action), interval);
-  }, delay);
+  if(!tetrisGame||!tetrisRunning||tetrisPaused||tetrisGame.gameOver){tetrisStopPointer(pointerId);return;}
+  const delay=action==='down'?145:165,interval=action==='down'?48:52;
+  item.startTimer=window.setTimeout(()=>{if(!dailyPointerHolds.has(pointerId))return;executeTetrisAction(action);item.repeatTimer=window.setInterval(()=>{if(dailyPointerHolds.has(pointerId))executeTetrisAction(action);},interval);},delay);
 }
-function endTetrisHold(button){
-  clearTetrisHold();
-  if(button){
-    window.setTimeout(()=>{ delete button.dataset.holdSuppressClick; }, 0);
-  }
-}
+function endTetrisHold(pointerId){tetrisStopPointer(pointerId);}
 function scheduleTetrisFrame(){
   if(!tetrisRunning || tetrisPaused || !tetrisGame) return;
   tetrisRaf = window.requestAnimationFrame
@@ -3959,6 +3579,10 @@ function tetrisLoop(ts){
   updateTetrisStats();
   if(tetrisGame.gameOver){ finishTetrisGame(); return; }
   scheduleTetrisFrame();
+}
+function tetrisUpdateHomeLaunch(){
+  const button=document.getElementById('home-tetris-launch');if(!button)return;
+  const data=tetrisLoad();button.textContent=data.best?'🏆 '+data.best:'🧱';button.setAttribute('aria-label',data.records.length?'俄罗斯方块最高分 '+data.best+'，点击开始':'开始俄罗斯方块');
 }
 function startTetrisGame(){
   if(!window.Tetris || !Tetris.Game){
@@ -3979,6 +3603,7 @@ function startTetrisGame(){
   renderTetrisNext();
   updateTetrisStats();
   renderTetrisMeta();
+  tetrisUpdateHomeLaunch();
   hideTetrisOverlay();
   updateTetrisPauseButton();
   scheduleTetrisFrame();
@@ -4014,6 +3639,7 @@ function finishTetrisGame(){
   renderTetrisNext();
   updateTetrisStats();
   renderTetrisMeta();
+  tetrisUpdateHomeLaunch();
   showTetrisOverlay('gameover');
   updateTetrisPauseButton();
 }
@@ -4028,9 +3654,12 @@ function openTetrisGame(){
   showView('tetris');
 }
 function backFromTetris(){
-  stopTetrisGame();
-  showView('home');
-  openLifeTools();
+  if(tetrisGame&&tetrisRunning&&!tetrisGame.gameOver){
+    if(!tetrisPaused)pauseTetrisGame('manual');
+    tetrisAbandonAction=()=>{stopTetrisGame();tetrisExitBypass=true;showView('home');tetrisExitBypass=false;};
+    document.getElementById('tetris-abandon-modal').classList.add('show');return;
+  }
+  stopTetrisGame();tetrisExitBypass=true;showView('home');tetrisExitBypass=false;
 }
 function renderTetrisRanking(){
   const data = tetrisLoad();
@@ -4066,6 +3695,10 @@ function closeTetrisRanking(){
     resumeTetrisGame('ranking');
   }
 }
+document.getElementById('daily-unsaved-stay').addEventListener('click',()=>{dailyLeaveAction=null;document.getElementById('daily-unsaved-modal').classList.remove('show');});
+document.getElementById('daily-unsaved-discard').addEventListener('click',()=>{const action=dailyLeaveAction;dailyLeaveAction=null;document.getElementById('daily-unsaved-modal').classList.remove('show');dailyCloseNow();if(action)action();});
+document.getElementById('daily-unsaved-save').addEventListener('click',()=>{const action=dailyLeaveAction;if(saveNote(noteEditingDate)){dailyLeaveAction=null;document.getElementById('daily-unsaved-modal').classList.remove('show');if(action)action();}});
+document.getElementById('daily-unsaved-modal').addEventListener('click',event=>{if(event.target===event.currentTarget){dailyLeaveAction=null;event.currentTarget.classList.remove('show');}});
 document.getElementById('tetris-back').addEventListener('click', backFromTetris);
 document.getElementById('tetris-start').addEventListener('click', ()=>{
   if(tetrisOverlayMode === 'paused') resumeTetrisGame('manual');
@@ -4074,59 +3707,40 @@ document.getElementById('tetris-start').addEventListener('click', ()=>{
 document.getElementById('tetris-restart').addEventListener('click', startTetrisGame);
 document.getElementById('tetris-ranking-btn').addEventListener('click', openTetrisRanking);
 document.getElementById('tetris-pause').addEventListener('click', toggleTetrisPause);
+document.getElementById('tetris-abandon-stay').addEventListener('click',()=>{tetrisAbandonAction=null;document.getElementById('tetris-abandon-modal').classList.remove('show');if(tetrisPaused)resumeTetrisGame('manual');});
+document.getElementById('tetris-abandon-restart').addEventListener('click',()=>{tetrisAbandonAction=null;document.getElementById('tetris-abandon-modal').classList.remove('show');startTetrisGame();});
+document.getElementById('tetris-abandon-leave').addEventListener('click',()=>{const action=tetrisAbandonAction;tetrisAbandonAction=null;document.getElementById('tetris-abandon-modal').classList.remove('show');stopTetrisGame();if(action)action();else{tetrisExitBypass=true;showView('home');tetrisExitBypass=false;}});
+document.getElementById('tetris-abandon-modal').addEventListener('click',event=>{if(event.target===event.currentTarget){tetrisAbandonAction=null;event.currentTarget.classList.remove('show');}});
+
 document.getElementById('tetris-ranking-close').addEventListener('click', closeTetrisRanking);
 document.getElementById('tetris-ranking-modal').addEventListener('click', (event)=>{
   if(event.target === document.getElementById('tetris-ranking-modal')) closeTetrisRanking();
 });
-document.querySelectorAll('[data-tetris-action]').forEach(button => {
-  const action = button.dataset.tetrisAction;
-  if(action === 'left' || action === 'right' || action === 'down'){
-    button.addEventListener('pointerdown', (event)=>{
-      if(!tetrisGame || !tetrisRunning || tetrisPaused || tetrisGame.gameOver) return;
-      event.preventDefault();
-      button.dataset.holdSuppressClick = '1';
-      if(event.pointerId != null && button.setPointerCapture){
-        try{ button.setPointerCapture(event.pointerId); }catch(e){}
-      }
-      beginTetrisHold(action, button);
-    });
-    const stopHold = ()=>endTetrisHold(button);
-    ['pointerup','pointercancel','lostpointercapture'].forEach(name => {
-      button.addEventListener(name, stopHold);
-    });
-  }
-  button.addEventListener('click', ()=>{
-    if(button.dataset.holdSuppressClick){
-      delete button.dataset.holdSuppressClick;
-      return;
+document.querySelectorAll('[data-tetris-action]').forEach(button=>{
+  const action=button.dataset.tetrisAction;
+  button.addEventListener('pointerdown',event=>{
+    if(!tetrisGame||!tetrisRunning||tetrisPaused||tetrisGame.gameOver)return;
+    event.preventDefault();
+    if(action==='drop'){
+      if(tetrisDropPointers.size)return;
+      tetrisDropPointers.add(event.pointerId);button.classList.add('is-held');executeTetrisAction('drop');
+    }else if(action==='left'||action==='right'||action==='down')beginTetrisHold(action,button,event);
+    else if(action==='rotate'){
+      if(dailyPointerHolds.has(event.pointerId)||[...dailyPointerHolds.values()].some(item=>item.button===button))return;
+      dailyPointerHolds.set(event.pointerId,{action,button,startTimer:null,repeatTimer:null,oneShot:true});button.classList.add('is-held');executeTetrisAction('rotate');
     }
-    executeTetrisAction(action);
+    try{button.setPointerCapture(event.pointerId);}catch(error){}
   });
+  ['pointerup','pointercancel','lostpointercapture'].forEach(name=>button.addEventListener(name,event=>endTetrisHold(event.pointerId)));
+  button.addEventListener('click',event=>{if(event.detail===0)executeTetrisAction(action);});
 });
-document.addEventListener('keydown', (event) => {
-  if(document.getElementById('tetris-view').classList.contains('hidden')) return;
-  if(document.getElementById('tetris-ranking-modal').classList.contains('show')) return;
-  const key = event.key;
-  if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(key)) event.preventDefault();
-  if(!tetrisGame || tetrisGame.gameOver || !tetrisRunning){
-    if(key === 'Enter' || key === ' ') startTetrisGame();
-    return;
-  }
-  if(key === 'ArrowLeft') executeTetrisAction('left');
-  else if(key === 'ArrowRight') executeTetrisAction('right');
-  else if(key === 'ArrowUp' && !event.repeat) executeTetrisAction('rotate');
-  else if(key === 'ArrowDown') executeTetrisAction('down');
-  else if(key === ' ' && !event.repeat) executeTetrisAction('drop');
-});
-window.addEventListener('pointerup', ()=>{
-  if(tetrisHoldButton) endTetrisHold(tetrisHoldButton);
-});
-window.addEventListener('pointercancel', ()=>{
-  if(tetrisHoldButton) endTetrisHold(tetrisHoldButton);
-});
-window.addEventListener('blur', ()=>{
-  if(tetrisHoldButton) endTetrisHold(tetrisHoldButton);
-});
+window.addEventListener('blur',()=>{clearTetrisHold();if(!document.getElementById('tetris-view').classList.contains('hidden')&&tetrisRunning&&!tetrisPaused)pauseTetrisGame('manual');});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTetrisHold();if(!document.getElementById('tetris-view').classList.contains('hidden')&&tetrisRunning&&!tetrisPaused)pauseTetrisGame('manual');}});
+window.addEventListener('pagehide',()=>{clearTetrisHold();if(!document.getElementById('tetris-view').classList.contains('hidden'))stopTetrisGame();});
+if(window.Native&&Native.isNative&&Native.isNative()&&Native.onAppStateChange){
+  Native.onAppStateChange(active=>{if(!active){clearTetrisHold();if(!document.getElementById('tetris-view').classList.contains('hidden')&&tetrisRunning&&!tetrisPaused)pauseTetrisGame('manual');}});
+}
+if(window.Native&&Native.isNative&&Native.isNative()&&Native.onAppStateChange){Native.onAppStateChange(active=>{if(!active){clearTetrisHold();if(!document.getElementById('tetris-view').classList.contains('hidden')&&tetrisRunning&&!tetrisPaused)pauseTetrisGame('manual');}});}
 window.addEventListener('resize', ()=>{
   if(!document.getElementById('tetris-view').classList.contains('hidden')) fitTetrisBoard();
 });
@@ -4136,6 +3750,8 @@ window.addEventListener('orientationchange', ()=>{
   }
 });
 renderTetrisMeta();
+tetrisUpdateHomeLaunch();
+const homeTetrisLaunch=document.getElementById('home-tetris-launch');if(homeTetrisLaunch)homeTetrisLaunch.addEventListener('click',openTetrisGame);
 
 document.getElementById('energy-history-btn').addEventListener('click', openEnergyHistory);
 document.getElementById('energy-history-back').addEventListener('click', backFromEnergyHistory);
@@ -4482,9 +4098,7 @@ document.getElementById('remind-btn').addEventListener('click', async ()=>{
   }
 });
 
-document.getElementById('export-btn').addEventListener('click', ()=>{
-  Storage.exportCSV();
-});
+
 
 function buildEnergyStatusPrompt(dayCount, summaryPeriod){
   const weekdays = ['日','一','二','三','四','五','六'];
@@ -4560,51 +4174,11 @@ async function copyMonthlyEnergyPrompt(){
   await copyEnergyPrompt(buildMonthlyEnergyPrompt(), '30天状态信息');
 }
 
-document.getElementById('copy-week-energy-btn').addEventListener('click', copyWeeklyEnergyPrompt);
-document.getElementById('copy-month-energy-btn').addEventListener('click', copyMonthlyEnergyPrompt);
+const copyWeekButton=document.getElementById('copy-week-energy-btn');if(copyWeekButton)copyWeekButton.addEventListener('click',copyWeeklyEnergyPrompt);
+const copyMonthButton=document.getElementById('copy-month-energy-btn');if(copyMonthButton)copyMonthButton.addEventListener('click',copyMonthlyEnergyPrompt);
 
 // ---- 数据备份 / 恢复 ----
-document.getElementById('backup-btn').addEventListener('click', async ()=>{
-  const json = JSON.stringify(state);
-  // 下载 JSON 文件
-  const blob = new Blob([json], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = '观己备份_' + todayStr() + '.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(a.href);
-  // 原生环境再写一份到应用目录，覆盖安装时仍在
-  if(window.Native && Native.isNative()){
-    try{ await Native.writeBackup(json); showToast('备份文件已下载'); }
-    catch(e){ showToast('备份文件已下载'); }
-  } else {
-    showToast('备份文件已下载');
-  }
-});
 
-document.getElementById('restore-btn').addEventListener('click', ()=>{
-  document.getElementById('restore-file').click();
-});
-
-document.getElementById('restore-file').addEventListener('change', (e)=>{
-  const file = e.target.files[0];
-  if(!file) return;
-  const reader = new FileReader();
-  reader.onload = ()=>{
-    try{
-      const data = JSON.parse(reader.result);
-      if(!data || typeof data.records !== 'object'){ alert('备份文件格式不对'); return; }
-      state = Object.assign({records:{}, settings:{remindTime:'', lowThreshold:40}}, data);
-      saveState();
-      renderHome();
-      alert('数据恢复成功');
-    }catch(err){ alert('恢复失败：'+err.message); }
-  };
-  reader.readAsText(file);
-  e.target.value = '';
-});
 
 // ---- 迭代需求记录 ----
 
@@ -4615,8 +4189,8 @@ document.getElementById('restore-file').addEventListener('change', (e)=>{
 
 
 // ---- 日期详情弹窗 ----
-document.getElementById('day-close').addEventListener('click', closeDayDetail);
-document.getElementById('day-modal').addEventListener('click', (e)=>{ if(e.target === document.getElementById('day-modal')) closeDayDetail(); });
+const oldDayClose=document.getElementById('day-close');if(oldDayClose)oldDayClose.addEventListener('click',closeDayDetail);
+const oldDayModal=document.getElementById('day-modal');if(oldDayModal)oldDayModal.addEventListener('click',event=>{if(event.target===oldDayModal)closeDayDetail();});
 
 // 图表 tab
 document.querySelectorAll('.tab').forEach(tab=>{
@@ -4655,6 +4229,16 @@ function handleBack(){
   }
   if(document.getElementById('note-modal').classList.contains('show')){
     closeNoteModal();
+    return;
+  }
+  if(document.getElementById('daily-unsaved-modal').classList.contains('show')){
+    dailyLeaveAction=null;
+    document.getElementById('daily-unsaved-modal').classList.remove('show');
+    return;
+  }
+  if(document.getElementById('tetris-abandon-modal').classList.contains('show')){
+    tetrisAbandonAction=null;
+    document.getElementById('tetris-abandon-modal').classList.remove('show');
     return;
   }
   if(document.getElementById('tetris-ranking-modal').classList.contains('show')){
@@ -4700,10 +4284,6 @@ function handleBack(){
   }
   // 健身房出勤日详情弹窗：与 #day-modal 同为顶层弹窗，只关自身、页面不动。
   // 放在弹窗组的最前面是因为它可能从健身房页打开，且其内部还会再叠一层文本输入弹窗（那一层在更上面）。
-  if(document.getElementById('gym-day-modal').classList.contains('show')){
-    closeGymDayDetail();
-    return;
-  }
   const reqVisible = !document.getElementById('req-view').classList.contains('hidden');
   const liuyaoHistoryVisible = !document.getElementById('liuyao-history-view').classList.contains('hidden');
   const liuyaoVisible = !document.getElementById('liuyao-view').classList.contains('hidden');
@@ -4712,7 +4292,6 @@ function handleBack(){
   const notesVisible = !document.getElementById('notes-view').classList.contains('hidden');
   const travelVisible = !document.getElementById('travel-view').classList.contains('hidden');
   const tetrisVisible = !document.getElementById('tetris-view').classList.contains('hidden');
-  const gymVisible = !document.getElementById('gym-view').classList.contains('hidden');
   const energyVisible = !document.getElementById('energy-view').classList.contains('hidden');
   const baziFormVisible = !document.getElementById('bazi-form-view').classList.contains('hidden');
   const baziRecordsVisible = !document.getElementById('bazi-records-view').classList.contains('hidden');
@@ -4728,15 +4307,13 @@ function handleBack(){
   } else if(baziFormVisible){
     backFromBaziForm();  // 排盘页回它自己的来源页（主界面 / 命例记录 / 命盘信息页）
   } else if(notesVisible){
-    backFromNotes();
+    dailyCloseModalRequest(backFromNotes);
   } else if(energyHistoryVisible){
     backFromEnergyHistory();
   } else if(travelVisible){
     backFromTravel();    // 出差/旅行清单是独立顶级视图 → 回主界面
   } else if(tetrisVisible){
     backFromTetris();    // 游戏返回生活工具面板
-  } else if(gymVisible){
-    backFromGym();       // 健身房Roi 是独立顶级视图 → 回主界面
   } else if(energyVisible || liuyaoVisible || baziRecordsVisible){
     showView('home');  // 子页面 → 返回主界面
   } else {

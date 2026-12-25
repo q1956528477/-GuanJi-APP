@@ -18,6 +18,13 @@ function exitApp() {
   App.exitApp();
 }
 
+// App foreground/background lifecycle bridge. Listeners are returned to callers for cleanup.
+function onAppStateChange(cb) {
+  return App.addListener('appStateChange', state => {
+    if (typeof cb === 'function') cb(!!(state && state.isActive));
+  });
+}
+
 // 数据备份：写/读到应用 Documents 目录（覆盖安装会保留，卸载才清）
 async function writeBackup(json) {
   await Filesystem.writeFile({
@@ -38,4 +45,4 @@ async function readBackup() {
   return res.data;
 }
 
-window.Native = { isNative, onBackButton, exitApp, writeBackup, readBackup };
+window.Native = { isNative, onBackButton, onAppStateChange, exitApp, writeBackup, readBackup };
