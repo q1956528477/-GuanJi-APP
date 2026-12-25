@@ -27,6 +27,8 @@ check('首页模块没有每日小记重复卡片',!grid.querySelector('[data-mo
   check('俄罗斯方块不再出现在生活工具面板数组',!window.LIFE_TOOLS||!window.LIFE_TOOLS.some(x=>x.id==='tetris'));
   tetris.click();check('点击首页游戏卡直接进入游戏页',visible('tetris-view')&&!visible('home-view'));
   check('顶部统计、中部棋盘预告和底部按钮齐全',document.querySelectorAll('.tetris-hud-stat').length===3&&$('tetris-board').children.length===200&&$('tetris-next').children.length===16&&document.querySelectorAll('.tetris-pad [data-tetris-action]').length===5);
+  check('重新开始和排行榜位于下一个方块预告下方且为两个独立按钮',$('tetris-restart').parentElement===$('tetris-next-panel')&&$('tetris-ranking-btn').parentElement===$('tetris-next-panel')&&$('tetris-next').nextElementSibling===$('tetris-restart')&&$('tetris-restart').nextElementSibling===$('tetris-ranking-btn')&&!document.querySelector('.tetris-bottom-links'));
+  $('tetris-ranking-btn').click();check('排行榜按钮仍打开排行榜弹窗',$('tetris-ranking-modal').classList.contains('show'));$('tetris-ranking-close').click();check('排行榜弹窗仍可关闭',!$('tetris-ranking-modal').classList.contains('show'));
 check('旋转位于左侧移动区上方，左右键位于下排，右区只有软降和硬降',html.includes('.tetris-pad-left [data-tetris-action="rotate"]{grid-column:1 / 3;grid-row:1;')&&html.includes('.tetris-pad-left [data-tetris-action="left"]{grid-column:1;grid-row:2;')&&html.includes('.tetris-pad-right{min-width:112px;display:grid;grid-template-rows:repeat(2,50px);'));
   check('预告开始显示且图形由标准方块格构成',previewType()!=null&&previewBlocks()===4);
   check('纯按钮控制无棋盘点击/触摸/手势控制监听',!$('tetris-board').onclick&&!$('tetris-board').ontouchstart&&!$('tetris-board').onpointerdown);
