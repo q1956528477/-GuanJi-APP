@@ -41,6 +41,13 @@ function moduleName(card){
 
 const cards = [...document.querySelectorAll('#module-grid .mod-card')];
 check('主界面渲染出模块卡片', cards.length > 0);
+check('每日小记只保留紫色首页大卡，不在模块网格重复出现',
+  !!document.getElementById('notes-entry') && !document.querySelector('#module-grid [data-module="notes"]'));
+check('功能模块顺流排列，不使用强制行列定位制造空洞',
+  cards.filter(card=>['bazi','liuyao','tetris'].includes(card.dataset.module)).every(card=>{
+    const style=window.getComputedStyle(card);
+    return style.gridRow==='auto' && style.gridColumn==='auto';
+  }));
 
 const names = cards.map(moduleName);
 check('每张模块卡片都有名称', names.every(n => n.length > 0));

@@ -69,9 +69,8 @@ function saveNote(text, mood){
 // ===== 1. 首页与模块入口 =====
 check('首页「每日精力」大卡已替换为「每日小记」入口',
   !!$('notes-entry') && !$('hero-score') && $('notes-entry').textContent.includes('每日小记'));
-check('功能模块中不再有「精力状态」，改为「每日小记」',
-  ![...document.querySelectorAll('.mod-card .t')].some(el => el.textContent === '精力状态') &&
-  [...document.querySelectorAll('.mod-card .t')].some(el => el.textContent === '每日小记'));
+check('模块区没有重复的每日小记或旧精力卡片',
+  ![...document.querySelectorAll('.mod-card .t')].some(el => ['精力状态','每日小记'].includes(el.textContent)));
 $('notes-entry').click();
 check('点击首页入口进入每日小记页', visible('notes-view') && !visible('home-view'));
 check('小记页使用唯一月历，健身统计摘要紧凑并可折叠',

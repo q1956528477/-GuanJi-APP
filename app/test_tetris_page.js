@@ -22,10 +22,12 @@ function previewBlocks(){return [...document.querySelectorAll('#tetris-next .tet
 (async()=>{
   // 1) 首页布局与直接导航。
   const grid=document.getElementById('module-grid'),bazi=grid.querySelector('[data-module="bazi"]'),liuyao=grid.querySelector('[data-module="liuyao"]'),tetris=grid.querySelector('[data-module="tetris"]');
-  check('主页面俄罗斯方块卡在六爻右侧、八字下方的网格槽位',!!tetris&&tetris.dataset.module==='tetris'&&html.includes('.home-module-grid .mod-card[data-module="bazi"]{grid-column:2;grid-row:2;}')&&html.includes('.home-module-grid .mod-card[data-module="liuyao"]{grid-column:1;grid-row:3;}')&&html.includes('.home-module-grid .mod-card[data-module="tetris"]{grid-column:2;grid-row:3;}'));
+  check('主页面俄罗斯方块入口卡位于六爻右侧、八字下方',!!tetris&&tetris.dataset.module==='tetris'&&html.includes('.home-module-grid .mod-card[data-module="bazi"]{order:1;}')&&html.includes('.home-module-grid .mod-card[data-module="liuyao"]{order:2;}')&&html.includes('.home-module-grid .mod-card[data-module="tetris"]{order:3;}'));
+check('首页模块没有每日小记重复卡片',!grid.querySelector('[data-module="notes"]'));
   check('俄罗斯方块不再出现在生活工具面板数组',!window.LIFE_TOOLS||!window.LIFE_TOOLS.some(x=>x.id==='tetris'));
   tetris.click();check('点击首页游戏卡直接进入游戏页',visible('tetris-view')&&!visible('home-view'));
-  check('顶部统计与中部棋盘、右侧下一个预告、底部双手按键齐全',document.querySelectorAll('.tetris-hud-stat').length===3&&$('tetris-board').children.length===200&&$('tetris-next').children.length===16&&document.querySelectorAll('.tetris-pad [data-tetris-action]').length===5);
+  check('顶部统计、中部棋盘预告和底部按钮齐全',document.querySelectorAll('.tetris-hud-stat').length===3&&$('tetris-board').children.length===200&&$('tetris-next').children.length===16&&document.querySelectorAll('.tetris-pad [data-tetris-action]').length===5);
+check('旋转位于左侧移动区上方，左右键位于下排，右区只有软降和硬降',html.includes('.tetris-pad-left [data-tetris-action="rotate"]{grid-column:1 / 3;grid-row:1;')&&html.includes('.tetris-pad-left [data-tetris-action="left"]{grid-column:1;grid-row:2;')&&html.includes('.tetris-pad-right{min-width:112px;display:grid;grid-template-rows:repeat(2,50px);'));
   check('预告开始显示且图形由标准方块格构成',previewType()!=null&&previewBlocks()===4);
   check('纯按钮控制无棋盘点击/触摸/手势控制监听',!$('tetris-board').onclick&&!$('tetris-board').ontouchstart&&!$('tetris-board').onpointerdown);
   check('排行榜保持独立弹窗',!!$('tetris-ranking-modal')&&!$('tetris-recent'));
