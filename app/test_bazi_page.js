@@ -609,6 +609,10 @@ check('冷启动时卡片已有四柱内容（未经过 showView）',
   document.getElementById('ganzhi-pillars').textContent.length > 0 &&
   document.getElementById('ganzhi-shichen').textContent.length > 0 &&
   document.getElementById('ganzhi-clock').textContent.length > 0);
+const initNow = new Date();
+check('冷启动时农历行已显示设备本地当天的农历日期',
+  document.getElementById('ganzhi-lunar').textContent === window.Bazi.getLunarDayInfo(initNow.getFullYear(), initNow.getMonth() + 1, initNow.getDate()).text &&
+  /^农历.+月.+$/.test(document.getElementById('ganzhi-lunar').textContent));
 
 const gzCard = document.getElementById('ganzhi-today-card');
 const gzEntry = document.getElementById('notes-entry');
@@ -625,11 +629,11 @@ check('今日干支卡片复用现有卡片体系（.card + 圆角变量）',
 const gzBody = gzCard.querySelector('.gz-today-body');
 const gzLeft = gzCard.querySelector('.gz-today-left');
 const gzRight = gzCard.querySelector('.gz-today-right');
-check('右块与左侧三行文案共用同一纵向容器（标题单独成行、在容器之外）',
+check('右块与左侧四行文案共用同一纵向容器（标题单独成行、在容器之外）',
   !!gzBody && !!gzLeft && !!gzRight &&
   gzBody.contains(gzLeft) && gzBody.contains(gzRight) &&
   !gzBody.contains(gzCard.querySelector('.gz-today-title')) &&
-  gzLeft.children.length === 3);
+  gzLeft.children.length === 4);
 const styleText = document.querySelector('style') ? document.querySelector('style').textContent : '';
 const cssRule = sel => { const i = styleText.indexOf(sel); return i < 0 ? '' : styleText.slice(i, styleText.indexOf('}', i) + 1); };
 const bodyRule = cssRule('.gz-today-body{');
@@ -646,10 +650,16 @@ check('容器的居中约束来自 align-self（不是固定尺寸 / margin-top 
   rightRule.indexOf('margin-top') < 0 &&                 // 右块不用 margin-top 硬凑
   rightRule.indexOf('align-self') >= 0 &&                // 居中交给 flex 的 align-self
   rightRule.indexOf('align-self:center') >= 0);
-check('节气行与日期行都在左块内、与四柱不同行（纵向排列）',
+check('节气行、公历日期行与农历日期行都在左块内、与四柱不同行（纵向排列）',
   gzLeft.children[0].classList.contains('gz-today-pillars') &&
   gzLeft.children[1].classList.contains('gz-today-term') &&
-  gzLeft.children[2].classList.contains('gz-today-date'));
+  gzLeft.children[2].classList.contains('gz-today-date') &&
+  gzLeft.children[3].classList.contains('gz-today-lunar') &&
+  gzLeft.children[3].id === 'ganzhi-lunar');
+const lunarRule = cssRule('.gz-today-lunar{');
+check('农历行沿用卡片辅助文字体系且单行展示',
+  lunarRule.indexOf('font-size:11px') >= 0 && lunarRule.indexOf('color:var(--ink-soft)') >= 0 &&
+  lunarRule.indexOf('white-space:nowrap') >= 0 && !hasFixedSize(lunarRule));
 check('卡片只读：无 onclick、无内联 onclick 属性、无按压态类',
   gzCard.onclick === null && !gzCard.hasAttribute('onclick') && !gzCard.classList.contains('mod-card'));
 
@@ -685,6 +695,13 @@ check('节气行为「节气名 M/D–M/D」',
 check('日期行只有公元日期、没有时间',
   document.getElementById('ganzhi-date').textContent === '2026年9月18日' &&
   !/\d{1,2}:\d{2}/.test(document.getElementById('ganzhi-date').textContent));
+check('农历行与引擎同源并显示当天农历（2026-09-18 农历八月初八）',
+  document.getElementById('ganzhi-lunar').textContent === '农历八月初八' &&
+  document.getElementById('ganzhi-lunar').textContent === window.Bazi.getLunarDayInfo(2026, 9, 18).text);
+check('农历行不包含多余年份或时间，样式与日期行同属辅助文案',
+  !/\d/.test(document.getElementById('ganzhi-lunar').textContent) &&
+  !/\d{1,2}:\d{2}/.test(document.getElementById('ganzhi-lunar').textContent) &&
+  window.getComputedStyle(document.getElementById('ganzhi-lunar')).color === window.getComputedStyle(document.getElementById('ganzhi-term')).color);
 
 // 时间文案长度变化后仍与左侧同一容器（居中关系不依赖时间文本长度）
 renderCard(new Date(2026, 8, 18, 12, 5, 0));
@@ -699,6 +716,17 @@ check('时间变化后四柱同步更新（午时）',
 // 跨日：日期行随之更新
 renderCard(new Date(2026, 8, 19, 9, 5, 0));
 check('跨日后日期行随之更新', document.getElementById('ganzhi-date').textContent === '2026年9月19日');
+check('跨日后农历行随之更新', document.getElementById('ganzhi-lunar').textContent === '农历八月初九');
+
+// 页面渲染层的除夕、春节与闰月边界
+renderCard(new Date(2026, 1, 16, 9, 0, 0));
+check('页面除夕当日显示农历腊月廿九', document.getElementById('ganzhi-lunar').textContent === '农历腊月廿九');
+renderCard(new Date(2026, 1, 17, 9, 0, 0));
+check('页面春节当日显示农历正月初一', document.getElementById('ganzhi-lunar').textContent === '农历正月初一');
+renderCard(new Date(2025, 6, 25, 9, 0, 0));
+check('页面闰月当日显示农历闰六月初一', document.getElementById('ganzhi-lunar').textContent === '农历闰六月初一');
+renderCard(new Date(2025, 7, 23, 9, 0, 0));
+check('页面闰月结束显示农历七月初一', document.getElementById('ganzhi-lunar').textContent === '农历七月初一');
 
 // 23:30 晚子时：日柱进位、时柱同源、时辰名为子时（与八字排盘同口径）
 const lateZi = new Date(2026, 8, 18, 23, 30, 0);

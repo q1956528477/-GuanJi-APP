@@ -280,11 +280,45 @@ check('节气段与月柱同源（节气段可正常取得且与排盘并存）'
     return ok === 4;
   })());
 
+// 今日农历（公历→农历）：复用 lunar-javascript，验证大小月、闰月、除夕与春节跨年。
+check('农历日接口已导出', typeof Bazi.getLunarDayInfo === 'function');
+const lunarDay = (y, m, d) => Bazi.getLunarDayInfo(y, m, d);
+check('农历日期：2026-12-27 为农历冬月十九',
+  (() => { const r = lunarDay(2026, 12, 27); return r.text === '农历冬月十九' && r.year === 2026 && r.month === 11 && r.day === 19 && !r.isLeapMonth && r.zodiac === '马'; })());
+check('农历日期：2026-09-18 为农历八月初八',
+  (() => { const r = lunarDay(2026, 9, 18); return r.text === '农历八月初八' && r.monthText === '八' && r.dayText === '初八'; })());
+check('农历日期：除夕 2026-02-16 为乙巳蛇年腊月廿九',
+  (() => { const r = lunarDay(2026, 2, 16); return r.text === '农历腊月廿九' && r.year === 2025 && r.zodiac === '蛇' && r.yearGanZhi === '乙巳'; })());
+check('农历日期：春节 2026-02-17 切到丙午马年正月初一',
+  (() => { const r = lunarDay(2026, 2, 17); return r.text === '农历正月初一' && r.year === 2026 && r.zodiac === '马' && r.yearGanZhi === '丙午'; })());
+check('农历日期：腊月三十（大月）与次日春节 2024-02-09 / 2024-02-10',
+  lunarDay(2024, 2, 9).text === '农历腊月三十' && lunarDay(2024, 2, 10).text === '农历正月初一');
+check('农历日期：另一年除夕与春节 2025-01-28 / 2025-01-29',
+  lunarDay(2025, 1, 28).text === '农历腊月廿九' && lunarDay(2025, 1, 29).text === '农历正月初一');
+check('农历日期：2025 闰六月二十九后跨到七月初一',
+  (() => {
+    const leap = lunarDay(2025, 7, 25), beforeEnd = lunarDay(2025, 8, 22), next = lunarDay(2025, 8, 23);
+    return leap.text === '农历闰六月初一' && leap.isLeapMonth && leap.month === 6 && leap.day === 1 &&
+      beforeEnd.text === '农历闰六月廿九' && beforeEnd.isLeapMonth &&
+      next.text === '农历七月初一' && !next.isLeapMonth;
+  })());
+check('农历日期：2023 闰二月与三月初一边界',
+  (() => {
+    const leap = lunarDay(2023, 3, 22), end = lunarDay(2023, 4, 19), next = lunarDay(2023, 4, 20);
+    return leap.text === '农历闰二月初一' && leap.isLeapMonth &&
+      end.text === '农历闰二月廿九' && end.isLeapMonth &&
+      next.text === '农历三月初一' && !next.isLeapMonth;
+  })());
+check('农历日期：非法公历日期抛出明确错误',
+  [[2026, 2, 30], [2026, 4, 31], [2026, 13, 1], [2026, 0, 1], [2026, 1, 0]].every(args => {
+    try { lunarDay(...args); return false; } catch (e) { return e && e.message === '公历日期无效'; }
+  }));
+
 // 新增只做加法：既有导出与常量零影响
 check('新增节气段不改变既有导出',
   typeof Bazi.calculate === 'function' && typeof Bazi.validateDirectPillars === 'function' &&
   typeof Bazi.findDirectMatches === 'function' && typeof Bazi.getLunarMonths === 'function' &&
-  typeof Bazi.getLunarDays === 'function' && typeof Bazi.getNaYin === 'function' &&
+  typeof Bazi.getLunarDays === 'function' && typeof Bazi.getLunarDayInfo === 'function' && typeof Bazi.getNaYin === 'function' &&
   typeof Bazi.getHiddenGan === 'function' && typeof Bazi.tenGod === 'function' &&
   typeof Bazi.changSheng === 'function' &&
   Array.isArray(Bazi.CITIES) && Bazi.GAN.length === 10 && Bazi.ZHI.length === 12 && Bazi.JIAZI.length === 60);

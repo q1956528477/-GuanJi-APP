@@ -95,6 +95,7 @@
   .gz-today-pillars{font-size:16px;font-weight:700;color:var(--ink);letter-spacing:.5px;white-space:nowrap;}
   .gz-today-term{font-size:11px;color:var(--ink-soft);white-space:nowrap;}
   .gz-today-date{font-size:10px;color:var(--ink-faint);white-space:nowrap;}
+  .gz-today-lunar{font-size:11px;font-weight:600;color:var(--ink-soft);white-space:nowrap;letter-spacing:.2px;}
   .gz-today-right{
     align-self:center;                 /* 纵向居中于左侧三行内容的合并高度 */
     flex:0 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -1398,6 +1399,7 @@
           <div class="gz-today-pillars" id="ganzhi-pillars"></div>
           <div class="gz-today-term" id="ganzhi-term"></div>
           <div class="gz-today-date" id="ganzhi-date"></div>
+          <div class="gz-today-lunar" id="ganzhi-lunar"></div>
         </div>
         <div class="gz-today-right">
           <div class="gz-today-shichen" id="ganzhi-shichen"></div>
@@ -2388,13 +2390,21 @@ function ganzhiCardModel(date){
     const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})$/.exec(String(chart.chartSolarDatetime));
     if(m && window.Bazi.Solar) segment = Bazi.getJieQiSegment(Bazi.Solar.fromYmdHms(+m[1], +m[2], +m[3], +m[4], +m[5], 0));
   }
+  let lunar = '';
+  if(window.Bazi && Bazi.getLunarDayInfo){
+    try{
+      // 农历与公历日期同源：一律使用设备本地日期的年月日，不缓存、不复用上次结果
+      lunar = Bazi.getLunarDayInfo(d.getFullYear(), d.getMonth()+1, d.getDate()).text || '';
+    }catch(error){ lunar = ''; }
+  }
   return {
     pillars: p.year+'年 '+p.month+'月 '+p.day+'日 '+p.hour+'时',
     shichen: p.hour[1]+'时',
     // 右块时间用设备本地时间，不补零、只到分钟（与要求一致）
     clock: d.getHours()+':'+pad(d.getMinutes()),
     term: segment ? segment.text : '',
-    date: d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'
+    date: d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日',
+    lunar
   };
 }
 
@@ -2404,12 +2414,14 @@ function renderGanZhiTodayCard(date){
   const model = ganzhiCardModel(date);
   const termEl = document.getElementById('ganzhi-term');
   const dateEl = document.getElementById('ganzhi-date');
+  const lunarEl = document.getElementById('ganzhi-lunar');
   const shichenEl = document.getElementById('ganzhi-shichen');
   const clockEl = document.getElementById('ganzhi-clock');
   if(!model){
     pillarsEl.textContent = '';
     if(termEl) termEl.textContent = '';
     if(dateEl) dateEl.textContent = '';
+    if(lunarEl) lunarEl.textContent = '';
     if(shichenEl) shichenEl.textContent = '';
     if(clockEl) clockEl.textContent = '';
     return;
@@ -2418,6 +2430,7 @@ function renderGanZhiTodayCard(date){
   // 节气算不出就整行省略（不编）
   if(termEl) termEl.textContent = model.term ? '节气 '+model.term : '';
   if(dateEl) dateEl.textContent = model.date;
+  if(lunarEl) lunarEl.textContent = model.lunar;
   if(shichenEl) shichenEl.textContent = model.shichen;
   if(clockEl) clockEl.textContent = model.clock;
 }
@@ -2447,6 +2460,24 @@ function scheduleGanZhiTimer(){
 function openHomeGanZhiCard(){
   renderGanZhiTodayCard(new Date());
   scheduleGanZhiTimer();
+}
+
+// 应用回到前台 / 重新可见 / 重新聚焦时强制按当前本地时间重算并重排下一分钟定时器，
+// 防止后台挂起期间定时器暂停或系统日期被调整后仍显示旧日期。
+function refreshHomeGanZhiCard(){
+  if(currentPrimaryViewId() !== 'home') return false;
+  renderGanZhiTodayCard(new Date());
+  clearGanZhiTimer();
+  scheduleGanZhiTimer();
+  return true;
+}
+document.addEventListener('visibilitychange', ()=>{
+  if(!document.hidden) refreshHomeGanZhiCard();
+});
+window.addEventListener('focus', refreshHomeGanZhiCard);
+window.addEventListener('pageshow', refreshHomeGanZhiCard);
+if(window.Native && Native.isNative && Native.isNative() && Native.onAppStateChange){
+  Native.onAppStateChange(active=>{ if(active) refreshHomeGanZhiCard(); });
 }
 
 function renderHome(){

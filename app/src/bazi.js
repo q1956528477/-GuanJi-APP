@@ -1016,6 +1016,31 @@ function getLunarDays(year, month) {
   if (!info) throw new Error('该年份不存在所选农历月份');
   return info.getDayCount();
 }
+// 公历（本地日历日期）→ 当天农历。复用排盘使用的 lunar-javascript 数据，
+// 正确处理大小月、闰月、跨年；只返回展示所需的纯数据，不缓存、不读取系统时钟。
+function getLunarDayInfo(year, month, day) {
+  const y = Number(year), m = Number(month), d = Number(day);
+  const check = new Date(Date.UTC(y, m - 1, d));
+  if (!Number.isInteger(y) || !Number.isInteger(m) || !Number.isInteger(d) ||
+      check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) {
+    throw new Error('公历日期无效');
+  }
+  const lunar = Solar.fromYmd(y, m, d).getLunar();
+  const monthValue = lunar.getMonth();
+  const monthText = lunar.getMonthInChinese();
+  const dayText = lunar.getDayInChinese();
+  return {
+    year: lunar.getYear(),
+    month: Math.abs(monthValue),
+    day: lunar.getDay(),
+    isLeapMonth: monthValue < 0,
+    monthText,
+    dayText,
+    text: '农历' + monthText + '月' + dayText,
+    zodiac: lunar.getYearShengXiao(),
+    yearGanZhi: lunar.getYearInGanZhi()
+  };
+}
 function getNaYin(ganZhi) {
   return lunarPkg.LunarUtil.NAYIN[ganZhi] || '';
 }
@@ -1024,7 +1049,7 @@ function getHiddenGan(zhi) {
 }
 
 export {
-  calculate, validateDirectPillars, findDirectMatches, getLunarMonths, getLunarDays, getNaYin, getHiddenGan,
+  calculate, validateDirectPillars, findDirectMatches, getLunarMonths, getLunarDays, getLunarDayInfo, getNaYin, getHiddenGan,
   getJieQiSegment, Solar,
   CITIES, JIAZI, GAN, ZHI, GAN_ELEMENT, ZHI_ELEMENT, tenGod, changSheng,
   DEFAULT_RULES_SNAPSHOT, CHENGGU_SOURCE, calculateChenggu
